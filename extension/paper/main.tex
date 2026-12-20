@@ -34,21 +34,21 @@
 
 \articletype{ARTICLE}
 
-\title{TODO: title}
+\title{Calibrated and Load-Aware Human Review in an ERP Decision Layer: An Empirical and Formally Verified Study}
 
 \author{
-\name{TODO: author name\textsuperscript{a}}
-\affil{\textsuperscript{a}TODO: affiliation}
+\name{Majd Kassem\textsuperscript{a}\thanks{CONTACT Majd Kassem. Email: TODO}, Engida Ephrem Alamerew\textsuperscript{b} and Bal\'{a}zs Vill\'{a}nyi\textsuperscript{a}}
+\affil{\textsuperscript{a}Budapest University of Technology and Economics, Budapest, Hungary; \textsuperscript{b}TODO: affiliation}
 }
 
 \maketitle
 
 \begin{abstract}
-% TODO: abstract
+Machine-learning decision layers in enterprise resource planning (ERP) systems map predicted risks to actions through fixed thresholds and send uncertain cases to human reviewers. Their design usually assumes that scores are calibrated probabilities and that reviewers decide correctly regardless of workload. We test both assumptions on a late-delivery decision layer for an order process, using the DataCo supply-chain data with leakage-safe order-grouped and temporal splits. Recalibrating a class-weighted model did not change how many orders were reviewed, but moved 8--16\% of orders from review to expediting and roughly doubled the value of the decision layer. We then model reviewers whose accuracy decreases with workload. Under load, reviewing escalated orders in arrival order was worse than not reviewing at all in 160 of 224 settings. A value-of-review rule, which sends an order to a reviewer only when the reviewer is expected to be more accurate than the model at the current load, outperformed all alternative strategies in all 224 settings, and planning with a perfect reviewer overstated savings in every setting. Statistical model checking in UPPAAL showed that only this rule keeps the review queue within capacity and decides every escalated order on time. We also report corrections to the conference version of this work and release code, tests and verification models.
 \end{abstract}
 
 \begin{keywords}
-% TODO: keywords
+Decision support systems; human-in-the-loop; probability calibration; enterprise resource planning; formal verification; late-delivery prediction
 \end{keywords}
 
 \input{sections/01_introduction}
@@ -57,36 +57,9 @@
 \input{tables/T_costs}
 \input{sections/04_method}
 
-\section{Results}\label{sec:results}
-\subsection{RQ1: Does calibration change the routing?}
-% TODO: text for RQ1.
-\input{tables/T1}
-\input{tables/T2a}
-\input{tables/T2b}
-\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{figures/F1.pdf}\caption{Band shares, raw vs calibrated, class-weighted model.}\label{fig:bands}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=0.95\linewidth]{figures/F4.pdf}\caption{Reliability diagrams, class-weighted model, raw vs prior-shift correction (temporal test period, orders).}\label{fig:reliability}\end{figure}
-
-\subsection{RQ2: Which review strategy is best under load?}
-% TODO: text for RQ2.
-\input{tables/T3}
-\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{figures/F2.pdf}\caption{Value against load for each review strategy (95\% CI bands).}\label{fig:value-load}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{figures/F3.pdf}\caption{Reviews per day scheduled by the value-of-review rule.}\label{fig:reviews-per-day}\end{figure}
-
-\subsection{RQ3: What does the perfect-reviewer assumption cost?}
-% TODO: text for RQ3.
-\input{tables/T4}
-
-\subsection{RQ4: Which properties of the routing policies can be verified?}
-% TODO: text for RQ4.
-\input{tables/T5a}
-\input{tables/T5b}
-\begin{figure}[t]\centering\includegraphics[width=0.9\linewidth]{figures/F5.pdf}\caption{Daily review queue over the test period at load 1.5.}\label{fig:queue}\end{figure}
-
-\section{Discussion}\label{sec:discussion}
-% TODO: implications, limits, threats to validity.
-
-\section{Conclusion}\label{sec:conclusion}
-% TODO: conclusion.
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/07_conclusion}
 
 \bibliographystyle{apalike}
 \bibliography{refs}

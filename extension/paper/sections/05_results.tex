@@ -1,0 +1,47 @@
+\section{Results}\label{sec:results}
+
+Unless stated otherwise, results refer to LightGBM with feature set~A on the temporal split, thresholds 0.50/0.75, and the reference reviewer. Values are cost units (Table~\ref{tab:costs}) summed over the 285-day test period, with 95\% confidence intervals.
+
+\subsection{RQ1: Evaluation set-up}\label{sec:rq1}
+Table~\ref{tab:auc} reports ROC-AUC by split and feature set. With the five original features (set~A), discrimination is the same on all three splits (0.726--0.735), and class weighting does not change it. With all order-time features (set~B), the item-level split gives an AUC of 0.800 [0.794, 0.805], against 0.769 on the order split and 0.766 on the temporal split. The item-level split therefore overstates the benefit of richer features by about 0.03 AUC. The reason is the data structure: items of one order share the label and the shipping mode, and about 81\% of the orders in the item-level test set also have items in the training set, so the model partly recognises orders it has already seen. Our temporal AUC with set~B (0.766) is in the range reported by \citet{alashwal2026} for a chronological hold-out on the same data (about 0.74), and our set~A result (0.73) matches the conference version; the remaining analyses use set~A so that they stay comparable with it.
+
+\input{tables/T1}
+
+\subsection{RQ2: Calibration and routing}\label{sec:rq2}
+Table~\ref{tab:calib-ece} shows that the plain LightGBM model is already well calibrated (ECE 0.0083 on the temporal split), whereas the class-weighted model is not (ECE 0.0363). The miscalibration of the class-weighted model is concentrated at the lower threshold: around $p = 0.50$, the observed late rate differs from the predicted probability by 8.1 percentage points. The prior-shift correction removes this distortion (ECE 0.0069; local gaps of 0.2 and 0.4 points) without using any outcome data, while Platt scaling, isotonic regression and Venn--Abers reach similar global ECE but leave larger gaps at the thresholds. Applying a correction to a model that is already calibrated is not harmless: prior-shift raises the ECE of the plain model to 0.0441, and on the order split all four methods make the plain model worse.
+
+\input{tables/T2a}
+
+Table~\ref{tab:calib-routing} and Figure~\ref{fig:bands} show what recalibration does to routing. For the class-weighted model, the review share (MEDIUM and HIGH) stays at about 35\% under every method (35.1\% raw, 35.5\% after prior-shift). What changes is the action: the MEDIUM band shrinks from 14.7\% to 4.5\% of orders, and the expedite share (HIGH) grows from 20.4\% to 31.1\%. Across methods and splits, recalibration moves 8--16 percentage points of orders from MEDIUM to HIGH, with confidence intervals above zero in all 16 cells. Economically, this is the largest effect in our study: the value of the class-weighted decision layer without review rises from 64.9k [59.9, 70.2] to 131.1k [124.8, 138.0] cost units, the level of the plain model (130.6k). Among the methods, prior-shift performs best for the class-weighted model; Venn--Abers, which gave the best average results in a general benchmark \citep{manokhin2026}, yields the lowest value here (113.0k), because it leaves more orders in the MEDIUM band, where intervention does not pay under the cost model.
+
+\input{tables/T2b}
+
+\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{figures/F1.pdf}\caption{Band shares before and after recalibration, class-weighted model.}\label{fig:bands}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=0.95\linewidth]{figures/F4.pdf}\caption{Reliability diagrams of the class-weighted model, raw and after the prior-shift correction (temporal test period, orders).}\label{fig:reliability}\end{figure}
+
+\subsection{RQ3: Human review under load}\label{sec:rq3}
+Table~\ref{tab:strategies} and Figure~\ref{fig:value-load} compare the review strategies for the reference reviewer. At a mean load of 0.5, all escalated orders can be reviewed, so FIFO and both top-$C$ rules coincide (133.6k for the class-weighted model) and improve slightly on no review (131.1k). As load grows, the picture changes. At load 1.5, FIFO (126.9k) and top-$C$ most confident (124.1k) are below no review; at load 2.0 they lose 6.3k and 9.9k respectively compared with not reviewing at all. Reviewing the most uncertain orders limits the loss but does not remove it. The value-of-review rule is the only strategy that stays above no review at every load (136.1k at load 0.5, 133.3k at load 2.0). Over the full reviewer grid, the rule outperforms FIFO and both top-$C$ rules in all 224 settings, while FIFO is significantly worse than no review in 160, top-$C$ most confident in 173 and top-$C$ most uncertain in 93 of the 224 settings.
+
+\input{tables/T3}
+
+The rule achieves this by reviewing fewer orders as load rises (Figure~\ref{fig:reviews-per-day}): from 12.3 orders per day at load 0.5 to 2.6 at load 2.0, whereas FIFO uses all available capacity (21.8 to 10.9 orders per day). The gain of the rule over no review is modest, 2.2k [1.8, 2.6] at load 2.0, or 1.6--5.5\% of the total saving. In this setting, most of the value of the decision layer comes from calibrated scores and well-chosen thresholds; the main contribution of the rule is that it prevents review from destroying value.
+
+\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{figures/F2.pdf}\caption{Value against load for each review strategy (95\% CI bands).}\label{fig:value-load}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{figures/F3.pdf}\caption{Reviews per day scheduled by the value-of-review rule, by load and degradation rate $k$.}\label{fig:reviews-per-day}\end{figure}
+
+Table~\ref{tab:planning-gap} quantifies the cost of planning as if reviewers were perfect. The planning gap is positive in every setting. With constant accuracy ($k = 0$) it is largest at low load (2.4k) and comes from $\mathrm{acc}_0 = 0.95$ being below 1; it shrinks as load grows because fewer reviews take place. When accuracy degrades with load, the gap grows with load: for $k = 0.1$ from 2.5k to 4.6k, and for $k = 0.2$ from 2.4k to 9.3k at load 2.0. The perfect-reviewer analysis also promises more than it delivers: the optimism ranges from 3.2k ($k = 0$, load 2.0) to 14.1k ($k = 0.2$, load 2.0). The ranking of fixed-threshold policies, however, does not change: in all settings, the threshold pair that is best under a perfect reviewer remains best under load-dependent accuracy. The assumption therefore misleads planners about \emph{how much} review is worth and \emph{which orders} to review, rather than about which thresholds to use.
+
+\input{tables/T4}
+
+\subsection{RQ4: Verification of routing policies}\label{sec:rq4}
+Table~\ref{tab:verification} summarises the verification results. The capacity property P1 holds for all policies, as the timing abstraction guarantees; we report it as a sanity check of the model. The two fixed-threshold policies violate the queue property P2 in every configuration: their review queue reaches 50 (fixed 0.50/0.75) and 69 orders (ICIES 0.30/0.70), well above the daily capacity, and UPPAAL returns counterexample traces in which a burst of escalations fills the queue. The value-of-review rule keeps the queue within capacity in all configurations (largest queue 11--28 orders in the main scenario). Timeliness (P3) holds for all policies when over-capacity orders receive their band action, but fails for both fixed-threshold policies when they receive no action, because escalated orders then remain undecided at the end of the day; the rule satisfies P3 in both scenarios.
+
+\input{tables/T5a}
+
+The statistical properties show the same pattern. Under fixed 0.50/0.75 with FIFO review, review makes the day worse than no review on 30.9--75.9\% of days (P4); under the value-of-review rule, on 1.3--17.5\% of days, and on none in the secondary scenario. These harmful days under the rule are days on which individual reviews turned out wrong although they had positive expected value. Property P5 shows that, at loads of 1.5 and above, the reviewers' effective accuracy falls below 0.8 on up to 58\% of days whatever the policy, and on up to 100\% of days under the ICIES policy, which escalates almost every order. P5 is a property of the environment, not of the policy; it indicates that capacity, not routing alone, must be adjusted when load is high.
+
+Table~\ref{tab:validation} validates the abstraction. The UPPAAL estimate of the mean daily value lies inside the confidence interval of the Python simulation in all 48 configurations, and the reviews per day of the two fixed-threshold policies agree within 0.1\%. For the value-of-review rule, UPPAAL schedules 2--5\% fewer reviews per day (10 of 16 configurations within tolerance), because the model ranks eight order classes by their mean probability while the simulation ranks individual orders.
+
+\input{tables/T5b}
+
+\begin{figure}[t]\centering\includegraphics[width=0.9\linewidth]{figures/F5.pdf}\caption{Daily review queue over the test period at load 1.5: fixed 0.50/0.75 with FIFO review against the value-of-review rule.}\label{fig:queue}\end{figure}

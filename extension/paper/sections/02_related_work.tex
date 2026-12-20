@@ -15,13 +15,15 @@ Formal methods have long been used to evaluate human--automation interaction \ci
 \subsection{Positioning}
 Table~\ref{tab:gap} summarises the gap. Prior work covers leakage-safe prediction, calibration, review capacity and formal verification separately. This paper connects them in one evaluated and verified decision layer.
 
-\begin{table}[t]
+\begin{table*}[t]
 \centering
 \caption{Coverage of the closest related work.}\label{tab:gap}
 \small
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
-Study & Leakage-safe split & Calibration & Reviewer capacity & Imperfect reviewer & Verification \\
+Study & Leakage-safe & Calibration & Reviewer & Imperfect & Formal \\
+ & split & & capacity & reviewer & verification \\
 \midrule
 \citet{saini2026} & \checkmark & -- & -- & -- & -- \\
 \citet{alashwal2026} & \checkmark & -- & -- & -- & -- \\
@@ -32,5 +34,5 @@ Study & Leakage-safe split & Calibration & Reviewer capacity & Imperfect reviewe
 \citet{bersani2023} & -- & -- & -- & \checkmark & \checkmark \\
 This paper & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark \\
 \bottomrule
-\end{tabular}
-\end{table}
+\end{tabular}}
+\end{table*}

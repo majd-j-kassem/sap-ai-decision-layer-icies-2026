@@ -145,7 +145,7 @@ def t5():
             rows.append([mn if pk == "fixed" else "", pn, holds("P1"), f"{int(sm.value.min())}--{int(sm.value.max())}; {int((sm.verdict == 'holds').sum())}/{len(sm)} $\\le C$", holds("P2-overflow"), holds("P3"),
                          f"{pc(p4.value.min())}--{pc(p4.value.max())}", f"{pc(p5.value.min())}--{pc(p5.value.max())}"])
     table("T5a", "Verification of the three routing policies in UPPAAL (class-weighted model, feature set A; 4 loads $\\times$ 2 reviewers = 8 configurations per cell). Entries are the number of configurations in which the property holds, or ranges over configurations.",
-          "tab:verification", ["Over-capacity", "Policy", "P1 sanity (holds by the timing abstraction)", "P2 smallest queue bound $B$", "P2 no wait beyond $C$", "P3 timeliness", "P4 harmful day, \\% of days", "P5 environment property (depends only on arrivals and $C$), \\% of days"],
+          "tab:verification", ["Over capacity", "Policy", "P1 sanity (holds by the timing abstraction)", "P2 smallest queue bound $B$", "P2 no wait beyond $C$", "P3 timeliness", "P4 harmful day, \\% of days", "P5 environment property (depends only on arrivals and $C$), \\% of days"],
           rows, "p{.06\\linewidth}p{.15\\linewidth}p{.10\\linewidth}p{.10\\linewidth}p{.08\\linewidth}p{.08\\linewidth}p{.10\\linewidth}p{.12\\linewidth}", star=True, group_breaks=tuple(breaks[1:]),
           note="P4 and P5 are SMC estimates; P1 holds because a day has room for exactly $C$ reviews (a sanity check of the model, not a result about the policies); P5 depends only on the arrival distribution and $C$, so it is the same for every policy at a given load.")
     rows = []
