@@ -1,0 +1,6 @@
+proxy,user_type,events,errors,rate
+Record Goods Receipt later cancelled,human,229063,1561,0.00681471909474686
+Record Goods Receipt later cancelled,batch,85034,172,0.002022720323635252
+Record Invoice Receipt later cancelled,human,219288,5821,0.02654500018240852
+Record Invoice Receipt later cancelled,batch,9472,287,0.030299831081081082
+Create PO Item (human) followed by price/quantity change within 30 d,human,232511,19667,0.08458524542924852
