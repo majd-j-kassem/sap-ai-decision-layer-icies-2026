@@ -54,7 +54,7 @@ def select_reviews(strategy, esc, band, p, ts_key, ids, day_id, q, C, setting, l
     if strategy in ("vor", "vor_perfect_plan"):
         a = np.ones(len(q)) if strategy == "vor_perfect_plan" else day_accuracy(q, C, setting, load_def)
         V = value_of_review(p, band, a[day_id], CI, G1, G2, default_action(band, mode, medium_action))
-        return rank_select(esc & (V > 1e-12), day_id, -V, ids, C)
+        return rank_select(esc & (V > cfg["costs"].get("review_cost", 0.0) + 1e-12), day_id, -V, ids, C)   # a review must pay for itself (review_cost defaults to 0: main analysis)
     raise ValueError(strategy)
 
 
@@ -66,6 +66,6 @@ def evaluate(selected, esc, band, y, day_id, D, q, C, setting, load_def, mode, m
     d = default_action(band, mode, medium_action)
     qi = np.where(selected, np.where(y == 1, ar, 1 - ar), d) * esc
     G = np.where(band == 2, G2, G1)
-    sav = qi * np.where(y == 1, G, -CI)
+    sav = qi * np.where(y == 1, G, -CI) - cfg["costs"].get("review_cost", 0.0) * selected      # per-review cost, default 0
     bc = lambda w: np.bincount(day_id, weights=w, minlength=D)
     return bc(sav), bc(qi * (y == 1)), bc(qi * (y == 0)), bc(selected.astype(float)), a
