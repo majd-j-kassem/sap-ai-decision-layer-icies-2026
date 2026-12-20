@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Review strategies by load (reference reviewer $a_0=0.95$, $a_{min}=0.7$, $k=0.1$; thresholds 0.50/0.75; feature set A, temporal test period, orders). Value in k\$ per test period with 95\% CI over days; reviews per day in orders.}
+\label{tab:strategies}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccrrrr}
+\toprule
+Model & Strategy & value @0.5 & value @1 & value @1.5 & value @2 & rev./d @0.5 & rev./d @1 & rev./d @1.5 & rev./d @2 \\
+\midrule
+LightGBM & No review & 130.6 [124.1, 137.4] & 130.6 [124.1, 137.4] & 130.6 [124.1, 137.4] & 130.6 [124.1, 137.4] & 0.0 & 0.0 & 0.0 & 0.0 \\
+ & FIFO & 133.2 [127.1, 139.6] & 131.1 [125.2, 137.2] & 127.3 [121.5, 133.3] & 124.4 [118.7, 130.6] & 21.9 & 19.2 & 14.6 & 10.9 \\
+ & Top-$C$ most confident & 133.2 [127.1, 139.6] & 130.2 [124.3, 136.3] & 124.6 [118.9, 130.6] & 120.6 [114.8, 126.6] & 21.9 & 19.2 & 14.6 & 10.9 \\
+ & Top-$C$ most uncertain & 133.2 [127.1, 139.6] & 132.1 [126.2, 138.3] & 130.1 [124.4, 136.2] & 128.2 [122.5, 134.4] & 21.9 & 19.2 & 14.6 & 10.9 \\
+ & Value-of-review rule & 135.6 [129.4, 142.3] & 134.6 [128.5, 141.2] & 133.4 [127.2, 140.0] & 132.9 [126.6, 139.6] & 12.3 & 10.3 & 5.6 & 2.7 \\
+\midrule
+LightGBM, class-weighted & No review & 131.1 [124.8, 138.0] & 131.1 [124.8, 138.0] & 131.1 [124.8, 138.0] & 131.1 [124.8, 138.0] & 0.0 & 0.0 & 0.0 & 0.0 \\
+ & FIFO & 133.6 [127.6, 140.1] & 131.5 [125.8, 137.7] & 126.9 [121.3, 132.9] & 124.8 [119.2, 130.9] & 21.8 & 19.2 & 13.7 & 10.9 \\
+ & Top-$C$ most confident & 133.6 [127.6, 140.1] & 130.6 [125.0, 136.8] & 124.1 [118.6, 130.2] & 121.2 [115.6, 127.5] & 21.8 & 19.2 & 13.7 & 10.9 \\
+ & Top-$C$ most uncertain & 133.6 [127.6, 140.1] & 132.5 [126.7, 138.9] & 130.1 [124.4, 136.0] & 128.7 [123.0, 134.6] & 21.8 & 19.2 & 13.7 & 10.9 \\
+ & Value-of-review rule & 136.1 [129.8, 142.7] & 135.0 [129.1, 141.6] & 133.6 [127.5, 140.1] & 133.3 [127.2, 139.9] & 12.3 & 10.2 & 4.6 & 2.6 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Load is the escalated backlog per day divided by the review capacity $C$; over-capacity orders get their band action; calibration is prior-shift for the class-weighted model and none otherwise.}
+\end{table*}

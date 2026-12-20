@@ -1,0 +1,19 @@
+{
+  "F1": [
+    "results/task2/partA_calibration_methods.csv"
+  ],
+  "F2": [
+    "results/task3/partT3_results.csv.gz"
+  ],
+  "F3": [
+    "results/task3/partT3_results.csv.gz",
+    "results/task3/partT3_capacity.csv"
+  ],
+  "F4": [
+    "results/cache/temporal_A_lgbm_balanced.npz (cached predictions)"
+  ],
+  "F5": [
+    "results/cache/temporal_A_lgbm_balanced.npz",
+    "results/task3/partT3_capacity.csv"
+  ]
+}

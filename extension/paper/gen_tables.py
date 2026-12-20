@@ -1,0 +1,200 @@
+"""Generate tables/T1..T6.tex (booktabs) from the result files of extension/clean_pipeline. No number is typed here: every value is read from
+a CSV/JSON (or, for the ICIES 'reported' column, parsed from the camera-ready .tex). tables/_sources.json lists the files each table reads."""
+import json, re, sys
+from pathlib import Path
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+CP = HERE.parent / "clean_pipeline"
+RES = CP / "results"
+TAB = HERE / "tables"; TAB.mkdir(exist_ok=True)
+sys.path.insert(0, str(CP))
+from src import data as D
+
+CFG = D.load_config(str(CP / "config.yaml"))
+MAINCAL = CFG["task3"]["main_calibration"]
+REF = CFG["task2"]["reviewer"]["reference"]
+REF_SET = f"acc0={REF['acc_0']}|min={REF['acc_min']}|k={REF['k']}"
+MODELS = {"lgbm_plain": "LightGBM", "lgbm_balanced": "LightGBM, class-weighted"}
+METH = {"none": "raw", "platt": "Platt", "isotonic": "isotonic", "prior_shift": "prior-shift", "venn_abers": "Venn-Abers"}
+SRC = {}
+
+
+def tex(s): return str(s).replace("%", r"\%").replace("&", r"\&").replace("_", r"\_")
+def ci(v, lo, hi, d=3): return f"{v:.{d}f} [{lo:.{d}f}, {hi:.{d}f}]"
+def pc(v, lo=None, hi=None, d=1): return f"{100 * v:.{d}f}" if lo is None else f"{100 * v:.{d}f} [{100 * lo:.{d}f}, {100 * hi:.{d}f}]"
+def k(v, lo=None, hi=None): return f"{v / 1000:.1f}" if lo is None else f"{v / 1000:.1f} [{lo / 1000:.1f}, {hi / 1000:.1f}]"
+
+
+def table(name, caption, label, header, rows, colspec, note=None, size="footnotesize", star=False, group_breaks=()):
+    env = "table*" if star else "table"
+    L = [f"\\begin{{{env}}}[t]", "\\centering", f"\\{size}", f"\\caption{{{caption}}}", f"\\label{{{label}}}", ("\\resizebox{\\linewidth}{!}{%" if "p{" not in colspec else "\\setlength{\\tabcolsep}{3pt}"), f"\\begin{{tabular}}{{{colspec}}}", "\\toprule",
+         " & ".join(header) + r" \\", "\\midrule"]
+    for i, r in enumerate(rows):
+        if i in group_breaks: L.append("\\midrule")
+        L.append(" & ".join(r) + r" \\")
+    L += ["\\bottomrule", "\\end{tabular}" + ("}" if "p{" not in colspec else "")]
+    if note: L.append(f"\\par\\smallskip\\parbox{{0.95\\linewidth}}{{\\{size}\\emph{{Note.}} {note}}}")
+    L.append(f"\\end{{{env}}}")
+    (TAB / f"{name}.tex").write_text("\n".join(L) + "\n")
+
+
+def t1():
+    M = pd.read_csv(RES / "model_metrics.csv"); SRC["T1"] = ["clean_pipeline/results/model_metrics.csv"]
+    M = M[(M.metric == "roc_auc") & (M.calibration == "none") & M.model.isin(MODELS)]
+    rows = []
+    for sp in ("item", "order", "temporal"):
+        r = [sp]
+        for fs in ("A", "B"):
+            for mk in MODELS:
+                x = M[(M.split == sp) & (M.feature_set == fs) & (M.model == mk)].iloc[0]
+                r.append(ci(x.value, x.ci_lo, x.ci_hi))
+        rows.append(r)
+    table("T1", "ROC-AUC on the test part by split and feature set, with 95\\% bootstrap CIs.", "tab:auc",
+          ["Split", "A, plain", "A, class-weighted", "B, plain", "B, class-weighted"], rows, "lcccc",
+          note="Test rows are scored per item and the bootstrap resamples whole orders; predictions for the order split are not cached, so an order-level AUC is not available for it (QUESTIONS Q19). "
+               "Set A: the five ICIES features; set B: all columns known at order time.")
+
+
+def t2():
+    A = pd.read_csv(RES / "task2" / "partA_calibration_methods.csv"); T = pd.read_csv(RES / "task3" / "partT3_results.csv.gz")
+    SRC["T2"] = ["clean_pipeline/results/task2/partA_calibration_methods.csv", "clean_pipeline/results/task3/partT3_results.csv.gz"]
+    A = A[A.feature_set == "A"]
+    rowsA, rowsB, breaks = [], [], []
+    for sp in ("order", "temporal"):
+        for mk in MODELS:
+            breaks.append(len(rowsA))
+            for me in METH:
+                x = A[(A.split == sp) & (A.model == mk) & (A.calibration == me)].iloc[0]
+                lab = [sp, MODELS[mk] if me == "none" else "", METH[me]]
+                rowsA.append(lab + [ci(x.ece, x.ece_lo, x.ece_hi, 4), pc(x["local_gap_t0.5"], d=1), pc(x["local_gap_t0.75"], d=1)])
+                v = "--"
+                if sp == "temporal" and me in CFG["task3"]["calibrations"][mk]:
+                    t = T[(T.model == mk) & (T.feature_set == "A") & (T.calibration == me) & (T.thresholds == "fixed") & (T.strategy == "none") & (T.load_target == 1.0) & (T.load_def == "backlog") &
+                          (T["mode"] == "auto") & (T.medium_action == "band") & (T.cost_variant == "existing") & (T.setting == REF_SET)]
+                    if len(t) == 1: v = k(t.iloc[0].saving, t.iloc[0].saving_lo, t.iloc[0].saving_hi)
+                rowsB.append(lab + [pc(x.share_LOW), pc(x.share_MEDIUM), pc(x.share_HIGH), pc(x.review_share, x.review_share_lo, x.review_share_hi), pc(x.expedite_share, x.expedite_share_lo, x.expedite_share_hi), v])
+    table("T2a", "Calibration of the LightGBM models, feature set A: global ECE (10 bins) with 95\\% CI and local calibration gap in a $\\pm0.05$ window around the thresholds (percentage points).", "tab:calib-ece",
+          ["Split", "Model", "Method", "ECE [95\\% CI]", "gap at 0.50", "gap at 0.75"], rowsA, "lllccc", group_breaks=tuple(breaks[1:]),
+          note="Methods are fitted on the calibration part only; prior-shift uses the late rate of the training part. Rows are items, CIs resample orders.")
+    table("T2b", "Effect of calibration on routing, thresholds 0.50/0.75, feature set A: band shares, review share (MEDIUM+HIGH), expedite share (HIGH), in \\%; value in k\\$ per test period at order level (no review, band actions).", "tab:calib-routing",
+          ["Split", "Model", "Method", "LOW", "MEDIUM", "HIGH", "Review [95\\% CI]", "Expedite [95\\% CI]", "Value"], rowsB, "lllrrrccc", group_breaks=tuple(breaks[1:]), star=True,
+          note="Value is available at order level for the temporal split and the calibrations used in the review-strategy analysis only (``--'' otherwise).")
+
+
+def reviewers(T, mk, fs=("A",)):
+    cal = MAINCAL[mk]
+    return T[(T.model == mk) & T.feature_set.isin(fs) & (T.calibration == cal) & (T.thresholds == "fixed") & (T.load_def == "backlog") & (T["mode"] == "auto") & (T.medium_action == "band") & (T.cost_variant == "existing")]
+
+
+def t3():
+    T = pd.read_csv(RES / "task3" / "partT3_results.csv.gz"); SRC["T3"] = ["clean_pipeline/results/task3/partT3_results.csv.gz"]
+    loads = sorted(T.load_target.unique()); names = {"none": "No review", "fifo": "FIFO", "topC_confident": "Top-$C$ most confident", "topC_uncertain": "Top-$C$ most uncertain", "vor": "Value-of-review rule"}
+    rows, breaks = [], []
+    for mk in MODELS:
+        g = reviewers(T, mk); g = g[g.setting == REF_SET]
+        breaks.append(len(rows))
+        for st, nm in names.items():
+            r = [MODELS[mk] if st == "none" else "", nm]
+            for l in loads:
+                x = g[(g.strategy == st) & (g.load_target == l)].iloc[0]
+                r.append(k(x.saving, x.saving_lo, x.saving_hi))
+            for l in loads:
+                x = g[(g.strategy == st) & (g.load_target == l)].iloc[0]
+                r.append(f"{x.reviews_per_day:.1f}")
+            rows.append(r)
+    table("T3", f"Review strategies by load (reference reviewer $a_0={REF['acc_0']}$, $a_{{min}}={REF['acc_min']}$, $k={REF['k']}$; thresholds 0.50/0.75; feature set A, temporal test period, orders). "
+          "Value in k\\$ per test period with 95\\% CI over days; reviews per day in orders.", "tab:strategies",
+          ["Model", "Strategy"] + [f"value @{l:g}" for l in loads] + [f"rev./d @{l:g}" for l in loads], rows, "ll" + "c" * len(loads) + "r" * len(loads), group_breaks=tuple(breaks[1:]), star=True,
+          note="Load is the escalated backlog per day divided by the review capacity $C$; over-capacity orders get their band action; calibration is prior-shift for the class-weighted model and none otherwise.")
+
+
+def t4():
+    T = pd.read_csv(RES / "task3" / "partT3_results.csv.gz"); SRC["T4"] = ["clean_pipeline/results/task3/partT3_results.csv.gz"]
+    loads = sorted(T.load_target.unique()); ks = sorted(T.k.unique())
+    rows, breaks = [], []
+    for mk in MODELS:
+        g = reviewers(T, mk)
+        for blk, (strat, col, nm) in enumerate([("vor", "d_vor_perfect_plan", "Planning gap"), ("vor_perfect_plan", "optimism", "Optimism")]):
+            breaks.append(len(rows))
+            for kk in ks:
+                s = f"acc0={REF['acc_0']}|k=0" if kk == 0 else f"acc0={REF['acc_0']}|min={REF['acc_min']}|k={kk:g}"
+                r = [MODELS[mk] if (blk == 0 and kk == ks[0]) else "", nm if kk == ks[0] else "", f"{kk:g}"]
+                for l in loads:
+                    x = g[(g.strategy == strat) & (g.load_target == l) & (g.setting == s)].iloc[0]
+                    r.append(k(x[col], x[col + "_lo"], x[col + "_hi"]))
+                rows.append(r)
+    table("T4", "Cost of the perfect-reviewer assumption (k\\$ per test period, 95\\% CI over days; feature set A). Planning gap: value of planning with the true accuracy curve minus planning with accuracy 1, both evaluated with load-dependent accuracy. "
+          "Optimism: value promised by the perfect-reviewer analysis minus the value realised.", "tab:gap", ["Model", "Quantity", "$k$"] + [f"load {l:g}" for l in loads], rows, "lllcccc", group_breaks=tuple(breaks[1:]), star=True,
+          note=f"Reviewer: $a_0={REF['acc_0']}$, $a_{{min}}={REF['acc_min']}$ (for $k=0$ accuracy stays at $a_0$). Over-capacity orders get the band action.")
+
+
+def t5():
+    V = pd.read_csv(CP / "verification" / "results.csv"); VAL = pd.read_csv(CP / "verification" / "validation.csv")
+    SRC["T5"] = ["clean_pipeline/verification/results.csv", "clean_pipeline/verification/validation.csv"]
+    pols = {"fixed": "(1) fixed 0.50/0.75, FIFO", "icies": "(2) ICIES 0.30/0.70, FIFO", "vor": "(3) value-of-review rule"}
+    rows, breaks = [], []
+    for mode, mn in (("auto", "band action"), ("unreviewed", "no action")):
+        breaks.append(len(rows))
+        for pk, pn in pols.items():
+            g = V[(V["mode"] == mode) & (V.policy == pk)]
+            def holds(prop):
+                x = g[g.property == prop]; return f"{int((x.verdict == 'holds').sum())}/{len(x)}"
+            sm = g[g.detail == "smallest B with A[] qlen <= B"]; p4 = g[(g.property == "P4") & g.detail.str.startswith("P(day")]; p5 = g[g.property == "P5"]
+            rows.append([mn if pk == "fixed" else "", pn, holds("P1"), f"{int(sm.value.min())}--{int(sm.value.max())}; {int((sm.verdict == 'holds').sum())}/{len(sm)} $\\le C$", holds("P2-overflow"), holds("P3"),
+                         f"{pc(p4.value.min())}--{pc(p4.value.max())}", f"{pc(p5.value.min())}--{pc(p5.value.max())}"])
+    table("T5a", "Verification of the three routing policies in UPPAAL (class-weighted model, feature set A; 4 loads $\\times$ 2 reviewers = 8 configurations per cell). Entries are the number of configurations in which the property holds, or ranges over configurations.",
+          "tab:verification", ["Over-capacity", "Policy", "P1 sanity (holds by the timing abstraction)", "P2 smallest queue bound $B$", "P2 no wait beyond $C$", "P3 timeliness", "P4 harmful day, \\% of days", "P5 environment property (depends only on arrivals and $C$), \\% of days"],
+          rows, "p{1.4cm}p{2.4cm}p{1.6cm}p{1.7cm}p{1.4cm}p{1.4cm}p{1.7cm}p{2.1cm}", star=True, group_breaks=tuple(breaks[1:]),
+          note="P4 and P5 are SMC estimates; P1 holds because a day has room for exactly $C$ reviews (a sanity check of the model, not a result about the policies); P5 depends only on the arrival distribution and $C$, so it is the same for every policy at a given load.")
+    rows = []
+    for met in ("mean daily value ($)", "mean daily value, no review ($)", "reviews per day"):
+        for pk, pn in pols.items():
+            x = VAL[(VAL.metric == met) & (VAL.policy == pk)]
+            rows.append([met.replace("($)", "").replace("$", "").strip() if pk == "fixed" else "", pn, f"{int(x.agrees.sum())}/{len(x)}", f"{x.rel_diff_pct.mean():.2f}", f"{x.rel_diff_pct.abs().max():.2f}"])
+    table("T5b", "Validation of the UPPAAL SMC model against the Python simulation for the same policy, load, reviewer and scenario (48 configurations).", "tab:validation",
+          ["Metric", "Policy", "Agree", "Mean diff (\\%)", "Max $|$diff$|$ (\\%)"], rows, "llccc",
+          note="Agreement: SMC mean inside the Python day-bootstrap CI (reviews per day: within 2\\% or inside the SMC CI).")
+
+
+def parse_paper():
+    t = (CP.parents[1] / "latex" / "release" / "ICIES2026_Kassem_Explainable__SAP.tex").read_text()
+    g = lambda pat: float(re.search(pat, t).group(1))
+    return {"auc": g(r"ROC-AUC\}=([0-9]+\.[0-9]+)"), "ece": g(r"ECE\}=([0-9]+\.[0-9]+)"), "medium": g(r"MEDIUM\}\) &= ([0-9]+\.[0-9]+)"), "high": g(r"HIGH\}\) &= ([0-9]+\.[0-9]+)"), "saving": g(r"Estimated saving rate & ([0-9]+\.[0-9]+)")}
+
+
+def t6():
+    P = parse_paper(); J = json.loads((CP.parent / "reproduction" / "verify_issues_output.json").read_text())
+    C = pd.read_csv(RES / "cost_icies_reproduction.csv"); M = pd.read_csv(RES / "model_metrics.csv"); E = pd.read_csv(RES / "calibration_ece.csv")
+    SRC["T6"] = ["latex/release/ICIES2026_Kassem_Explainable__SAP.tex", "extension/reproduction/verify_issues_output.json", "clean_pipeline/results/cost_icies_reproduction.csv", "clean_pipeline/results/model_metrics.csv", "clean_pipeline/results/calibration_ece.csv"]
+    auc = lambda sp: M[(M.split == sp) & (M.feature_set == "A") & (M.model == "lgbm_plain") & (M.metric == "roc_auc") & (M.calibration == "none")].iloc[0]
+    eceo = E[(E.split == "order") & (E.feature_set == "A") & (E.model == "lgbm_plain") & (E.calibration == "none")].iloc[0]
+    c_real, c_ices, c_paper = C.iloc[0], C.iloc[3], C.iloc[4]
+    a = auc("order")
+    rows = [
+        ["Test AUC", f"{P['auc']:.4f}", f"{J['m12_auc']:.4f} (script-12 model); {J['served_auc_on_test_split']:.4f} (served model)", f"{ci(a.value, a.ci_lo, a.ci_hi)} (order split, train-only)",
+         f"Served model was fitted on all rows including the test rows (AUC +{J['served_minus_refit09_auc']:.3f} over a train-only refit); item-level split."],
+        ["ECE on test rows", f"{P['ece']:.4f}", f"{J['served_testrows_ece10']:.4f} (served); {J['m12_ece10']:.4f} (script-12, raw)", f"{ci(eceo.ece, eceo.ece_lo, eceo.ece_hi, 4)} (train-only)",
+         "Reported ECE belongs to the model that saw the test rows; the model of script 12 was never calibrated (measured, not applied)."],
+        ["P(late $\\mid$ MEDIUM)", f"{P['medium']:.4f}", f"{P['medium']:.4f} (unweighted mean of sub-groups)", f"{J['rerun_decision_layer_bands']['MEDIUM']['late_rate']:.4f} (row-weighted)",
+         "Script 17 averages the per-action rates of a band without weighting by their sizes."],
+        ["P(late $\\mid$ HIGH)", f"{P['high']:.4f}", f"{P['high']:.4f} (unweighted)", f"{J['rerun_decision_layer_bands']['HIGH']['late_rate']:.4f} (row-weighted)", "Same cause."],
+        ["Economic saving", f"{P['saving']:.2f}\\%", f"{100 * c_real.expected_saving_rate:.2f}\\% (0.30/0.70, all rows, served model)",
+         f"{100 * c_paper.expected_saving_rate:.1f}\\% (0.50/0.75); {100 * c_ices.expected_saving_rate:.2f}\\% (0.30/0.70), train-only model, test rows",
+         "The figure comes from the 0.30/0.70 policy of scripts 26/27, not the 0.50/0.75 policy described in the text; leakage changes it little (served model on test rows only: " + f"{100 * C.iloc[1].expected_saving_rate:.2f}\\%), the policy changes it by a factor of {c_paper.expected_saving_rate / c_ices.expected_saving_rate:.1f}."],
+        ["Rows in label-conflicting feature tuples", "not reported", f"{100 * J['share_rows_in_conflicting_tuples']:.1f}\\%", "grouped splits by order",
+         f"Item-level split: {100 * J['share_test_rows_tuple_in_train']:.1f}\\% of test rows share their feature tuple with training rows."],
+    ]
+    table("T6", "ICIES conference results: reported, reproduced and corrected values.", "tab:icies", ["Quantity", "Reported (ICIES)", "Reproduced", "Corrected (this paper)", "Cause"], rows, "p{2.0cm}p{1.6cm}p{2.8cm}p{3.2cm}p{4.0cm}", star=True,
+          note="Reported values are read from the camera-ready LaTeX source; reproduced values from re-running the unchanged ICIES scripts (extension/REPRODUCTION.md); corrected values from the clean pipeline.")
+
+
+def main():
+    for f in (t1, t2, t3, t4, t5, t6): f()
+    (TAB / "_sources.json").write_text(json.dumps(SRC, indent=2))
+    print("wrote", sorted(p.name for p in TAB.glob("*.tex")))
+
+
+if __name__ == "__main__":
+    main()

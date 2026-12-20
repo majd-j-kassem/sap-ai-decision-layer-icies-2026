@@ -1,0 +1,7 @@
+__pycache__/
+*.pdf.bak
+main.aux
+main.bbl
+main.blg
+main.log
+main.out

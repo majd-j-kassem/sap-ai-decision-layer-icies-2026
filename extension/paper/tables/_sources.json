@@ -1,0 +1,26 @@
+{
+  "T1": [
+    "clean_pipeline/results/model_metrics.csv"
+  ],
+  "T2": [
+    "clean_pipeline/results/task2/partA_calibration_methods.csv",
+    "clean_pipeline/results/task3/partT3_results.csv.gz"
+  ],
+  "T3": [
+    "clean_pipeline/results/task3/partT3_results.csv.gz"
+  ],
+  "T4": [
+    "clean_pipeline/results/task3/partT3_results.csv.gz"
+  ],
+  "T5": [
+    "clean_pipeline/verification/results.csv",
+    "clean_pipeline/verification/validation.csv"
+  ],
+  "T6": [
+    "latex/release/ICIES2026_Kassem_Explainable__SAP.tex",
+    "extension/reproduction/verify_issues_output.json",
+    "clean_pipeline/results/cost_icies_reproduction.csv",
+    "clean_pipeline/results/model_metrics.csv",
+    "clean_pipeline/results/calibration_ece.csv"
+  ]
+}

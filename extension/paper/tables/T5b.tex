@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Validation of the UPPAAL SMC model against the Python simulation for the same policy, load, reviewer and scenario (48 configurations).}
+\label{tab:validation}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccc}
+\toprule
+Metric & Policy & Agree & Mean diff (\%) & Max $|$diff$|$ (\%) \\
+\midrule
+mean daily value & (1) fixed 0.50/0.75, FIFO & 16/16 & -0.29 & 1.26 \\
+ & (2) ICIES 0.30/0.70, FIFO & 16/16 & -0.65 & 10.19 \\
+ & (3) value-of-review rule & 16/16 & -0.13 & 1.04 \\
+mean daily value, no review & (1) fixed 0.50/0.75, FIFO & 16/16 & 0.03 & 0.22 \\
+ & (2) ICIES 0.30/0.70, FIFO & 16/16 & 0.68 & 2.08 \\
+ & (3) value-of-review rule & 16/16 & 0.18 & 0.70 \\
+reviews per day & (1) fixed 0.50/0.75, FIFO & 16/16 & -0.02 & 0.10 \\
+ & (2) ICIES 0.30/0.70, FIFO & 16/16 & -0.00 & 0.02 \\
+ & (3) value-of-review rule & 10/16 & -1.65 & 4.88 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Agreement: SMC mean inside the Python day-bootstrap CI (reviews per day: within 2\% or inside the SMC CI).}
+\end{table}
