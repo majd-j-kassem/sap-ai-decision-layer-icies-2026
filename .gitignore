@@ -34,3 +34,4 @@ scripts_and_models_backup/
 results/*.csv
 # Local Python virtual environment
 venv/
+.mypy_cache/

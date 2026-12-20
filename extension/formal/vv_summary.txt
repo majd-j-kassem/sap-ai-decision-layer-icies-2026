@@ -1,0 +1,45 @@
+
+## 1 environment
+python 3.12.3 | numpy 2.4.6 | pandas 3.0.5 | sklearn 1.9.0
+lightgbm 4.7.0
+mode: REAL DATA
+
+## 2 data
+rows=180519 (paper: 180519) | base late rate=0.5483 | missing feature cells=0
+distinct feature tuples=8045 | rows in tuples with CONFLICTING labels=169716 (94.0%) -> ceiling on achievable accuracy
+
+## 3 split, model quality, leakage
+estimator: lightgbm (params of 12_decision_layer.py); split 80/20 stratified seed 42; n_train=144415 n_test=36104 (paper n_test 36104)
+held-out ROC-AUC=0.7311 PR-AUC=0.8012 | train ROC-AUC=0.7435 (gap = overfit/in-sample optimism)
+Brier=0.1969 (constant-base-rate Brier=0.2477) | ECE10=0.0367
+mean predicted p=0.5116 vs observed late rate=0.5483  (class_weight='balanced' tends to inflate p)
+leakage check: 98.4% of held-out rows have a feature tuple that also occurs in train (high share = near-duplicate rows across the split; read together with the conflicting-label share above)
+
+## 4 risk bands + HITL vs paper
+PAPER policy 0.50/0.75: HITL(non-LOW) rate=0.3510 (paper 0.351)
+   LOW    n= 23432 (64.9%)  late rate=0.3855  95%CI[0.3786,0.3912]  paper=0.3855
+   MEDIUM n=  6308 (17.5%)  late rate=0.7670  95%CI[0.7581,0.7777]  paper=0.6789
+   HIGH   n=  6364 (17.6%)  late rate=0.9310  95%CI[0.9238,0.9370]  paper=0.932
+API policy 0.30/0.70: HITL(non-LOW) rate=0.9891
+   LOW    n=   395 (1.1%)  late rate=0.3367  95%CI[0.2962,0.3797]
+   MEDIUM n= 23606 (65.4%)  late rate=0.3955  95%CI[0.3891,0.4018]
+   HIGH   n= 12103 (33.5%)  late rate=0.8533  95%CI[0.8464,0.8597]
+policy disagreement rate (API vs paper) = 0.7970
+
+## 5 calibration: measure vs perform
+raw      : Brier=0.1969 ECE10=0.0367 AUC=0.7311
+isotonic : Brier=0.1953 ECE10=0.0024 AUC=0.7300
+   -> the paper says 'calibrated probabilities'; if raw ECE >> isotonic ECE, calibration was MEASURED but not PERFORMED in 12_decision_layer.py
+   isotonic bands PAPER: LOW n=23263 late=0.384, MEDIUM n=309 late=0.628, HIGH n=12532 late=0.851
+   isotonic bands API: LOW n=8 late=0.250, MEDIUM n=23497 late=0.386, HIGH n=12599 late=0.850
+
+## 6 economics: in-sample vs held-out, both policies
+PAPER 0.50/0.75: saving rate held-out=5.87% | in-sample(train rows)=5.74%   (C_L=100, C_I=10, HIGH x0.60 ASSUMED; MEDIUM no reduction)
+API 0.30/0.70: saving rate held-out=2.43% | in-sample(train rows)=2.31%   (C_L=100, C_I=10, HIGH x0.60 ASSUMED; MEDIUM no reduction)
+paper/script-27 reported saving rate = 3.40% (0.30/0.70, all rows, saved model)
+
+## 7 served model identity
+served model AUC on the split's test rows=0.7447 vs train-only refit 0.7311  gap=+0.0136 (gap>0.005 suggests it saw these rows)
+served model on ALL rows, API 0.30/0.70 (script 27 setting): saving rate=3.40%
+served model on ALL rows, PAPER 0.50/0.75: saving rate=13.16%
+served-vs-refit probability: mean abs diff on test rows=0.0378

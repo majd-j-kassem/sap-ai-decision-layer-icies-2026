@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.1//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_2.dtd'>
+<nta>
+<declaration>// spec_sla, requirement bound T = 2
+const int T = 2;
+clock x;</declaration>
+<template>
+<name>Review</name>
+<location id="id0" x="0" y="0"><name x="-20" y="10">Pending</name><label kind="invariant" x="-60" y="-40">x &lt;= T</label></location>
+<location id="id1" x="150" y="-60"><name x="140" y="-90">Resolved</name></location>
+<location id="id2" x="150" y="60"><name x="140" y="70">Escalated</name></location>
+<init ref="id0"/>
+<transition><source ref="id0"/><target ref="id1"/><label kind="comment" x="60" y="-40">review (approve/override/reject at any time, or never)</label></transition>
+<transition><source ref="id0"/><target ref="id2"/><label kind="guard" x="60" y="40">x == T</label><label kind="comment" x="60" y="60">sla_timeout</label></transition>
+<transition><source ref="id1"/><target ref="id1"/></transition>
+<transition><source ref="id2"/><target ref="id2"/></transition>
+</template>
+<system>Process = Review();
+system Process;</system>
+</nta>
