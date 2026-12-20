@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "smoke": false,
+  "bootstrap_n": 1000,
+  "rows": 180519,
+  "orders": 65752,
+  "config_sha256": "1165f4d684454ec027d04ad0b92e52d7a9b5722ba85d3d63a8ed16d365ab83c3",
+  "python": "3.12.3",
+  "icies_crosscheck": "max |p(refit from config) - p(committed models/lightgbm_model.joblib)| over all rows = 0",
+  "libraries": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "lightgbm": "4.7.0",
+    "matplotlib": "3.11.1",
+    "yaml": "6.0.3"
+  },
+  "runtime_seconds": 1576.7,
+  "git_commit": "6f4d809fa126f796b0bda545ea5ff1c2f7f9bc05"
+}

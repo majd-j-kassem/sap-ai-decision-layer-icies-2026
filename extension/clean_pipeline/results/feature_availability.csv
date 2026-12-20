@@ -1,0 +1,58 @@
+column,known_at_order_time,role,reason,feature_kind,in_feature_set_A,in_feature_set_B
+Type,yes,feature,payment type chosen at checkout,cat,False,True
+Days for shipping (real),no,outcome,realised shipping duration; the target is derived from it,,False,False
+Days for shipment (scheduled),yes,feature,scheduled lead time fixed at order time (a function of shipping mode),num,False,True
+Benefit per order,no,outcome,realised profit; depends on cost data not available at order time (see QUESTIONS.md Q1),,False,False
+Sales per customer,yes,duplicate,identical to Order Item Total in all rows,,False,False
+Delivery Status,no,outcome,realised delivery result; encodes the target directly,,False,False
+Late_delivery_risk,no,target,the prediction target,,False,False
+Category Id,yes,duplicate,id of Category Name,,False,False
+Category Name,yes,feature,product category of the ordered item,cat,False,True
+Customer City,yes,feature,customer master data,cat,False,True
+Customer Country,yes,feature,customer master data,cat,False,True
+Customer Email,yes,pii,masked constant,,False,False
+Customer Fname,yes,pii,personal name; not a causal driver,,False,False
+Customer Id,yes,identifier,identifier; would let models memorise customers (see QUESTIONS.md Q4),,False,False
+Customer Lname,yes,pii,personal name; not a causal driver,,False,False
+Customer Password,yes,pii,masked constant,,False,False
+Customer Segment,yes,feature,customer master data,cat,False,True
+Customer State,yes,feature,customer master data,cat,False,True
+Customer Street,yes,pii,street address; near-unique,,False,False
+Customer Zipcode,yes,duplicate,near-unique and redundant with city/state,,False,False
+Department Id,yes,duplicate,id of Department Name,,False,False
+Department Name,yes,feature,product department,cat,False,True
+Latitude,yes,feature,store/customer location,num,False,True
+Longitude,yes,feature,store/customer location,num,False,True
+Market,yes,feature,sales market of the order,cat,True,True
+Order City,yes,feature,destination known at order time,cat,False,True
+Order Country,yes,feature,destination known at order time,cat,False,True
+Order Customer Id,yes,identifier,identifier (same as Customer Id),,False,False
+order date (DateOrders),yes,date_source,order timestamp; used for temporal split and derived date parts,,False,False
+Order Id,yes,identifier,order identifier; used only for grouping splits and bootstrap,,False,False
+Order Item Cardprod Id,yes,duplicate,same as Product Card Id,,False,False
+Order Item Discount,yes,feature,discount agreed at order time,num,False,True
+Order Item Discount Rate,yes,feature,discount agreed at order time,num,False,True
+Order Item Id,yes,identifier,item identifier,,False,False
+Order Item Product Price,yes,duplicate,identical to Product Price in all rows,,False,False
+Order Item Profit Ratio,no,outcome,realised profit ratio (see QUESTIONS.md Q1),,False,False
+Order Item Quantity,yes,feature,ordered quantity,num,True,True
+Sales,yes,feature,list value of the item at order time,num,False,True
+Order Item Total,yes,feature,item total after discount at order time,num,False,True
+Order Profit Per Order,no,outcome,realised profit; same as Benefit per order,,False,False
+Order Region,yes,feature,destination region,cat,True,True
+Order State,yes,feature,destination known at order time,cat,False,True
+Order Status,no,outcome,fulfilment status (COMPLETE or CANCELED or ...) is only determined after the order,,False,False
+Order Zipcode,yes,missing,mostly missing,,False,False
+Product Card Id,yes,feature,product ordered,cat,False,True
+Product Category Id,yes,duplicate,id of Category Name,,False,False
+Product Description,yes,missing,empty in all rows,,False,False
+Product Image,yes,duplicate,one URL per product; redundant with Product Card Id,,False,False
+Product Name,yes,duplicate,one name per product; redundant with Product Card Id,,False,False
+Product Price,yes,feature,list price,num,True,True
+Product Status,yes,constant,constant,,False,False
+shipping date (DateOrders),no,outcome,realised shipping timestamp,,False,False
+Shipping Mode,yes,feature,chosen at order time,cat,True,True
+order_weekday,yes,feature,weekday of the order timestamp,cat,False,True
+order_month,yes,feature,month of the order timestamp,cat,False,True
+order_hour,yes,feature,hour of the order timestamp,cat,False,True
+order_dom,yes,feature,day of month of the order timestamp,num,False,True
