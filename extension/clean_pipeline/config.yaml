@@ -135,6 +135,11 @@ icies_reproduction:
     objective: binary
   committed_model_path: ../../models/lightgbm_model.joblib   # optional, read-only cross-check
 
+# ---- Report (RESULTS.md) ---------------------------------------------------------------------------------
+report:
+  min_effect_pp: 0.5                  # an escalation change smaller than this (percentage points) is called negligible even if its CI excludes 0
+  min_effect_ece: 0.005               # an ECE change smaller than this is called negligible
+
 # ---- Smoke test overrides (used by tests; never for reported numbers) ------------------------------------
 smoke:
   n_orders: 1500

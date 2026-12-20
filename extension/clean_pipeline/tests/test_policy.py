@@ -32,3 +32,11 @@ def test_grid_contains_main_policy_and_all_combinations(cfg):
     pols = P.grid_policies(cfg)
     assert (cfg["policy"]["main"]["low"], cfg["policy"]["main"]["high"]) in pols
     assert len(pols) == len(cfg["policy"]["grid"]["low"]) * len(cfg["policy"]["grid"]["high"])
+
+
+def test_effect_verdict_uses_materiality_threshold():
+    from src.results_md import effect_verdict
+    assert effect_verdict(0.6, 0.9, 0.5) == "raises"
+    assert effect_verdict(-0.9, -0.6, 0.5) == "lowers"
+    assert effect_verdict(-0.03, -0.01, 0.5) == "negligible"      # excludes 0 but is far too small to matter
+    assert effect_verdict(0.1, 1.0, 0.5) == "unclear"

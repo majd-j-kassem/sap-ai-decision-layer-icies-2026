@@ -46,7 +46,7 @@ def main(argv=None):
             X = df[num + cat]
             for key in M.model_keys(cfg):
                 ts = time.time()
-                model = M.make_model(key, num, cat, cfg, smoke=a.smoke).fit(X.iloc[tr], y_all[tr])
+                model = M.finalize_for_prediction(M.make_model(key, num, cat, cfg, smoke=a.smoke).fit(X.iloc[tr], y_all[tr]))
                 p_cal = model.predict_proba(X.iloc[ca])[:, 1]; p_te = model.predict_proba(X.iloc[te])[:, 1]
                 for method in cfg["calibration"]["methods"]:
                     cal = C.Calibrator(method, cfg["calibration"]["platt_clip"]).fit(p_cal, y_all[ca], ca)
@@ -69,7 +69,7 @@ def main(argv=None):
         raw = esc_store[(split, fs, key, "none")]
         ci = cfg["bootstrap"]["ci"]
         row = {"split": split, "feature_set": fs, "model": key, "calibration": method}
-        for nm in ("escalation_share", "share_MEDIUM", "share_HIGH"):
+        for nm in ("escalation_share", "share_MEDIUM", "share_HIGH", "ece"):
             for tag, v in (("raw", raw[nm]), (method, arr[nm])):
                 pt, lo, hi = MT.summarize(v, ci); row[f"{nm}_{'raw' if tag == 'raw' else 'cal'}"] = pt; row[f"{nm}_{'raw' if tag == 'raw' else 'cal'}_lo"] = lo; row[f"{nm}_{'raw' if tag == 'raw' else 'cal'}_hi"] = hi
             pt, lo, hi = MT.summarize(arr[nm] - raw[nm], ci)

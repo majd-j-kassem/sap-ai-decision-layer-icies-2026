@@ -81,6 +81,6 @@ def evaluate_cell(key, p, y, boot, cfg):
                 _put(crow, f"{kind}_saving_{nm}", boot.summarize(col(f"{pk}|{sfx}_{nm}")))
         out["cost"].append(crow)
         if row["is_main"]:
-            store = {"escalation_share": esc, "share_MEDIUM": col(f"{pk}|n_MEDIUM") / one, "share_HIGH": col(f"{pk}|n_HIGH") / one}
+            store = {"ece": eceA, "escalation_share": esc, "share_MEDIUM": col(f"{pk}|n_MEDIUM") / one, "share_HIGH": col(f"{pk}|n_HIGH") / one}
     out["main_arrays"] = store
     return out

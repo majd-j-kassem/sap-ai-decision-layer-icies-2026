@@ -33,3 +33,16 @@ def test_cost_model_on_hand_computed_rows(cfg):
     exp, real = K.per_row_savings(p, y, band, cfg)
     # LOW: 0 ; MEDIUM: no residual reduction, pays C_I=10 -> -10 ; HIGH: 0.9*100*(1-0.6) - 10 = 26
     assert np.allclose(exp, [0, -10, 26]) and np.allclose(real, [0, -10, 100 * 0.4 - 10])
+
+
+def test_random_forest_probabilities_are_bitwise_reproducible(cfg):
+    import pandas as pd
+    from src import models as M
+    rng = np.random.default_rng(0)
+    X = pd.DataFrame({"a": rng.random(3000), "b": rng.integers(0, 5, 3000).astype(str), "c": rng.random(3000)})
+    y = (rng.random(3000) < 0.3 + 0.4 * X["a"]).astype(int).to_numpy()
+    out = []
+    for _ in range(3):
+        m = M.finalize_for_prediction(M.make_model("rf_plain", ["a", "c"], ["b"], cfg, smoke=True).fit(X.iloc[:2000], y[:2000]))
+        out.append(m.predict_proba(X.iloc[2000:])[:, 1])
+    assert np.array_equal(out[0], out[1]) and np.array_equal(out[0], out[2])

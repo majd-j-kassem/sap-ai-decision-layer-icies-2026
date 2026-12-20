@@ -68,3 +68,12 @@ def make_model(key, numeric, categorical, cfg, smoke=False):
     else:
         est = LGBMClassifier(class_weight=cw, random_state=seed, verbosity=-1, **mc)
     return Pipeline([("prep", build_preprocessor(numeric, categorical, cfg)), ("model", est)])
+
+
+def finalize_for_prediction(model):
+    """Random forests average trees across threads in a non-deterministic order, which changes the last bits of the
+    probabilities between runs (and, through ties, isotonic fits). Predict single-threaded so results are bitwise reproducible."""
+    est = getattr(model, "named_steps", {}).get("model")
+    if est is not None and hasattr(est, "n_jobs"):
+        est.set_params(n_jobs=1)
+    return model

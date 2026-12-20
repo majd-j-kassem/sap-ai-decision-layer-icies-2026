@@ -15,6 +15,14 @@ def ci(df, name, d=3, pct=False):
     return df[name].map(f) + " [" + df[name + "_lo"].map(f) + ", " + df[name + "_hi"].map(f) + "]"
 
 
+def effect_verdict(lo, hi, min_effect):
+    """'raises' / 'lowers' only if the whole interval is beyond +-min_effect; 'negligible' if it lies within; else 'unclear'."""
+    if lo > min_effect: return "raises"
+    if hi < -min_effect: return "lowers"
+    if lo >= -min_effect and hi <= min_effect: return "negligible"
+    return "unclear"
+
+
 def md(df):
     cols = list(df.columns)
     lines = ["| " + " | ".join(cols) + " |", "|" + "|".join("---" for _ in cols) + "|"]
@@ -54,6 +62,14 @@ def write_results_md(out, cfg, manifest, path):
         rows.append(r)
     L += ["## 3. Discrimination and Brier (uncalibrated probabilities, test part)",
           "_Source: `results/model_metrics.csv` (also calibrated variants); config keys `models.*`, `class_weights`, `baselines`, `bootstrap`._", "", md(pd.DataFrame(rows)), ""]
+
+    piv = m[m.metric == "roc_auc"].pivot_table(index=["feature_set", "model"], columns="split", values="value", sort=False)
+    piv = piv[["item", "order", "temporal"]].copy()
+    piv["item - order"] = piv["item"] - piv["order"]; piv["item - temporal"] = piv["item"] - piv["temporal"]
+    pv = piv.reset_index().rename(columns={"feature_set": "set"})
+    for c_ in ("item", "order", "temporal", "item - order", "item - temporal"): pv[c_] = pv[c_].map(lambda v: f"{v:+.3f}" if "-" in c_ else f"{v:.3f}")
+    L += ["## 3b. ROC-AUC by split (point estimates; intervals in section 3)",
+          "_Source: `results/model_metrics.csv`. The `item - order` column is the part of the ICIES-style AUC that a random item split adds relative to a split grouped by order._", "", md(pv), ""]
 
     e = rd("calibration_ece.csv"); e = e[e.model.isin(mm)]
     thr = cfg["calibration"]["local_thresholds"]
@@ -103,11 +119,29 @@ def write_results_md(out, cfg, manifest, path):
     L += ["## 8. The ICIES saving under its real conditions",
           f"_Source: `results/cost_icies_reproduction.csv`; config key `icies_reproduction.*`. Cross-check: {manifest['icies_crosscheck']}._", "", md(icd), ""]
 
+    # ---- shares MEDIUM/HIGH raw vs calibrated
+    sh = k[["split", "feature_set", "model", "calibration"]].rename(columns={"feature_set": "set"}).copy()
+    for nm in ("MEDIUM", "HIGH"):
+        sh[f"{nm} share raw %"] = ci(k, f"share_{nm}_raw", pct=True)
+        sh[f"{nm} share calibrated %"] = ci(k, f"share_{nm}_cal", pct=True)
+    L += ["## 5b. Where calibration moves rows: MEDIUM and HIGH shares raw vs calibrated",
+          "_Source: `results/escalation_raw_vs_calibrated.csv`. Escalation (section 5) is MEDIUM + HIGH; this table shows the split between the two._", "", md(sh), ""]
+
+    # ---- does calibration reduce ECE? (paired)
+    me, mx = cfg["report"]["min_effect_ece"], cfg["report"]["min_effect_pp"]
+    ev = k[["split", "feature_set", "model", "calibration"]].rename(columns={"feature_set": "set"}).copy()
+    ev["ECE raw"] = ci(k, "ece_raw", 4); ev["ECE calibrated"] = ci(k, "ece_cal", 4); ev["difference"] = ci(k, "ece_diff", 4)
+    ev["effect on ECE"] = [("reduces" if h < -me else "increases" if l > me else "negligible" if (l >= -me and h <= me) else "unclear")
+                           for l, h in zip(k.ece_diff_lo, k.ece_diff_hi)]
+    L += ["## 5c. Does calibration reduce ECE on the test part? (paired bootstrap)",
+          f"_Source: `results/escalation_raw_vs_calibrated.csv`. 'reduces'/'increases' only if the whole interval is beyond ±{me} (`report.min_effect_ece`)._", "", md(ev), ""]
+
     # ---- automatic claim check
-    L += ["## 9. Claim check: does calibration change the escalation share?", "_Generated from section 5 (main models). 'raises' / 'lowers' mean the 95% interval of the paired difference excludes 0._", ""]
+    L += ["## 9. Claim check: does calibration raise the escalation share?",
+          f"_Generated from section 5 (main models). 'raises' / 'lowers': the whole 95% interval of the paired difference is beyond ±{mx} pp (`report.min_effect_pp`); 'negligible': the interval lies within ±{mx} pp; 'unclear': otherwise._", ""]
     verdict = []
     for _, r in k.iterrows():
-        v = "raises" if r.escalation_share_diff_lo > 0 else ("lowers" if r.escalation_share_diff_hi < 0 else "no detectable change")
+        v = effect_verdict(100 * r.escalation_share_diff_lo, 100 * r.escalation_share_diff_hi, mx)
         verdict.append({"split": r.split, "set": r.feature_set, "model": r.model, "calibration": r.calibration, "effect on escalation": v,
                         "difference (pp)": f"{100*r.escalation_share_diff:+.1f} [{100*r.escalation_share_diff_lo:+.1f}, {100*r.escalation_share_diff_hi:+.1f}]"})
     vd = pd.DataFrame(verdict)
@@ -115,7 +149,10 @@ def write_results_md(out, cfg, manifest, path):
     summ = vd.groupby(["split", "effect on escalation"]).size().reset_index(name="cells")
     L += ["Summary by split:", "", md(summ), ""]
     oth = vd[vd["effect on escalation"] != "raises"]
-    L += [f"Cells where calibration does NOT raise the escalation share: {len(oth)} of {len(vd)}." + (" They are listed in the table above." if len(oth) else ""), ""]
+    L += [f"Cells where calibration does NOT raise the escalation share: {len(oth)} of {len(vd)} (listed in the table above).", ""]
+    L += ["Reading notes (method limits, not results): intervals resample test orders only; models and calibrators are not refitted per replicate. "
+          "The local-gap intervals in section 4 are intervals of an absolute value and cannot reach below zero, so they are conservative near 0. "
+          "The `lookup` baseline on feature set B sees almost no repeated tuple, so it falls back to the base rate.", ""]
 
     L += ["## 10. What changed vs ICIES", "",
           "- One pipeline and one config; no hand-typed numbers. Original scripts are untouched.",
