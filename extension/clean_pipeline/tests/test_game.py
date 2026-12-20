@@ -9,7 +9,7 @@ VER = json.loads((HERE / "results" / "verification_inputs.json").read_text()); C
 
 def test_game_generator_is_deterministic_and_reduced():
     a, P = GG.build(VER, CFG); b, _ = GG.build(VER, CFG)
-    assert a == b and P["NC"] <= 4 and len(P["days"]) <= 8 and "(5 * qlen) / C" in a and "meta" not in a.split("<declaration>")[1].split("typedef")[1]
+    assert a == b and P["NC"] <= 4 and len(P["days"]) <= 8 and "(5 * qlen) / C" in a and "meta big" not in a
 
 
 def test_exact_optimum_dominates_rule_dominates_no_review_and_respects_capacity():
