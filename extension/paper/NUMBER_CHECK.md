@@ -1,3 +1,35 @@
+# Number check, fourth pass (Task 11: all section files 00 to 07, plus 08 and the appendix)
+
+Your text was not edited. Every number in the section files was compared with the generated tables in `tables/` (which are built from the result files) and, where a claim is not in a table, with the result files named below. Result: **10 points listed (items 1-7 and 10 need your decision or a wording change; item 8 matches; item 9 is a build note), everything else matches** (list of matches at the end).
+
+## Mismatches and scope problems
+
+| # | File, line | Your number or wording | Correct value | Source |
+|---|---|---|---|---|
+| 1 | `05_results.tex`, RQ3, planning paragraph | DataCo "promises 3.2k to 14.1k more ... loses 0.3k to 9.3k" next to Olist "0.03k to 5.36k" | The two sides use different scopes. DataCo 3.2k-14.1k and 0.3k-9.3k are the range of Table 4 (reference reviewer, feature set A). Olist 0.03k-5.36k is the range over all 224 settings. Over the same 224 settings DataCo is optimism 1.70k-18.31k and planning gap 0.10k-13.31k; on the Table 4o scope Olist optimism is 0.6k-3.9k. | `tables/T4.tex`, `tables/olist/T4o.tex`, `clean_pipeline_olist/GENERALISATION.md` line 19 |
+| 2 | `05_results.tex`, RQ2, Olist paragraph | "the calibrated plain model escalates no order" | True only for the prior-shift correction (0.0% escalated, value -0.0). Platt, isotonic and Venn-Abers on the plain model escalate 7.9%, 10.4% and 10.4% of orders and lose 15.2k, 19.8k and 19.9k. | `tables/olist/T2o.tex` |
+| 3 | `05_results.tex`, RQ5 | "0.990 for price or quantity corrections" | 0.989 (odds ratio 0.9895, CI [0.796, 1.230]); the table prints 0.989 | `bpic2019_feasibility/results/q2_models_secondary_proxy.csv`, `tables/T_bpic.tex` |
+| 4 | `05_results.tex` RQ3 and `06_discussion.tex` (construct validity) | "36 cost combinations" | The grid has 18 cost combinations (3 late costs x 3 intervention costs x 2 MEDIUM factors), each at 2 loads. The counts (27 of 36, 18 and 12 of 36) are correct per combination and load. | `paper/results_extra/T_sens.csv` (prior-shift rows: 36; rule beats all four in 27; FIFO worse than no review in 18, better in 12) |
+| 5 | `06_discussion.tex` (verification) | "the rule's review counts differ by 2-5%" | DataCo: mean -1.65%, maximum 4.88%, and only 10 of 16 configurations agree within the 2% tolerance. Olist: maximum 1.64%, all 16 agree. The "2-5%" is the DataCo range. | `tables/T5b.tex`, `tables/olist/T5o_val.tex` |
+| 6 | `00_front.tex` and `01_introduction.tex` | "moved 8-16% of orders from review to expediting" together with "without changing the review share" | In the pipeline MEDIUM and HIGH both count as review (review share = MEDIUM + HIGH), so the 7.7-16.4 points move from MEDIUM (review without automatic intervention) to HIGH (expedite). The review share stays at 35.1% -> 35.5%. The wording "from review to expediting" reads as a change in review share. | `tables/T2b.tex`, `clean_pipeline/RESULTS.md` |
+| 7 | `07_conclusion.tex` | "never lost to any alternative" | The abstract and introduction say "never lost significantly". The robust rule does lose significantly to the nominal rule in 98 of 224 DataCo settings; the plain rule never loses significantly. | `clean_pipeline_olist/results/robust/h2h_robust.csv`, `tables/olist/T_h2h.tex` |
+| 8 | `04_method.tex`, last paragraph and `01_introduction.tex` | "85 automated tests" | **Matches**: one pytest process over `clean_pipeline/tests`, `paper/tests` and `clean_pipeline_olist/tests` gives 85 passed (138 s). The BPIC loader and analysis have 3 more tests in their own environment (`bpic2019_feasibility/tests`), so 88 in total if you count them. | `pytest` run in this task |
+| 9 | Float placement (not a number) | `tab:olist-auc`, `tab:olist-strategies`, `tab:olist-verification` are cited in the main text | They were defined only in `supplement.tex`, so the main document had undefined references. I added `T1o`, `T3o`, `T5o` to the end of `appendix_additional.tex` so that they resolve; they are therefore also in the supplement. Remove them from the appendix if you prefer the supplement only (then the three citations need "Supplementary"). | `sections/appendix_additional.tex` |
+| 10 | `05_results.tex`, RQ4, game | "The simple rule therefore leaves nothing to gain from a more complex controller under the model" | Holds for the reduced game (4 order classes, 6 backlog levels, 8 day types, expectation abstraction); the discussion states this limit, the abstract and conclusion ("equals the exact optimum of a synthesized routing game") do not. | `clean_pipeline/verification/GAME.md` |
+
+## Numbers that match
+
+Abstract and introduction: 55% and 7% late (54.83%, 6.77%); 8-16% (7.7-16.4 points, CI above zero in all eight cells); 96% reviewed on Olist (95.8%); 1,792 comparisons (224 settings x 4 alternatives x 2 datasets); 132 of 168; robust rule never below no review at 0.10 (0 of 168 on both datasets); P2 and P3 only for the rules.
+RQ1: 0.726-0.735; 0.800 [0.794, 0.805], 0.769, 0.766; 81% (80.9% of item-split test orders also in train); Olist 7.8% to 3.5%; 0.783 [0.770, 0.795] and 0.677 [0.658, 0.694]; 0.614, 0.690, 0.700.
+RQ2: ECE 0.0083, 0.0363, 0.0069, 0.0441; gaps 8.1, 0.2, 0.4, 3.4; review share 35.1% and 35.5%; MEDIUM 14.7% to 4.5%; expedite 20.4% to 31.1%; value 64.9k [59.9, 70.2] to 131.1k [124.8, 138.0]; plain 130.6k; Olist ECE 0.3985, 95.8%, 79.7%, 161.5k, 6-19%, 12-35k, -35.3k, -12.2k.
+RQ3: 133.6k and 131.1k; 126.9k and 124.1k; 133.3k at load 2.0; 12.3 to 2.6 reviews per day; Olist -35.3k, -13.7k, -13.6k, 26.1 per day; h2h counts 224, 68, 90; 27, 9, 18 and 12; 131.1k and 104.1k at review cost 5; Olist 26.1 per day at cost 5.
+RQ4: game values 509,963 / 508,041 / 499,900 / 498,910, queue 20 against C = 22; 17.8% and 30.5%; 98 of 224; 0.65k; 22 of 168; queues 50, 69, 103, 185; P4' counts 8, 4, 0 of 8; 13-42% and 68-87% harmful days; 48 of 48 configurations per dataset.
+RQ5: 607 and 109 users; 0.997 [0.906, 1.098]; 0.969; 0.909; 0.906; upper limit about +10%.
+Case and method: 180,519 items, 98,977 late, 54.83%; 96,470 orders; 7.8%, 5.9%, 3.5%; 96 days (95 days between first and last test order, counted inclusively); 285 days; 35.10%, 3.40%, 0.679 and 0.767, 99.6%, 13.2%, 12.7%, 3.42%; tau_H = 10 / (100 x 0.4) = 0.25; 1,000 bootstraps; 200 SMC runs per query.
+Discussion: -0.8k to +1.7k and about 66k (T_sens.csv, MEDIUM factor 0.6 against 1.0, load 1).
+
+---
+
 # Number check, third pass (Task 6: 02_related_work, 04_method, 06_discussion, 08_declarations, appendix_corrections)
 
 Your text was not edited. Checked against `clean_pipeline/results`, `config.yaml`, `git` and the table sources.
