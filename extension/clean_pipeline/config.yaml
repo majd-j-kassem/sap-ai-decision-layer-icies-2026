@@ -1,0 +1,143 @@
+# Single source of every parameter used by the clean pipeline. No number is hand-typed anywhere else.
+seed: 42
+
+data:
+  path: ../../data/DataCoSupplyChainDataset.csv      # relative to this file; the CSV is not tracked by git
+  encoding: ISO-8859-1
+  target: Late_delivery_risk
+  order_id: Order Id
+  order_date: order date (DateOrders)
+  date_format: "%m/%d/%Y %H:%M"
+
+# ---- Feature sets ---------------------------------------------------------------------------------
+# A = the five ICIES features (continuity). B = every column marked known at order time with role
+# "feature" (see `columns`). Leaky / outcome / identifier / PII columns are excluded from both.
+feature_set_A:
+  categorical: [Shipping Mode, Market, Order Region]
+  numeric: [Order Item Quantity, Product Price]
+
+# known: is the value known when the order is placed (yes/no). role: feature | target | outcome |
+# identifier | pii | duplicate | constant | missing | date_source. kind: cat | num (features only).
+columns:
+  - {name: Type, known: yes, role: feature, kind: cat, reason: payment type chosen at checkout}
+  - {name: Days for shipping (real), known: no, role: outcome, reason: realised shipping duration; the target is derived from it}
+  - {name: Days for shipment (scheduled), known: yes, role: feature, kind: num, reason: scheduled lead time fixed at order time (a function of shipping mode)}
+  - {name: Benefit per order, known: no, role: outcome, reason: realised profit; depends on cost data not available at order time (see QUESTIONS.md Q1)}
+  - {name: Sales per customer, known: yes, role: duplicate, reason: identical to Order Item Total in all rows}
+  - {name: Delivery Status, known: no, role: outcome, reason: realised delivery result; encodes the target directly}
+  - {name: Late_delivery_risk, known: no, role: target, reason: the prediction target}
+  - {name: Category Id, known: yes, role: duplicate, reason: id of Category Name}
+  - {name: Category Name, known: yes, role: feature, kind: cat, reason: product category of the ordered item}
+  - {name: Customer City, known: yes, role: feature, kind: cat, reason: customer master data}
+  - {name: Customer Country, known: yes, role: feature, kind: cat, reason: customer master data}
+  - {name: Customer Email, known: yes, role: pii, reason: masked constant}
+  - {name: Customer Fname, known: yes, role: pii, reason: personal name; not a causal driver}
+  - {name: Customer Id, known: yes, role: identifier, reason: identifier; would let models memorise customers (see QUESTIONS.md Q4)}
+  - {name: Customer Lname, known: yes, role: pii, reason: personal name; not a causal driver}
+  - {name: Customer Password, known: yes, role: pii, reason: masked constant}
+  - {name: Customer Segment, known: yes, role: feature, kind: cat, reason: customer master data}
+  - {name: Customer State, known: yes, role: feature, kind: cat, reason: customer master data}
+  - {name: Customer Street, known: yes, role: pii, reason: street address; near-unique}
+  - {name: Customer Zipcode, known: yes, role: duplicate, reason: near-unique and redundant with city/state}
+  - {name: Department Id, known: yes, role: duplicate, reason: id of Department Name}
+  - {name: Department Name, known: yes, role: feature, kind: cat, reason: product department}
+  - {name: Latitude, known: yes, role: feature, kind: num, reason: store/customer location}
+  - {name: Longitude, known: yes, role: feature, kind: num, reason: store/customer location}
+  - {name: Market, known: yes, role: feature, kind: cat, reason: sales market of the order}
+  - {name: Order City, known: yes, role: feature, kind: cat, reason: destination known at order time}
+  - {name: Order Country, known: yes, role: feature, kind: cat, reason: destination known at order time}
+  - {name: Order Customer Id, known: yes, role: identifier, reason: identifier (same as Customer Id)}
+  - {name: order date (DateOrders), known: yes, role: date_source, reason: order timestamp; used for temporal split and derived date parts}
+  - {name: Order Id, known: yes, role: identifier, reason: order identifier; used only for grouping splits and bootstrap}
+  - {name: Order Item Cardprod Id, known: yes, role: duplicate, reason: same as Product Card Id}
+  - {name: Order Item Discount, known: yes, role: feature, kind: num, reason: discount agreed at order time}
+  - {name: Order Item Discount Rate, known: yes, role: feature, kind: num, reason: discount agreed at order time}
+  - {name: Order Item Id, known: yes, role: identifier, reason: item identifier}
+  - {name: Order Item Product Price, known: yes, role: duplicate, reason: identical to Product Price in all rows}
+  - {name: Order Item Profit Ratio, known: no, role: outcome, reason: realised profit ratio (see QUESTIONS.md Q1)}
+  - {name: Order Item Quantity, known: yes, role: feature, kind: num, reason: ordered quantity}
+  - {name: Sales, known: yes, role: feature, kind: num, reason: list value of the item at order time}
+  - {name: Order Item Total, known: yes, role: feature, kind: num, reason: item total after discount at order time}
+  - {name: Order Profit Per Order, known: no, role: outcome, reason: realised profit; same as Benefit per order}
+  - {name: Order Region, known: yes, role: feature, kind: cat, reason: destination region}
+  - {name: Order State, known: yes, role: feature, kind: cat, reason: destination known at order time}
+  - {name: Order Status, known: no, role: outcome, reason: fulfilment status (COMPLETE or CANCELED or ...) is only determined after the order}
+  - {name: Order Zipcode, known: yes, role: missing, reason: mostly missing}
+  - {name: Product Card Id, known: yes, role: feature, kind: cat, reason: product ordered}
+  - {name: Product Category Id, known: yes, role: duplicate, reason: id of Category Name}
+  - {name: Product Description, known: yes, role: missing, reason: empty in all rows}
+  - {name: Product Image, known: yes, role: duplicate, reason: one URL per product; redundant with Product Card Id}
+  - {name: Product Name, known: yes, role: duplicate, reason: one name per product; redundant with Product Card Id}
+  - {name: Product Price, known: yes, role: feature, kind: num, reason: list price}
+  - {name: Product Status, known: yes, role: constant, reason: constant}
+  - {name: shipping date (DateOrders), known: no, role: outcome, reason: realised shipping timestamp, after the order}
+  - {name: Shipping Mode, known: yes, role: feature, kind: cat, reason: chosen at order time}
+  # derived from `order date`; year is deliberately not derived (it cannot generalise across a temporal split)
+  - {name: order_weekday, known: yes, role: feature, kind: cat, reason: weekday of the order timestamp}
+  - {name: order_month, known: yes, role: feature, kind: cat, reason: month of the order timestamp}
+  - {name: order_hour, known: yes, role: feature, kind: cat, reason: hour of the order timestamp}
+  - {name: order_dom, known: yes, role: feature, kind: num, reason: day of month of the order timestamp}
+
+# ---- Splits (every split has a separate calibration part) ------------------------------------------
+splits:
+  item:        # ICIES-style random item split, only for comparison with the conference paper
+    test_size: 0.20          # identical call to the ICIES scripts: stratified, random_state=seed -> identical test rows
+    cal_fraction_of_total: 0.10
+  order:       # grouped by Order Id
+    fractions: {train: 0.70, cal: 0.10, test: 0.20}
+  temporal:    # sorted by order date, cut at order boundaries
+    fractions: {train: 0.70, cal: 0.10, test: 0.20}
+
+# ---- Models ------------------------------------------------------------------------------------------
+preprocessing:
+  ohe_min_frequency: 50      # categories rarer than this are pooled into one "infrequent" level
+models:
+  lr:   {C: 1.0, max_iter: 2000}
+  rf:   {n_estimators: 200, min_samples_leaf: 20, max_features: sqrt, n_jobs: -1}
+  lgbm: {n_estimators: 300, learning_rate: 0.05, num_leaves: 31, max_depth: 6, colsample_bytree: 0.8, min_child_samples: 20, n_jobs: -1}
+class_weights: [plain, balanced]   # each learned model is run without and with class_weight="balanced"
+baselines: [lookup, shipmode_rule] # lookup = train late rate per feature tuple; shipmode_rule = train late rate per Shipping Mode
+main_models: [lgbm_plain, lgbm_balanced]   # used for the reliability figures
+
+# ---- Bootstrap (grouped by order) -----------------------------------------------------------------
+bootstrap: {n: 1000, ci: 0.95}
+
+# ---- Calibration ------------------------------------------------------------------------------------
+calibration:
+  methods: [none, platt, isotonic]    # always fitted on the calibration part only
+  ece_bins: 10
+  local_window: 0.05                  # local ECE: rows with |p - threshold| <= window
+  local_thresholds: [0.50, 0.75]      # thresholds around which local calibration is measured
+  platt_clip: 1.0e-6
+
+# ---- Decision policy ---------------------------------------------------------------------------------
+policy:
+  main: {low: 0.50, high: 0.75}       # p >= low -> MEDIUM, p >= high -> HIGH; MEDIUM+HIGH are escalated to review
+  grid: {low: [0.30, 0.40, 0.50], high: [0.70, 0.75, 0.80]}
+
+# ---- Cost model (scripts 26/27 of the ICIES repo) ---------------------------------------------------------
+costs:
+  late_cost: 100.0
+  intervention_cost: 10.0
+  high_residual_factor: 0.60          # HIGH: residual late cost = p * late_cost * 0.60 (assumed effectiveness)
+  medium_residual_factor: 1.00        # MEDIUM: intervention cost is paid, no reduction (as in ICIES)
+
+# ---- Reproduction of the ICIES 3.40 % under its real conditions ----------------------------------------------
+icies_reproduction:
+  policy: {low: 0.30, high: 0.70}     # scripts 26/27 and the API
+  lgbm:                               # parameters of scripts/09 (served model), fitted on ALL rows
+    n_estimators: 300
+    learning_rate: 0.05
+    max_depth: 6
+    num_leaves: 31
+    subsample: 0.8
+    colsample_bytree: 0.8
+    objective: binary
+  committed_model_path: ../../models/lightgbm_model.joblib   # optional, read-only cross-check
+
+# ---- Smoke test overrides (used by tests; never for reported numbers) ------------------------------------
+smoke:
+  n_orders: 1500
+  bootstrap_n: 20
+  rf_trees: 20
+  lgbm_trees: 30
