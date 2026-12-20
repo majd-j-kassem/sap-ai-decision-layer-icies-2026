@@ -1,3 +1,9 @@
+# Number check, fifth pass (changed lines only: 00_front, 01, 04, 05, 06, 07)
+
+Your text was not edited. All eight points of the fourth pass are resolved; no mismatch remains. Checked: 88 tests = 85 (one pytest process over `clean_pipeline/tests`, `paper/tests`, `clean_pipeline_olist/tests`) + 3 (`bpic2019_feasibility/tests`); planning ranges 3.2k-14.1k and 0.3k-9.3k (`T4.tex`, reference reviewer, set A) and 1.7k-18.3k and 0.1k-13.3k over 224 settings (`GENERALISATION.md`); Olist plain model after prior-shift escalates 0.0%, other corrections 7.9%, 10.4% and 10.4%, all losing money (`T2o.tex`); 0.989 (`q2_models_secondary_proxy.csv`); 18 cost combinations x 2 loads = 36 cells, 27 / 9 / 18 / 12 (`T_sens.csv`); review counts: Olist max 1.64%, DataCo max 4.88%, 10 of 16 within 2% (`T5b.tex`, `T5o_val.tex`); "never lost significantly" (`T_h2h.tex`: 0 significant losses on both datasets).
+
+---
+
 # Number check, fourth pass (Task 11: all section files 00 to 07, plus 08 and the appendix)
 
 Your text was not edited. Every number in the section files was compared with the generated tables in `tables/` (which are built from the result files) and, where a claim is not in a table, with the result files named below. Result: **10 points listed (items 1-7 and 10 need your decision or a wording change; item 8 matches; item 9 is a build note), everything else matches** (list of matches at the end).
