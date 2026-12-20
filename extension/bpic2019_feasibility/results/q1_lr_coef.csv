@@ -1,0 +1,25 @@
+label,feature,coef
+L1,Document Type_EC Purchase order,-5.203341926487869
+L1,Document Type_Standard PO,2.6109661579743815
+L1,Sub spend area text_Sachets,2.120733378077105
+L1,Sub spend area text_Polyamides & Polyamines,2.0064937291285547
+L1,n_events_before,1.906531352506903
+L1,Spend area text_Real Estate,-1.8693807101123683
+L1,Sub spend area text_Tubes,1.8658330927197249
+L1,Sub spend area text_Vinyl Acrylics,-1.5812593434606965
+L2,Sub spend area text_Process Automation & Instrumentation,3.757342378597323
+L2,Sub spend area text_MRO (components),-3.383581631393247
+L2,Sub spend area text_Plastic Containers & Lids < 30L,-2.8021144662629647
+L2,Sub spend area text_Commercial Printing,2.7432805179536848
+L2,Sub spend area text_Point of Sales,-2.530481132198324
+L2,Sub spend area text_Laboratory Supplies & Services,-2.506925044269763
+L2,Sub spend area text_Utilities,-2.3580425327913286
+L2,Sub spend area text_Biocides,2.316559462502428
+L3,Sub spend area text_Sea,2.4737307013010628
+L3,Sub spend area text_Travel & expenses,2.31525558425265
+L3,Sub spend area text_Color Collateral,2.285952078284293
+L3,Sub spend area text_Sachets,2.2769276718278406
+L3,Sub spend area text_Road Packed,-2.0991155028542074
+L3,Sub spend area text_Effect Pigments,-1.6746151143082242
+L3,n_gr_before,-1.6553215551339728
+L3,Sub spend area text_Exhibitions & seminars,-1.5458761220879935

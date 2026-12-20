@@ -1,0 +1,21 @@
+{
+  "seed": 42,
+  "data_dir": "../data/bpic2019",
+  "decision_activity": "Record Invoice Receipt",
+  "split": {"train": 0.7, "calibration": 0.1, "test": 0.2},
+  "labels": {
+    "L1_events": ["Change Price", "Cancel Invoice Receipt", "Set Payment Block"],
+    "L3_events": ["Remove Payment Block"],
+    "L2_percentile": 0.8
+  },
+  "bootstrap": {"resamples": 1000, "group": "Purchasing Document"},
+  "lightgbm": {"n_estimators": 300, "learning_rate": 0.05, "num_leaves": 31, "min_child_samples": 50, "subsample": 0.8, "subsample_freq": 1, "colsample_bytree": 0.8},
+  "case_features": ["Spend area text", "Company", "Document Type", "Sub spend area text", "Purch. Doc. Category name", "Item Type", "Item Category", "Source", "GR-Based Inv. Verif.", "Spend classification text"],
+  "q2": {
+    "human_prefix": "user_", "batch_prefix": "batch_", "system_names": ["NONE"],
+    "reversal_pairs": {"Record Goods Receipt": "Cancel Goods Receipt", "Record Invoice Receipt": "Cancel Invoice Receipt"},
+    "correction_window_days": 30, "correction_events": ["Change Price", "Change Quantity"],
+    "correction_origin": ["Create Purchase Order Item"],
+    "min_events_per_user": 50, "robust_exclude_top_users": 5, "bootstrap_users": 200
+  }
+}
