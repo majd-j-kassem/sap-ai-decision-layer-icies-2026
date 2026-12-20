@@ -109,3 +109,12 @@ def test_outputs_if_present():
         s = (HERE / "tables" / f"{t}.tex").read_text()
         assert "\\toprule" in s and "nan" not in s.lower().replace("financ", "")
     assert (HERE / "GENERALISATION.md").read_text().count("|") > 20
+
+
+def test_no_global_patching_of_the_shared_loader():
+    """Loading an Olist config must not change what the DataCo config loads in the same process."""
+    from src import data as D, models as M
+    ol = D.load_config(str(HERE / "config.yaml")); dc = D.load_config(str(HERE.parent / "clean_pipeline" / "config.yaml"))
+    assert D.plugin(dc) is None and D.plugin(ol) is not None
+    assert type(M.make_model("shipmode_rule", [], [], dc)) is M.ShipModeRule and type(M.make_model("shipmode_rule", [], [], ol)).__name__ == "RuleByColumn"
+    assert D.load_raw.__module__ == "src.data"

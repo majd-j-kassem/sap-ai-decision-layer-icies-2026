@@ -85,8 +85,6 @@ class RuleByColumn(M.ShipModeRule):
 
 
 def install(cfg):
-    """Called once by every Olist script. Only acts for `data.dataset: olist`; the DataCo pipeline is never modified on disk."""
-    if cfg["data"].get("dataset") == "olist":
-        D.load_raw = load_raw
-        M.ShipModeRule = RuleByColumn
+    """Kept for the scripts that call it: no patching any more. The dataset is selected by `data.plugin` in the config (see src/data.py)."""
+    assert cfg["data"].get("dataset") != "olist" or cfg["data"].get("plugin"), "Olist configs must name data.plugin"
     return cfg

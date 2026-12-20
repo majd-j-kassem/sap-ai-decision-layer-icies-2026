@@ -30,6 +30,7 @@ def derive_thresholds(df, cfg, smoke=False, log=print):
 def write_generated(cfg, thr, path):
     g = {k: v for k, v in cfg.items() if k != "_dir"}
     g["data"]["path"] = str((Path(cfg["_dir"]) / cfg["data"]["path"]).resolve())      # stays valid wherever the generated file is written (smoke runs)
+    if g["data"].get("plugin"): g["data"]["plugin"] = {**g["data"]["plugin"], "path": str((Path(cfg["_dir"]) / g["data"]["plugin"]["path"]).resolve())}
     g["task3"]["thresholds"]["icies"] = {"low": thr["low"], "high": thr["high"]}
     for key, v in (("low", thr["low"]), ("high", thr["high"])):
         if v not in g["policy"]["grid"][key]: g["policy"]["grid"][key].append(v)

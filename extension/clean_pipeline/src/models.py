@@ -1,5 +1,6 @@
 """Learned models (logistic regression, random forest, one LightGBM config) and two baselines."""
 import numpy as np
+from . import data as D
 import pandas as pd
 from lightgbm import LGBMClassifier
 from sklearn.compose import ColumnTransformer
@@ -54,7 +55,9 @@ def model_keys(cfg):
 def make_model(key, numeric, categorical, cfg, smoke=False):
     seed = cfg["seed"]
     if key == "lookup": return TupleLookup()
-    if key == "shipmode_rule": return ShipModeRule()
+    if key == "shipmode_rule":
+        pl = D.plugin(cfg)
+        return pl.RuleByColumn() if pl is not None and hasattr(pl, "RuleByColumn") else ShipModeRule()
     name, weight = key.split("_")
     cw = "balanced" if weight == "balanced" else None
     mc = dict(cfg["models"][name])

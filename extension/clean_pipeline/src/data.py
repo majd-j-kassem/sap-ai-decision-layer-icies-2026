@@ -13,8 +13,21 @@ def load_config(path):
     return cfg
 
 
+def plugin(cfg):
+    """Dataset plugin named in the config (`data.plugin: {module, path}`); None for DataCo. The plugin module provides `load_raw(cfg, n_orders)` and may
+    provide `RuleByColumn` (the simple baseline rule). Nothing is patched globally: every caller passes its own config."""
+    pl = cfg["data"].get("plugin")
+    if not pl: return None
+    import importlib, sys
+    path = str((Path(cfg["_dir"]) / pl["path"]).resolve())
+    if path not in sys.path: sys.path.insert(0, path)
+    return importlib.import_module(pl["module"])
+
+
 def load_raw(cfg, n_orders=None):
-    """Load DataCo once. Adds order-date parts known at order time. Optional order subsample (smoke tests)."""
+    """Load DataCo once. Adds order-date parts known at order time. Optional order subsample (smoke tests). A dataset plugin in the config replaces the loader."""
+    pl = plugin(cfg)
+    if pl is not None: return pl.load_raw(cfg, n_orders)
     d = cfg["data"]
     df = pd.read_csv((Path(cfg["_dir"]) / d["path"]).resolve(), encoding=d["encoding"])
     ts = pd.to_datetime(df[d["order_date"]], format=d["date_format"])

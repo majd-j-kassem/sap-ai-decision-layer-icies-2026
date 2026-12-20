@@ -2,6 +2,9 @@
 seed: 42
 data:
   dataset: olist
+  plugin:
+    module: olist_data
+    path: /home/majd/ENGINEERING_HUB/ACADEMIC_RESEARCH/PhD_Research_Workspace/04_Publications/2026/Conferences/ICIES_2026/sap-ai-decision-layer-icies-2026/extension/clean_pipeline_olist
   path: /home/majd/ENGINEERING_HUB/ACADEMIC_RESEARCH/PhD_Research_Workspace/04_Publications/2026/Conferences/ICIES_2026/sap-ai-decision-layer-icies-2026/extension/data/olist
   target: late
   order_id: order_id

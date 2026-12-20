@@ -4,6 +4,7 @@ seed: 42
 
 data:
   dataset: olist
+  plugin: {module: olist_data, path: .}   # dataset plugin: loader and baseline rule (src/data.py); nothing is patched globally
   path: ../data/olist                     # directory with the Kaggle CSV files (not tracked by git)
   target: late
   order_id: order_id
