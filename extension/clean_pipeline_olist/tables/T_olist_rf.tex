@@ -1,0 +1,33 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Olist, temporal split, feature set A, thresholds 0.125/0.25: effect of recalibration on routing (\%) and on value (k cost units, band actions without review) for the two LightGBM and the two random forest models.}
+\label{tab:olist-rf}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llccccc}
+\toprule
+Model & Method & Review share, raw to calibrated & Change [95\% CI] (pp) & Expedite share (\%) & Orders changing band (\%) & Value raw to calibrated \\
+\midrule
+LightGBM & Platt & 23.3 to 7.9 & -15.4 [-16.8, -13.9] & 5.5 to 0.3 & 20.6 & -42.4 [-48.3, -36.1] to -15.2 [-17.6, -12.5] \\
+ & isotonic & 23.3 to 10.4 & -12.9 [-14.1, -11.7] & 5.5 to 0.4 & 18.0 & -42.4 [-48.3, -36.1] to -19.8 [-22.8, -16.5] \\
+ & prior-shift & 23.3 to 0.0 & -23.3 [-25.7, -20.8] & 5.5 to 0.0 & 23.3 & -42.4 [-48.3, -36.1] to -0.0 [-0.1, 0.0] \\
+ & Venn-Abers & 23.3 to 10.4 & -12.9 [-14.1, -11.6] & 5.5 to 0.5 & 17.9 & -42.4 [-48.3, -36.1] to -19.9 [-22.9, -16.6] \\
+\midrule
+LightGBM, class-weighted & Platt & 95.8 to 6.3 & -89.5 [-90.6, -88.3] & 79.7 to 0.0 & 95.8 & -161.5 [-171.8, -150.3] to -12.2 [-14.4, -10.1] \\
+ & isotonic & 95.8 to 7.1 & -88.7 [-89.8, -87.6] & 79.7 to 0.0 & 95.8 & -161.5 [-171.8, -150.3] to -13.7 [-16.0, -11.3] \\
+ & prior-shift & 95.8 to 19.1 & -76.7 [-78.3, -75.3] & 79.7 to 3.1 & 92.7 & -161.5 [-171.8, -150.3] to -35.3 [-40.3, -29.9] \\
+ & Venn-Abers & 95.8 to 7.2 & -88.6 [-89.7, -87.4] & 79.7 to 0.1 & 95.8 & -161.5 [-171.8, -150.3] to -14.0 [-16.3, -11.5] \\
+\midrule
+Random forest & Platt & 25.0 to 9.8 & -15.2 [-16.8, -13.3] & 0.5 to 0.0 & 15.6 & -48.1 [-55.0, -40.5] to -19.0 [-21.8, -15.7] \\
+ & isotonic & 25.0 to 9.8 & -15.2 [-16.8, -13.3] & 0.5 to 0.0 & 15.7 & -48.1 [-55.0, -40.5] to -18.9 [-21.7, -15.6] \\
+ & prior-shift & 25.0 to 0.0 & -25.0 [-27.7, -21.8] & 0.5 to 0.0 & 25.0 & -48.1 [-55.0, -40.5] to 0.0 [0.0, 0.0] \\
+ & Venn-Abers & 25.0 to 9.9 & -15.1 [-16.7, -13.2] & 0.5 to 0.0 & 15.5 & -48.1 [-55.0, -40.5] to -19.2 [-22.1, -15.9] \\
+\midrule
+Random forest, class-weighted & Platt & 100.0 to 8.8 & -91.2 [-92.2, -90.2] & 95.4 to 0.0 & 100.0 & -166.0 [-176.1, -155.1] to -17.1 [-19.6, -14.5] \\
+ & isotonic & 100.0 to 6.7 & -93.3 [-94.1, -92.5] & 95.4 to 0.0 & 100.0 & -166.0 [-176.1, -155.1] to -13.0 [-14.9, -11.0] \\
+ & prior-shift & 100.0 to 13.1 & -86.9 [-88.3, -85.5] & 95.4 to 0.0 & 100.0 & -166.0 [-176.1, -155.1] to -25.3 [-28.8, -21.7] \\
+ & Venn-Abers & 100.0 to 9.2 & -90.8 [-91.9, -89.8] & 95.4 to 0.0 & 100.0 & -166.0 [-176.1, -155.1] to -17.7 [-20.3, -15.0] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} One row per order. Calibration methods are fitted on the calibration part only; prior-shift uses the late rate of the training part (7.8\%), while the test period has 3.5\%.}
+\end{table*}

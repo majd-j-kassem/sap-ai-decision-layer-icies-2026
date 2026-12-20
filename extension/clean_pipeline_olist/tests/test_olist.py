@@ -118,3 +118,12 @@ def test_no_global_patching_of_the_shared_loader():
     assert D.plugin(dc) is None and D.plugin(ol) is not None
     assert type(M.make_model("shipmode_rule", [], [], dc)) is M.ShipModeRule and type(M.make_model("shipmode_rule", [], [], ol)).__name__ == "RuleByColumn"
     assert D.load_raw.__module__ == "src.data"
+
+
+def test_cross_dataset_outputs_if_present():
+    d = HERE / "results" / "cross"
+    if not (d / "h2h_counts.csv").exists(): pytest.skip("cross-dataset outputs not generated")
+    H = pd.read_csv(d / "h2h_counts.csv"); assert (H.wins + H.not_significant + H.losses == H.n).all() and set(H.dataset) == {"dataco", "olist"}
+    R = pd.read_csv(d / "review_cost.csv"); assert set(R.review_cost) == {0.0, 2.0, 5.0}
+    Dr = pd.read_csv(d / "drift.csv"); assert Dr.kind.dropna().isin(["reweighted"]).all() and not Dr.duplicated(["model", "calibration", "kind"]).loc[Dr.kind.notna()].any()
+    assert not any("k\\$" in f.read_text() for f in (HERE / "tables").glob("*.tex"))

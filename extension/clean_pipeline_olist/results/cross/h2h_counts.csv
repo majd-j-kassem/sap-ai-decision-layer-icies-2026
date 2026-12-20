@@ -1,0 +1,17 @@
+dataset,subset,alternative,n,wins,not_significant,losses,mean_diff,worst_diff,best_diff
+dataco,all loads,no review,224,224,0,0,4539.586160714285,1910.0,7384.2
+dataco,all loads,FIFO,224,224,0,0,8030.383482142856,2449.5,21936.5
+dataco,all loads,top-C most confident,224,224,0,0,10786.397767857143,2460.5,31641.8
+dataco,all loads,top-C most uncertain,224,224,0,0,4819.738839285715,96.5,13309.7
+dataco,loads >= 1.0,no review,168,168,0,0,4427.8607142857145,1910.0,7384.2
+dataco,loads >= 1.0,FIFO,168,168,0,0,9054.580952380953,2658.0,21936.5
+dataco,loads >= 1.0,top-C most confident,168,168,0,0,12725.529761904761,3369.0,31641.8
+dataco,loads >= 1.0,top-C most uncertain,168,168,0,0,4776.652380952381,96.5,13309.7
+olist,all loads,no review,224,224,0,0,12073.259375000003,409.0,39072.5
+olist,all loads,FIFO,224,68,156,0,78.03169642857142,-54.0,321.0
+olist,all loads,top-C most confident,224,0,224,0,-0.28125,-9.0,0.0
+olist,all loads,top-C most uncertain,224,90,134,0,184.72544642857142,-67.0,859.4
+olist,loads >= 1.0,no review,168,168,0,0,9839.028571428571,409.0,28209.0
+olist,loads >= 1.0,FIFO,168,54,114,0,98.72738095238094,-23.0,321.0
+olist,loads >= 1.0,top-C most confident,168,0,168,0,0.0,0.0,0.0
+olist,loads >= 1.0,top-C most uncertain,168,76,92,0,240.3857142857143,-4.0,859.4

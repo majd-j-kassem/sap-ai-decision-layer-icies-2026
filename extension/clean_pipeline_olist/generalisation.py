@@ -96,7 +96,7 @@ def main():
     pd.DataFrame(rows, columns=["claim", "dataco_result", "dataco_verdict", "olist_result", "olist_verdict"]).to_csv(HERE / "results" / "T_gen.csv", index=False)
     json.dump({"rules": RULES, "dataco": {c: [cd[c][0], cd[c][1], cd[c][2]] for c in cd}, "olist": {c: [co[c][0], co[c][1], co[c][2]] for c in co}}, open(HERE / "results" / "T_gen.json", "w"), indent=1, default=str)
     G.TAB = HERE / "tables"
-    G.table("T_gen", "Generalisation: the headline claims of the paper on DataCo and on Olist (same rules, see GENERALISATION.md).", "tab:gen",
+    G.table("T_gen_long", "Generalisation (detailed): the headline claims of the paper on DataCo and on Olist (same rules, see GENERALISATION.md).", "tab:gen-long",
             ["Claim", "DataCo", "", "Olist", ""], [[tex(r[0]), tex(r[1]), f"\\textbf{{{r[2]}}}", tex(r[3]), f"\\textbf{{{r[4]}}}"] for r in rows],
             "p{.18\\linewidth}p{.27\\linewidth}p{.06\\linewidth}p{.27\\linewidth}p{.06\\linewidth}", star=True,
             note="Verdict rules are fixed in advance and listed in GENERALISATION.md; CIs are 95\\%.")
