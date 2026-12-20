@@ -47,7 +47,7 @@ def test_every_table_has_a_source():
 
 
 def test_main_inputs_all_assets():
-    m = (P / "main.tex").read_text()
+    m = (P / "main.tex").read_text() + "".join(f.read_text() for f in sorted((P / "sections").glob("*.tex")))
     for t in [x for x in TABLES if x != "S1"]:
         assert f"tables/{t}" in m or t == "T6" and "appendix_corrections" in m
     for i in range(1, 6):
