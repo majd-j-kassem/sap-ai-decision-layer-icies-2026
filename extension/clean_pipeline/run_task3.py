@@ -36,6 +36,7 @@ def main(argv=None):
     ap.add_argument("--out", default=str(Path(__file__).parent / "results" / "task3"))
     ap.add_argument("--smoke", action="store_true")
     ap.add_argument("--n-jobs", type=int, default=None)
+    ap.add_argument("--handoff-only", action="store_true", help="only rewrite verification_inputs.json from the cache (no grid)")
     a = ap.parse_args(argv)
     t0 = time.time(); log = lambda m: print(f"[{time.time()-t0:7.1f}s] {m}", flush=True)
     cfg = D.load_config(a.config); t3 = cfg["task3"]; rv = cfg["task2"]["reviewer"]
@@ -76,6 +77,8 @@ def main(argv=None):
             c_ = int(max(1, round(qraw.mean() / t))); Cs[(mk, fs, t)] = c_
             cap_rows.append({"model": mk, "feature_set": fs, "load_target": t, "capacity_C": c_, "days": s["D"], "orders_per_day": len(s["o"]) / s["D"],
                              "mean_daily_escalated_raw_fixed": float(qraw.mean()), "realised_mean_load_raw_fixed": float(qraw.mean() / c_)})
+    if a.handoff_only:
+        write_verification(out, cfg, a, src, Cs, loads, settings, variants, fx, ic); log("handoff only: verification_inputs.json rewritten"); return
     pd.DataFrame(cap_rows).to_csv(out / "partT3_capacity.csv", index=False)
 
     # ---- grid, parallel over groups
@@ -109,6 +112,22 @@ def main(argv=None):
     log("done")
 
 
+def class_table(p, band, y, day, nd, kq):
+    """Abstraction for the UPPAAL model: each escalated band is split into kq equal-count classes by p. Returns class stats and daily counts [day][class]."""
+    cls, cols = [], []
+    for b in (1, 2):
+        idx = np.flatnonzero(band == b)
+        if idx.size == 0: continue
+        edges = np.unique(np.quantile(p[idx], np.linspace(0, 1, kq + 1)[1:-1]))
+        k = np.searchsorted(edges, p[idx], side="right")
+        for j in range(len(edges) + 1):
+            m = idx[k == j]
+            if m.size == 0: continue
+            cls.append({"band": "MEDIUM" if b == 1 else "HIGH", "p_mean": float(p[m].mean()), "late_rate": float(y[m].mean()), "n": int(m.size)})
+            cols.append(np.bincount(day[m], minlength=nd))
+    return cls, np.array(cols).T.astype(int).tolist()
+
+
 def write_verification(out, cfg, a, src, Cs, loads, settings, variants, fx, ic):
     t3 = cfg["task3"]; rv = cfg["task2"]["reviewer"]
     target = out.parent / cfg["task2"]["verification_file"] if not a.smoke else out / "verification_inputs.json"
@@ -134,8 +153,10 @@ def write_verification(out, cfg, a, src, Cs, loads, settings, variants, fx, ic):
                 cnt = np.bincount(day[band == k], minlength=nd); vals, c_ = np.unique(cnt, return_counts=True)
                 arr[nm] = {"mean": float(cnt.mean()), "std": float(cnt.std()), "max": int(cnt.max()), "p50": float(np.percentile(cnt, 50)), "p95": float(np.percentile(cnt, 95)),
                            "pmf": {str(int(v)): float(n / nd) for v, n in zip(vals, c_)}, "late_rate_in_band": float(o.y.to_numpy()[band == k].mean()) if (band == k).any() else None}
+            cls, cnts = class_table(p, band, o.y.to_numpy(), day, nd, t3.get("verification_classes_per_band", 4))
             pols.append({"model": mk, "feature_set": fs, "label": pv["label"], "calibration": method, "threshold_low": th["low"], "threshold_high": th["high"], "selection": pv["selection"],
-                         "capacity_C_by_load_target": {str(t): Cs[(mk, fs, t)] for t in loads}, "days": nd, "daily_arrivals_per_band_orders": arr})
+                         "capacity_C_by_load_target": {str(t): Cs[(mk, fs, t)] for t in loads}, "days": nd, "daily_arrivals_per_band_orders": arr,
+                         "classes": cls, "daily_class_counts": cnts})
     ver["policies_to_verify"] = pols
     target.write_text(json.dumps(ver, indent=2))
 

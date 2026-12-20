@@ -198,3 +198,4 @@ task3:
     - {label: fixed_0.50_0.75, thresholds: fixed, calibration: main, selection: fifo}
     - {label: icies_0.30_0.70, thresholds: icies, calibration: none, selection: fifo}
     - {label: value_of_review_on_0.50_0.75, thresholds: fixed, calibration: main, selection: vor}
+  verification_classes_per_band: 4     # UPPAAL abstraction: each escalated band split into this many equal-count classes by p
