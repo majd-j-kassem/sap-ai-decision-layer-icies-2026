@@ -1,0 +1,9 @@
+subset,alternative,n,wins,not_significant,losses,mean_diff,worst_diff,best_diff
+all loads,no review,224,168,56,0,10106.837946428572,0.0,39976.5
+all loads,FIFO,224,0,210,14,-35.25133928571429,-351.0,45.0
+all loads,top-C most confident,224,0,224,0,0.0,0.0,0.0
+all loads,top-C most uncertain,224,0,196,28,-56.11026785714285,-561.0,44.8
+loads >= 1.0,no review,168,126,42,0,8290.940476190477,0.0,28634.0
+loads >= 1.0,FIFO,168,0,168,0,-21.474404761904765,-302.0,45.0
+loads >= 1.0,top-C most confident,168,0,168,0,0.0,0.0,0.0
+loads >= 1.0,top-C most uncertain,168,0,154,14,-46.64821428571428,-561.0,44.8
