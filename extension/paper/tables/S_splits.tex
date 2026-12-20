@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Sizes of the train, calibration and test parts: rows (items on DataCo, orders on Olist), distinct orders and distinct calendar days with at least one order, with late rate and date range. Percentages are shares of all rows and of all orders. The 70/10/20 fractions refer to \emph{orders} in the order split, to \emph{rows} in the item split, and to \emph{rows} in the temporal split, which is cut at the first order boundary after each target share (so on DataCo its order shares are 64/9/27\\%, not 70/10/20\%); on Olist rows and orders coincide. Order parts can share days, so the day counts do not add up.}
+\label{tab:splits}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllrrrrl}
+\toprule
+Dataset & Split & Part & Rows & Orders & Days & Late (\%) & Order dates \\
+\midrule
+DataCo & item & train & 126{,}363 (70.0\%) & 58{,}199 (56.9\%) & 1{,}127 & 54.8 & 2015-01-01--2018-01-31 \\
+ &  & calibration & 18{,}052 (10.0\%) & 15{,}882 (15.5\%) & 1{,}127 & 54.8 & 2015-01-01--2018-01-31 \\
+ &  & test & 36{,}104 (20.0\%) & 28{,}268 (27.6\%) & 1{,}127 & 54.8 & 2015-01-01--2018-01-31 \\
+\midrule
+ & order & train & 126{,}095 (69.9\%) & 46{,}026 (70.0\%) & 1{,}127 & 54.6 & 2015-01-01--2018-01-31 \\
+ &  & calibration & 18{,}035 (10.0\%) & 6{,}575 (10.0\%) & 1{,}126 & 55.9 & 2015-01-01--2018-01-31 \\
+ &  & test & 36{,}389 (20.2\%) & 13{,}151 (20.0\%) & 1{,}127 & 55.0 & 2015-01-01--2018-01-31 \\
+\midrule
+ & temporal & train & 126{,}360 (70.0\%) & 42{,}160 (64.1\%) & 739 & 54.9 & 2015-01-01--2017-01-08 \\
+ &  & calibration & 18{,}052 (10.0\%) & 6{,}004 (9.1\%) & 105 & 54.4 & 2017-01-08--2017-04-22 \\
+ &  & test & 36{,}107 (20.0\%) & 17{,}588 (26.7\%) & 285 & 54.7 & 2017-04-22--2018-01-31 \\
+\midrule
+Olist & random & train & 67{,}529 (70.0\%) & 67{,}529 (70.0\%) & 611 & 6.8 & 2016-09-15--2018-08-29 \\
+ &  & calibration & 9{,}647 (10.0\%) & 9{,}647 (10.0\%) & 604 & 6.6 & 2016-10-03--2018-08-29 \\
+ &  & test & 19{,}294 (20.0\%) & 19{,}294 (20.0\%) & 608 & 6.7 & 2016-10-03--2018-08-29 \\
+\midrule
+ & temporal & train & 67{,}529 (70.0\%) & 67{,}529 (70.0\%) & 476 & 7.8 & 2016-09-15--2018-04-15 \\
+ &  & calibration & 9{,}647 (10.0\%) & 9{,}647 (10.0\%) & 42 & 5.9 & 2018-04-15--2018-05-26 \\
+ &  & test & 19{,}294 (20.0\%) & 19{,}294 (20.0\%) & 96 & 3.5 & 2018-05-26--2018-08-29 \\
+\bottomrule
+\end{tabular}}
+\end{table}
