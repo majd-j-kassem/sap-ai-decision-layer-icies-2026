@@ -94,12 +94,12 @@ def t_bpic():
     yn = lambda x: "met" if x else "not met"
     crit = ["\\midrule", "\\multicolumn{5}{l}{\\emph{Go/no-go rule}} \\\\",
             f"(a) A label with base rate 2--40\\%, no leakage, AUC $\\ge 0.65$ (lower CI $\\ge 0.62$) & \\multicolumn{{3}}{{l}}{{invoice later unblocked: AUC {l3.auc:.3f} [{l3.auc_lo:.3f}, {l3.auc_hi:.3f}]}} & {yn(a_ok)} \\\\",
-            f"(b) Positive slope, CI excluding zero, in the main model and one check & \\multicolumn{{3}}{{l}}{{main OR {main.odds_ratio:.3f}, CI includes 1}} & {yn(b_main and b_rob)} \\\\",
+            f"(b) Odds ratio above 1, CI excluding 1, in the main model and one check & \\multicolumn{{3}}{{l}}{{main OR {main.odds_ratio:.3f}, CI includes 1}} & {yn(b_main and b_rob)} \\\\",
             f"(c) At least 30 human users identify the slope & \\multicolumn{{3}}{{l}}{{{int(main.n_users)} of {nh}}} & {yn(c_ok)} \\\\",
             f"\\multicolumn{{4}}{{l}}{{\\textbf{{Verdict}}}} & \\textbf{{{'GO' if go else 'NO-GO'}}} \\\\"]
     head = "Model & Entries & Users & Reversed & Odds ratio per +100 events/day [95\\% CI] \\\\\n\\midrule"
     cap = "BPI Challenge 2019: effect of a user's daily workload on the odds that a human-recorded goods or invoice receipt is later cancelled (logistic regression, user fixed effects, controls for activity, item category, weekday and vendor size; standard errors clustered by user), and the go/no-go rule for using the log as a third case."
-    note = "Users: users with at least 50 entries and both outcomes, who identify the within-user slope; " + f"{nh} human users appear in the log. The last row uses a different outcome (human-created purchase-order items followed by a price or quantity change)."
+    note = "Users: users with at least 50 entries and both outcomes, who identify the within-user slope; " + f"{nh} human users appear in the log. The last row uses a different outcome (human-created purchase-order items followed by a price or quantity change). Excluding the five busiest users removes only three users from the sample (106 left), because two of them have no reversal that could be recorded; excluding the five users with most errors removes five (104 left). Criterion (a): the label is an invoice receipt that is later unblocked, and the models use only information available at receipt; the CI bounds come from a bootstrap that resamples whole purchase documents."
     (T / "T_bpic.tex").write_text(wrap(head + "\n" + "\n".join(rows) + "\n" + "\n".join(crit), cap, "tab:bpic", "p{5.6cm}rrrl", note, star=True))
     src["T_bpic"] = [f"bpic2019_feasibility/results/{f}" for f in ["q2_models.csv", "q2_models_secondary_proxy.csv", "q2_user_types.csv", "q1_auc.csv", "q1_base_rates.csv"]]
     # F6

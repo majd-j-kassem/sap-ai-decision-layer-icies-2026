@@ -16,10 +16,10 @@ Other proxy: price or quantity change within 30 days of creation & 230{,}224 & 1
 \midrule
 \multicolumn{5}{l}{\emph{Go/no-go rule}} \\
 (a) A label with base rate 2--40\%, no leakage, AUC $\ge 0.65$ (lower CI $\ge 0.62$) & \multicolumn{3}{l}{invoice later unblocked: AUC 0.799 [0.777, 0.821]} & met \\
-(b) Positive slope, CI excluding zero, in the main model and one check & \multicolumn{3}{l}{main OR 0.997, CI includes 1} & not met \\
+(b) Odds ratio above 1, CI excluding 1, in the main model and one check & \multicolumn{3}{l}{main OR 0.997, CI includes 1} & not met \\
 (c) At least 30 human users identify the slope & \multicolumn{3}{l}{109 of 607} & met \\
 \multicolumn{4}{l}{\textbf{Verdict}} & \textbf{NO-GO} \\
 \bottomrule
 \end{tabular}}
-\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Users: users with at least 50 entries and both outcomes, who identify the within-user slope; 607 human users appear in the log. The last row uses a different outcome (human-created purchase-order items followed by a price or quantity change).}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Users: users with at least 50 entries and both outcomes, who identify the within-user slope; 607 human users appear in the log. The last row uses a different outcome (human-created purchase-order items followed by a price or quantity change). Excluding the five busiest users removes only three users from the sample (106 left), because two of them have no reversal that could be recorded; excluding the five users with most errors removes five (104 left). Criterion (a): the label is an invoice receipt that is later unblocked, and the models use only information available at receipt; the CI bounds come from a bootstrap that resamples whole purchase documents.}
 \end{table*}
