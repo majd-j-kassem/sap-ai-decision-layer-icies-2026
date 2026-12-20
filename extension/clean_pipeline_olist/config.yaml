@@ -1,0 +1,135 @@
+# Olist configuration. Same structure as extension/clean_pipeline/config.yaml; only data, features, splits, thresholds differ.
+# The pipeline code of extension/clean_pipeline is imported, not copied; `data.dataset: olist` switches the loader (olist_data.py).
+seed: 42
+
+data:
+  dataset: olist
+  path: ../data/olist                     # directory with the Kaggle CSV files (not tracked by git)
+  target: late
+  order_id: order_id
+  order_date: order_purchase_timestamp
+  keep_status: delivered
+  review_share_target: 0.35               # sensitivity (a): thresholds chosen on the calibration part so that the review share is about this
+
+# ---- Feature sets ---------------------------------------------------------------------------------
+# A = a compact set (the Olist analogue of the five ICIES features: what a seller-neutral ERP knows about the order). B = every purchase-time column.
+feature_set_A:
+  categorical: [customer_state, main_category]
+  numeric: [promised_days, total_price, total_freight]
+
+columns:
+  - {name: order_id, known: yes, role: identifier, reason: order key (also the grouping key of the splits and bootstraps)}
+  - {name: order_purchase_timestamp, known: yes, role: date_source, reason: purchase time; enters only through the derived weekday, month, hour and promised_days}
+  - {name: late, known: no, role: target, reason: delivered-to-customer date later than the estimated-delivery date}
+  - {name: order_status, known: no, role: outcome, reason: status after the purchase; only delivered orders are kept}
+  - {name: order_approved_at, known: no, role: outcome, reason: payment approval time, after the purchase}
+  - {name: order_delivered_carrier_date, known: no, role: outcome, reason: carrier hand-over date, after the purchase}
+  - {name: order_delivered_customer_date, known: no, role: outcome, reason: delivery date; the target is derived from it}
+  - {name: order_estimated_delivery_date, known: yes, role: date_source, reason: promised date fixed at purchase; enters only through promised_days}
+  - {name: review_score, known: no, role: outcome, reason: customer review written after delivery}
+  - {name: customer_unique_id, known: yes, role: identifier, reason: customer identifier; would let models memorise customers}
+  - {name: customer_id, known: yes, role: identifier, reason: per-order customer key}
+  - {name: promised_days, known: yes, role: feature, kind: num, reason: estimated delivery date minus purchase time, in days}
+  - {name: purchase_weekday, known: yes, role: feature, kind: cat, reason: weekday of the purchase timestamp}
+  - {name: purchase_month, known: yes, role: feature, kind: cat, reason: month of the purchase timestamp}
+  - {name: purchase_hour, known: yes, role: feature, kind: cat, reason: hour of the purchase timestamp}
+  - {name: customer_state, known: yes, role: feature, kind: cat, reason: delivery destination state}
+  - {name: seller_state, known: yes, role: feature, kind: cat, reason: state of the main seller (highest item value in the order)}
+  - {name: same_state, known: yes, role: feature, kind: cat, reason: customer state equals main seller state}
+  - {name: n_items, known: yes, role: feature, kind: num, reason: number of items in the order}
+  - {name: n_sellers, known: yes, role: feature, kind: num, reason: number of distinct sellers}
+  - {name: n_products, known: yes, role: feature, kind: num, reason: number of distinct products}
+  - {name: total_price, known: yes, role: feature, kind: num, reason: sum of item prices}
+  - {name: total_freight, known: yes, role: feature, kind: num, reason: sum of freight values}
+  - {name: freight_ratio, known: yes, role: feature, kind: num, reason: total freight divided by total price}
+  - {name: total_weight, known: yes, role: feature, kind: num, reason: sum of product weights (g)}
+  - {name: total_volume, known: yes, role: feature, kind: num, reason: sum of product volumes (cm3)}
+  - {name: main_category, known: yes, role: feature, kind: cat, reason: category of the highest-priced item}
+  - {name: payment_type, known: yes, role: feature, kind: cat, reason: payment type with the largest value, chosen at checkout}
+  - {name: n_installments, known: yes, role: feature, kind: num, reason: maximum number of instalments chosen at checkout}
+
+# ---- Splits (every split has a separate calibration part). One row per order: the DataCo 'order' split is a random order split.
+splits:
+  order:       # random order split (comparison only)
+    fractions: {train: 0.70, cal: 0.10, test: 0.20}
+  temporal:    # primary: sorted by purchase time
+    fractions: {train: 0.70, cal: 0.10, test: 0.20}
+
+preprocessing:
+  ohe_min_frequency: 50
+models:
+  lr:   {C: 1.0, max_iter: 2000}
+  rf:   {n_estimators: 200, min_samples_leaf: 20, max_features: sqrt, n_jobs: -1}
+  lgbm: {n_estimators: 300, learning_rate: 0.05, num_leaves: 31, max_depth: 6, colsample_bytree: 0.8, min_child_samples: 20, n_jobs: -1}
+class_weights: [plain, balanced]
+baselines: [lookup, shipmode_rule]       # shipmode_rule = train late rate per customer_state here (see olist_data.py)
+main_models: [lgbm_plain, lgbm_balanced]
+
+bootstrap: {n: 1000, ci: 0.95}
+
+calibration:
+  methods: [none, platt, isotonic]
+  ece_bins: 10
+  local_window: 0.05
+  local_thresholds: [0.125, 0.25]         # the two decision thresholds of the main policy
+  platt_clip: 1.0e-6
+
+# ---- Decision policy: cost-derived (decided, see QUESTIONS.md Q1) -----------------------------------------------
+# tau_H = C_I / (C_L * (1 - r_H)) = 10 / (100 * 0.4) = 0.25 ; tau_M = tau_H / 2 = 0.125. Computed in olist_data.cost_thresholds(), checked against this block.
+policy:
+  main: {low: 0.125, high: 0.25}
+  grid: {low: [0.0625, 0.125, 0.1875, 0.50], high: [0.20, 0.25, 0.30, 0.75]}     # 0.50/0.75 = sensitivity (b); derived thresholds (a) are added by run_olist.py
+
+costs:
+  late_cost: 100.0
+  intervention_cost: 10.0
+  high_residual_factor: 0.60
+  medium_residual_factor: 1.00
+
+report:
+  min_effect_pp: 0.5
+  min_effect_ece: 0.005
+
+task2:
+  methods: [none, platt, isotonic, prior_shift, venn_abers]
+  models: [lgbm_plain, lgbm_balanced]
+  splits: [order, temporal]
+  reviewer:
+    split: temporal
+    load_targets: [0.5, 1.0, 1.5, 2.0]
+    acc_0: [0.90, 0.95]
+    acc_min: [0.60, 0.70]
+    k: [0.0, 0.05, 0.10, 0.20]
+    over_capacity_modes: [auto, unreviewed]
+    selections: [fifo, topC]
+    cost_variants: {existing: null, equal_effect: 0.60}
+    reference: {acc_0: 0.95, acc_min: 0.70, k: 0.10, load_target: 1.5, mode: auto, selection: fifo, cost_variant: existing}
+  verification_file: verification_inputs.json
+
+smoke:
+  n_orders: 3000
+  bootstrap_n: 20
+  rf_trees: 20
+  lgbm_trees: 30
+
+task3:
+  split: temporal
+  models: [lgbm_plain, lgbm_balanced]
+  calibrations:
+    lgbm_plain: [none, isotonic]
+    lgbm_balanced: [none, prior_shift, isotonic]
+  main_calibration: {lgbm_plain: none, lgbm_balanced: prior_shift}
+  thresholds:                          # fixed = cost-derived main policy; icies slot = sensitivity (a) (derived on the calibration part by run_olist.py)
+    fixed: {low: 0.125, high: 0.25}
+    icies: {low: 0.125, high: 0.25}    # placeholder, overwritten in config.generated.yaml
+  strategies: [none, fifo, topC_confident, topC_uncertain, vor, vor_perfect_plan]
+  order_probability: mean_of_items
+  capacity_basis: main_calibration     # load targets refer to the queue of the MAIN calibrated policy (DataCo: raw probabilities; equivalent there because calibration barely changes the review share)
+  planned_load_scope: main
+  cache_dir: results/cache
+  n_jobs: -1
+  verification:
+    - {label: fixed_cost_thresholds, thresholds: fixed, calibration: main, selection: fifo}
+    - {label: review_share_35, thresholds: icies, calibration: main, selection: fifo}
+    - {label: value_of_review_on_cost_thresholds, thresholds: fixed, calibration: main, selection: vor}
+  verification_classes_per_band: 4
