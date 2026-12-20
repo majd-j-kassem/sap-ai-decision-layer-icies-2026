@@ -28,6 +28,24 @@ def pc(v, lo=None, hi=None, d=1): return f"{100 * v:.{d}f}" if lo is None else f
 def k(v, lo=None, hi=None): return f"{v / 1000:.1f}" if lo is None else f"{v / 1000:.1f} [{lo / 1000:.1f}, {hi / 1000:.1f}]"
 
 
+import importlib.util as _ilu, re as _re
+_spec = _ilu.spec_from_file_location("gen_model_consts", str(Path(__file__).resolve().parent.parent / "clean_pipeline" / "verification" / "gen_model.py")); _gm = _ilu.module_from_spec(_spec); _spec.loader.exec_module(_gm)
+_R, _W = _gm.REVIEWERS["ref"], _gm.REVIEWERS["worst"]
+REVDEF = (f"Reference reviewer: $\\mathrm{{acc}}_0={_R[0]:g}$, $\\mathrm{{acc}}_{{\\min}}={_R[1]:g}$, $k={_R[2]:g}$; worst-case reviewer: $\\mathrm{{acc}}_0={_W[0]:g}$, $\\mathrm{{acc}}_{{\\min}}={_W[1]:g}$, $k={_W[2]:g}$ "
+          "(accuracy falls from $\\mathrm{acc}_0$ by $k$ per unit of backlog load above one, down to $\\mathrm{acc}_{\\min}$).")
+
+
+def norm(t):
+    """Wording shared by all tables: no internal file names, one notation, one name for the rule."""
+    t = _re.sub(r"\s*\(see QUESTIONS\.md Q\d+\)", " (see the repository)", t)
+    t = t.replace("(extension/REPRODUCTION.md)", "(see the repository)").replace("see GENERALISATION.md", "see the repository").replace("listed in GENERALISATION.md", "described in the repository")
+    t = t.replace("in results\\_extra/T\\_sens.csv", "in the repository")
+    t = t.replace("$a_0=", "$\\mathrm{acc}_0=").replace("$a_{min}=", "$\\mathrm{acc}_{\\min}=").replace("stays at $a_0$", "stays at $\\mathrm{acc}_0$")
+    t = t.replace("value of review rule", "value-of-review rule").replace("Value of review rule", "Value-of-review rule").replace("The value of review", "The value-of-review")
+    t = _re.sub(r"top-C(?!\$)", "top-$C$", t); t = _re.sub(r"Top-C(?!\$)", "Top-$C$", t)
+    return t
+
+
 def table(name, caption, label, header, rows, colspec, note=None, size="footnotesize", star=False, group_breaks=()):
     env = "table*" if star else "table"
     L = [f"\\begin{{{env}}}[t]", "\\centering", f"\\{size}", f"\\caption{{{caption}}}", f"\\label{{{label}}}", ("\\resizebox{\\linewidth}{!}{%" if "p{" not in colspec else "\\setlength{\\tabcolsep}{3pt}"), f"\\begin{{tabular}}{{{colspec}}}", "\\toprule",
@@ -38,7 +56,7 @@ def table(name, caption, label, header, rows, colspec, note=None, size="footnote
     L += ["\\bottomrule", "\\end{tabular}" + ("}" if "p{" not in colspec else "")]
     if note: L.append(f"\\par\\smallskip\\parbox{{0.95\\linewidth}}{{\\{size}\\emph{{Note.}} {note}}}")
     L.append(f"\\end{{{env}}}")
-    (TAB / f"{name}.tex").write_text("\n".join(L) + "\n")
+    (TAB / f"{name}.tex").write_text(norm("\n".join(L) + "\n"))
 
 
 def t1():
@@ -162,7 +180,7 @@ def t5():
             sm = g[g.detail == "smallest B with A[] qlen <= B"]; p4 = g[(g.property == "P4") & g.detail.str.startswith("P(day")]; p5 = g[g.property == "P5"]
             rows.append([mn if pk == "fixed" else "", pn, holds("P1"), (f"{int(sm.value.min())}" if sm.value.min() == sm.value.max() else f"{int(sm.value.min())}--{int(sm.value.max())}") + f" ({int((sm.verdict == 'holds').sum())}/{len(sm)})", holds("P3"),
                          cp_cells(g, "P4", V), cp_cells(g, "P5", V)])
-    table("T5a", "Verification of the three routing policies in UPPAAL (class-weighted model, feature set A; 4 loads $\\times$ 2 reviewers = 8 configurations per cell).",
+    table("T5a", "Verification of the three routing policies in UPPAAL (class-weighted model, feature set A; 4 loads $\\times$ 2 reviewers = 8 configurations per cell). " + REVDEF,
           "tab:verification", ["Over capacity", "Policy", "P1", "P2", "P3", "P4 (\\%)", "P5 (\\%)"], rows, "llccccc", star=True, group_breaks=tuple(breaks[1:]),
           note="P1 sanity check, holds by the timing abstraction (configurations in which it holds). P2 largest review queue over the 8 configurations, in orders (configurations in which the queue stays within the capacity $C$). "
                "P3 timeliness: every escalated order gets a decision by the end of its day (configurations in which it holds). P4 harmful days: share of days on which review is worse than no review, range over configurations (SMC estimate). "
@@ -236,7 +254,7 @@ def s1():
     for _, r in F.iterrows():
         L.append(" & ".join([tex(r.column), yn(r.known_at_order_time), tex(r.role), tex(r.reason), yn(r.in_feature_set_A), yn(r.in_feature_set_B)]) + " \\\\")
     L.append("\\end{longtable}")
-    (TAB / "S1.tex").write_text("\n".join(L) + "\n")
+    (TAB / "S1.tex").write_text(norm("\n".join(L) + "\n"))
 
 
 def t1b():

@@ -43,6 +43,6 @@ for ds in ("DataCo", "Olist"):
 tex = ("\\begin{table}[t]\n\\centering\n\\footnotesize\n\\caption{Sensitivity to the effect of MEDIUM interventions: value by review strategy (k cost units per test period, class-weighted model, feature set A, reference reviewer) for load 0.5, 1, 1.5 and 2, with MEDIUM residual factor 1.0 (main analysis: a MEDIUM intervention does not reduce the cost of a late order) and 0.6 (as effective as HIGH). Below: wins/not significant/losses of the value-of-review rule against each alternative over the 224 settings of the reviewer grid (all loads; loads $\\ge 1$) and mean difference in k cost units.}\n\\label{tab:medium06}\n"
        "\\resizebox{\\linewidth}{!}{%\n\\begin{tabular}{llrrrrr}\n\\toprule\nDataset & MEDIUM factor & Strategy & load 0.5 & load 1 & load 1.5 & load 2 \\\\\n\\midrule\n" + "\n".join(L).replace("\\midrule\n\n", "\\midrule\n") + "\n\\bottomrule\n\\end{tabular}}\n\n\\medskip\n"
        "\\resizebox{\\linewidth}{!}{%\n\\begin{tabular}{lllccr}\n\\toprule\nDataset & MEDIUM factor & Rule against & all loads & loads $\\ge 1$ & Mean diff. \\\\\n\\midrule\n" + "\n".join(L2) + "\n\\bottomrule\n\\end{tabular}}\n\\end{table}\n")
-(HERE / "tables" / "T_medium06.tex").write_text(tex)
+(HERE / "tables" / "T_medium06.tex").write_text(__import__("gen_tables").norm(tex))
 pd.set_option("display.width", 250)
 print(V.pivot_table(index=["dataset", "medium_factor", "strategy"], columns="load", values="value").div(1000).round(1).to_string()); print(H.round(0).to_string())

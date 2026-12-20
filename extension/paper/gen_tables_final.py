@@ -1,12 +1,13 @@
 """Task 11 tables and figure F6, generated from result files only (no new experiments):
 T_game (verification/results_game_table.csv + GAME.md), T_robust (clean_pipeline_olist/results/robust), T_p4prime (verification/results_p4prime.csv),
 T_bpic (bpic2019_feasibility/results), figures/F6.pdf (bpic2019_feasibility/results/q2_deciles.csv)."""
-import re, json
+import re, json, sys
 from pathlib import Path
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
 
 HERE = Path(__file__).resolve().parent; EXT = HERE.parent
+sys.path.insert(0, str(HERE)); import gen_tables as G
 V = EXT / "clean_pipeline" / "verification"; RB = EXT / "clean_pipeline_olist" / "results" / "robust"; BP = EXT / "bpic2019_feasibility" / "results"
 T = HERE / "tables"; F = HERE / "figures"; src = {}
 plt.rcParams.update({"pdf.fonttype": 42, "font.size": 8, "axes.linewidth": 0.6, "axes.spines.top": False, "axes.spines.right": False, "legend.frameon": False, "lines.linewidth": 1.2, "figure.dpi": 150, "savefig.bbox": "tight"})
@@ -18,7 +19,7 @@ def wrap(body, cap, label, cols, note=None, star=True):
     env = "table*" if star else "table"
     s = f"\\begin{{{env}}}[t]\n\\centering\n\\footnotesize\n\\caption{{{cap}}}\n\\label{{{label}}}\n\\resizebox{{\\linewidth}}{{!}}{{%\n\\begin{{tabular}}{{{cols}}}\n\\toprule\n{body}\n\\bottomrule\n\\end{{tabular}}}}\n"
     if note: s += f"\\par\\smallskip\\parbox{{0.95\\linewidth}}{{\\footnotesize\\emph{{Note.}} {note}}}\n"
-    return s + f"\\end{{{env}}}\n"
+    return G.norm(s + f"\\end{{{env}}}\n")
 
 
 # ---------------- T_game
@@ -73,7 +74,7 @@ def t_p4():
         if ds == "dataco": rows.append("\\midrule")
     head = ("Dataset & Over capacity & \\multicolumn{2}{c}{(1) Fixed + FIFO} & \\multicolumn{2}{c}{(3) Nominal rule} & \\multicolumn{2}{c}{(3') Robust rule} \\\\\n"
             " & & $\\alpha=0.05$ & $0.10$ & $\\alpha=0.05$ & $0.10$ & $\\alpha=0.05$ & $0.10$ \\\\\n\\midrule")
-    cap = "Property P4$'$: probability that a day on which review is worse than no review is at most $\\alpha$, tested by UPPAAL statistical model checking (hypothesis testing, 95\\% confidence). Entries are the number of configurations out of eight (four loads $\\times$ reference and worst-case reviewer) in which P4$'$ holds."
+    cap = "Property P4$'$: probability that a day on which review is worse than no review is at most $\\alpha$, tested by UPPAAL statistical model checking (hypothesis testing, 95\\% confidence). Entries are the number of configurations out of eight (four loads $\\times$ reference and worst-case reviewer) in which P4$'$ holds. " + G.REVDEF
     (T / "T_p4prime.tex").write_text(wrap(head + "\n" + "\n".join(rows), cap, "tab:p4prime", "llcccccc", "Class-weighted model, feature set A, temporal test period. The rule in (3) and (3') is the value-of-review rule on 0.50/0.75; (3') plans with the lower end of the accuracy interval.", star=False))
     src["T_p4prime"] = ["clean_pipeline/verification/results_p4prime.csv"]
 

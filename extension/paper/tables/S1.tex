@@ -6,7 +6,7 @@
 Type & yes & feature & payment type chosen at checkout & no & yes \\
 Days for shipping (real) & no & outcome & realised shipping duration; the target is derived from it & no & no \\
 Days for shipment (scheduled) & yes & feature & scheduled lead time fixed at order time (a function of shipping mode) & no & yes \\
-Benefit per order & no & outcome & realised profit; depends on cost data not available at order time (see QUESTIONS.md Q1) & no & no \\
+Benefit per order & no & outcome & realised profit; depends on cost data not available at order time (see the repository) & no & no \\
 Sales per customer & yes & duplicate & identical to Order Item Total in all rows & no & no \\
 Delivery Status & no & outcome & realised delivery result; encodes the target directly & no & no \\
 Late\_delivery\_risk & no & target & the prediction target & no & no \\
@@ -16,7 +16,7 @@ Customer City & yes & feature & customer master data & no & yes \\
 Customer Country & yes & feature & customer master data & no & yes \\
 Customer Email & yes & pii & masked constant & no & no \\
 Customer Fname & yes & pii & personal name; not a causal driver & no & no \\
-Customer Id & yes & identifier & identifier; would let models memorise customers (see QUESTIONS.md Q4) & no & no \\
+Customer Id & yes & identifier & identifier; would let models memorise customers (see the repository) & no & no \\
 Customer Lname & yes & pii & personal name; not a causal driver & no & no \\
 Customer Password & yes & pii & masked constant & no & no \\
 Customer Segment & yes & feature & customer master data & no & yes \\
@@ -38,7 +38,7 @@ Order Item Discount & yes & feature & discount agreed at order time & no & yes \
 Order Item Discount Rate & yes & feature & discount agreed at order time & no & yes \\
 Order Item Id & yes & identifier & item identifier & no & no \\
 Order Item Product Price & yes & duplicate & identical to Product Price in all rows & no & no \\
-Order Item Profit Ratio & no & outcome & realised profit ratio (see QUESTIONS.md Q1) & no & no \\
+Order Item Profit Ratio & no & outcome & realised profit ratio (see the repository) & no & no \\
 Order Item Quantity & yes & feature & ordered quantity & yes & yes \\
 Sales & yes & feature & list value of the item at order time & no & yes \\
 Order Item Total & yes & feature & item total after discount at order time & no & yes \\

@@ -1,7 +1,7 @@
 \begin{table*}[t]
 \centering
 \footnotesize
-\caption{Verification of the three routing policies in UPPAAL (class-weighted model, feature set A; 4 loads $\times$ 2 reviewers = 8 configurations per cell).}
+\caption{Verification of the three routing policies in UPPAAL (class-weighted model, feature set A; 4 loads $\times$ 2 reviewers = 8 configurations per cell). Reference reviewer: $\mathrm{acc}_0=0.95$, $\mathrm{acc}_{\min}=0.7$, $k=0.1$; worst-case reviewer: $\mathrm{acc}_0=0.95$, $\mathrm{acc}_{\min}=0.6$, $k=0.2$ (accuracy falls from $\mathrm{acc}_0$ by $k$ per unit of backlog load above one, down to $\mathrm{acc}_{\min}$).}
 \label{tab:verification}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llccccc}
@@ -10,11 +10,11 @@ Over capacity & Policy & P1 & P2 & P3 & P4 (\%) & P5 (\%) \\
 \midrule
 Band action & (1) Fixed 0.50/0.75, FIFO & 8/8 & 50 (0/8) & 8/8 & 30.9--75.9 [30.5, 76.3] & 0.0--58.0 [0.0, 58.4] \\
  & (2) ICIES 0.30/0.70, FIFO & 8/8 & 69 (0/8) & 8/8 & 0.8--38.3 [0.7, 38.7] & 0.0--100.0 [0.0, 100.0] \\
- & (3) Value of review rule & 8/8 & 11--28 (8/8) & 8/8 & 1.3--17.5 [1.2, 17.8] & 0.0--58.3 [0.0, 58.7] \\
+ & (3) Value-of-review rule & 8/8 & 11--28 (8/8) & 8/8 & 1.3--17.5 [1.2, 17.8] & 0.0--58.3 [0.0, 58.7] \\
 \midrule
 No action & (1) Fixed 0.50/0.75, FIFO & 8/8 & 50 (0/8) & 0/8 & 0.0--0.5 [0.0, 0.6] & 0.0--58.1 [0.0, 58.5] \\
  & (2) ICIES 0.30/0.70, FIFO & 8/8 & 69 (0/8) & 0/8 & 3.7--32.9 [3.5, 33.3] & 0.0--100.0 [0.0, 100.0] \\
- & (3) Value of review rule & 8/8 & 11--43 (8/8) & 8/8 & 0.0--0.0 [0.0, 0.0] & 0.0--58.1 [0.0, 58.6] \\
+ & (3) Value-of-review rule & 8/8 & 11--43 (8/8) & 8/8 & 0.0--0.0 [0.0, 0.0] & 0.0--58.1 [0.0, 58.6] \\
 \bottomrule
 \end{tabular}}
 \par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} P1 sanity check, holds by the timing abstraction (configurations in which it holds). P2 largest review queue over the 8 configurations, in orders (configurations in which the queue stays within the capacity $C$). P3 timeliness: every escalated order gets a decision by the end of its day (configurations in which it holds). P4 harmful days: share of days on which review is worse than no review, range over configurations (SMC estimate). P5 environment property, depends only on arrivals and $C$: share of days on which the effective reviewer accuracy falls below 0.8, range over configurations (SMC estimate); it is the same for every policy at a given load. Square brackets: lowest lower and highest upper limit of the exact (Clopper--Pearson) 95\% intervals of the configurations in the cell; one simulated day is one sample, so each estimate rests on 200 runs $\times$ the days of the test period.}

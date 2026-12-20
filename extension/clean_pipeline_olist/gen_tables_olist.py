@@ -91,7 +91,7 @@ def t5o():
             sm = g[g.detail == "smallest B with A[] qlen <= B"]; p4 = g[(g.property == "P4") & g.detail.str.startswith("P(day")]; p5 = g[g.property == "P5"]
             rows.append([mn if pk == "fixed" else "", pn, holds("P1"), (f"{int(sm.value.min())}" if sm.value.min() == sm.value.max() else f"{int(sm.value.min())}--{int(sm.value.max())}") + f" ({int((sm.verdict == 'holds').sum())}/{len(sm)})", holds("P3"),
                          G.cp_cells(g, "P4", V), G.cp_cells(g, "P5", V)])
-    G.table("T5o", "Olist: verification of the three routing policies in UPPAAL (class-weighted model, feature set A; 4 loads $\\times$ 2 reviewers = 8 configurations per cell).",
+    G.table("T5o", "Olist: verification of the three routing policies in UPPAAL (class-weighted model, feature set A; 4 loads $\\times$ 2 reviewers = 8 configurations per cell). " + G.REVDEF,
             "tab:olist-verification", ["Over capacity", "Policy", "P1", "P2", "P3", "P4 (\\%)", "P5 (\\%)"], rows, "llccccc", star=True, group_breaks=tuple(brk[1:]),
             note="P1 sanity check, holds by the timing abstraction (configurations in which it holds). P2 largest review queue over the 8 configurations, in orders (configurations in which the queue stays within the capacity $C$). "
                  "P3 timeliness (configurations in which it holds). P4 harmful days: share of days on which review is worse than no review, range over configurations (SMC estimate). "
@@ -149,8 +149,9 @@ def t_h2h():
             & (T0.setting == "acc0=0.95|min=0.7|k=0.1") & T0.model.isin(list(MAINC))]
     r0 = r0[[MAINC[m] == c for m, c in zip(r0.model, r0.calibration)]]
     a_cw = r0[(r0.model == "lgbm_balanced") & (r0.feature_set == "A")].reviews_per_day.mean(); b_cw = r0[(r0.model == "lgbm_balanced") & (r0.feature_set == "B")].reviews_per_day.mean(); mean4 = r0.reviews_per_day.mean()
-    note = ("Reference reviewer. Capacity, escalated orders, reviews per day and shares are means over four model cells: LightGBM without calibration and class-weighted LightGBM with the prior-shift correction, each with feature sets A and B; the range is over the whole reviewer grid. "
-            f"Table~\\ref{{tab:strategies}} reports class-weighted LightGBM with feature set A only, so its reviews per day differ (DataCo, load 0.5: {a_cw:.1f} there against {mean4:.1f} here; feature set B gives {b_cw:.1f}).")
+    note = ("Reference reviewer. Capacity, escalated orders and reviews per day are means over four model cells: LightGBM without calibration and class-weighted LightGBM with the prior-shift correction, each with feature sets A and B. "
+            "The share reviewed is computed in each cell as reviews per day divided by escalated orders per day and then averaged over the four cells, so it is not the ratio of the two averaged columns; the range is the lowest and highest share over the whole reviewer grid. "
+            f"Table~\\ref{{tab:strategies}} shows class-weighted LightGBM with feature set A only, so its reviews per day on DataCo differ from the four-cell mean in this table (load 0.5: {a_cw:.1f} against {mean4:.1f}; class-weighted with feature set B gives {b_cw:.1f}).")
     G.table("T_h2h_share", "Share of the escalated orders that the value of review rule sends to review, by load (reference reviewer; mean over LightGBM plain and class-weighted, feature sets A and B; range over the whole reviewer grid).", "tab:h2h-share",
             ["Dataset", "Load", "Capacity $C$", "Escalated per day", "Reviews per day", "Share reviewed (\\%)", "Range over grid (\\%)"], rows, "llrrrrr", group_breaks=(4,), note=note)
 

@@ -1,7 +1,7 @@
 \begin{table*}[t]
 \centering
 \footnotesize
-\caption{Value of review rule against each alternative over the 224 settings of the reviewer grid (main scenario, class-weighted model and plain model, feature sets A and B): number of settings with a significant win, no significant difference and a significant loss (95\% paired day bootstrap CI), for all loads and for loads of at least 1.0 (168 settings); mean difference in value and range (k cost units).}
+\caption{Value-of-review rule against each alternative over the 224 settings of the reviewer grid (main scenario, class-weighted model and plain model, feature sets A and B): number of settings with a significant win, no significant difference and a significant loss (95\% paired day bootstrap CI), for all loads and for loads of at least 1.0 (168 settings); mean difference in value and range (k cost units).}
 \label{tab:h2h}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llccccccc}
@@ -10,13 +10,13 @@ Dataset & Alternative & wins & n.s. & losses & wins & n.s. & losses & Mean diff.
 \midrule
 DataCo & no review & 224 & 0 & 0 & 168 & 0 & 0 & 4.54 [1.91, 7.38] \\
  & FIFO & 224 & 0 & 0 & 168 & 0 & 0 & 8.03 [2.45, 21.94] \\
- & top-C most confident & 224 & 0 & 0 & 168 & 0 & 0 & 10.79 [2.46, 31.64] \\
- & top-C most uncertain & 224 & 0 & 0 & 168 & 0 & 0 & 4.82 [0.10, 13.31] \\
+ & top-$C$ most confident & 224 & 0 & 0 & 168 & 0 & 0 & 10.79 [2.46, 31.64] \\
+ & top-$C$ most uncertain & 224 & 0 & 0 & 168 & 0 & 0 & 4.82 [0.10, 13.31] \\
 \midrule
 Olist & no review & 224 & 0 & 0 & 168 & 0 & 0 & 12.07 [0.41, 39.07] \\
  & FIFO & 68 & 156 & 0 & 54 & 114 & 0 & 0.08 [-0.05, 0.32] \\
- & top-C most confident & 0 & 224 & 0 & 0 & 168 & 0 & -0.00 [-0.01, 0.00] \\
- & top-C most uncertain & 90 & 134 & 0 & 76 & 92 & 0 & 0.18 [-0.07, 0.86] \\
+ & top-$C$ most confident & 0 & 224 & 0 & 0 & 168 & 0 & -0.00 [-0.01, 0.00] \\
+ & top-$C$ most uncertain & 90 & 134 & 0 & 76 & 92 & 0 & 0.18 [-0.07, 0.86] \\
 \bottomrule
 \end{tabular}}
 \par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Columns 3--5: all four loads (224 settings); columns 6--8: loads 1.0, 1.5 and 2.0 (168 settings). At load 0.5 all escalated orders can be reviewed, so FIFO and both top-$C$ rules coincide with the rule up to its value test.}
