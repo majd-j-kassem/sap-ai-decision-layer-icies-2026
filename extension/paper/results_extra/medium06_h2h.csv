@@ -1,0 +1,33 @@
+dataset,medium_factor,subset,alternative,n,wins,not_significant,losses,mean_diff
+DataCo,1.0,all loads,no review,224,224,0,0,4539.586160714285
+DataCo,1.0,all loads,FIFO,224,224,0,0,8030.383482142856
+DataCo,1.0,all loads,top-C most confident,224,224,0,0,10786.397767857143
+DataCo,1.0,all loads,top-C most uncertain,224,224,0,0,4819.738839285715
+DataCo,1.0,loads >= 1.0,no review,168,168,0,0,4427.8607142857145
+DataCo,1.0,loads >= 1.0,FIFO,168,168,0,0,9054.580952380953
+DataCo,1.0,loads >= 1.0,top-C most confident,168,168,0,0,12725.529761904761
+DataCo,1.0,loads >= 1.0,top-C most uncertain,168,168,0,0,4776.652380952381
+DataCo,0.6,all loads,no review,224,168,56,0,1344.4272321428568
+DataCo,0.6,all loads,FIFO,224,224,0,0,7362.302232142857
+DataCo,0.6,all loads,top-C most confident,224,224,0,0,8902.330357142857
+DataCo,0.6,all loads,top-C most uncertain,224,224,0,0,5762.16875
+DataCo,0.6,loads >= 1.0,no review,168,126,42,0,1034.7416666666668
+DataCo,0.6,loads >= 1.0,FIFO,168,168,0,0,8163.688095238096
+DataCo,0.6,loads >= 1.0,top-C most confident,168,168,0,0,10214.126785714287
+DataCo,0.6,loads >= 1.0,top-C most uncertain,168,168,0,0,6033.106547619048
+Olist,1.0,all loads,no review,224,224,0,0,12073.259375000003
+Olist,1.0,all loads,FIFO,224,68,156,0,78.03169642857142
+Olist,1.0,all loads,top-C most confident,224,0,224,0,-0.28125
+Olist,1.0,all loads,top-C most uncertain,224,90,134,0,184.72544642857142
+Olist,1.0,loads >= 1.0,no review,168,168,0,0,9839.028571428571
+Olist,1.0,loads >= 1.0,FIFO,168,54,114,0,98.72738095238094
+Olist,1.0,loads >= 1.0,top-C most confident,168,0,168,0,0.0
+Olist,1.0,loads >= 1.0,top-C most uncertain,168,76,92,0,240.3857142857143
+Olist,0.6,all loads,no review,224,224,0,0,11753.708482142854
+Olist,0.6,all loads,FIFO,224,14,210,0,19.71875
+Olist,0.6,all loads,top-C most confident,224,0,224,0,-0.28125
+Olist,0.6,all loads,top-C most uncertain,224,14,210,0,57.762053571428574
+Olist,0.6,loads >= 1.0,no review,168,168,0,0,9509.717857142856
+Olist,0.6,loads >= 1.0,FIFO,168,0,168,0,27.875595238095237
+Olist,0.6,loads >= 1.0,top-C most confident,168,0,168,0,0.0
+Olist,0.6,loads >= 1.0,top-C most uncertain,168,0,168,0,78.81904761904762

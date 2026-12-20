@@ -54,12 +54,13 @@ def t3o():
     names = {"none": "No review", "fifo": "FIFO", "topC_confident": "Top-$C$ most confident", "topC_uncertain": "Top-$C$ most uncertain", "vor": "Value-of-review rule"}; rows, brk = [], []
     for mk in MODELS:
         g = sel(T, mk); g = g[g.setting == REF_SET]; brk.append(len(rows))
+        rows.append([MODELS[mk], "No action"] + ["0.0 [0.0, 0.0]"] * len(loads) + ["0.0"] * len(loads))   # values are savings relative to taking no action, so doing nothing is 0 by definition
         for st, nm in names.items():
-            r = [MODELS[mk] if st == "none" else "", nm] + [k(*[g[(g.strategy == st) & (g.load_target == l)].iloc[0][c] for c in ("saving", "saving_lo", "saving_hi")]) for l in loads]
+            r = ["", nm] + [k(*[g[(g.strategy == st) & (g.load_target == l)].iloc[0][c] for c in ("saving", "saving_lo", "saving_hi")]) for l in loads]
             r += [f"{g[(g.strategy == st) & (g.load_target == l)].iloc[0].reviews_per_day:.1f}" for l in loads]; rows.append(r)
     G.table("T3o", f"Olist: review strategies by load (reference reviewer $a_0={REF['acc_0']}$, $a_{{min}}={REF['acc_min']}$, $k={REF['k']}$; thresholds {FX['low']:g}/{FX['high']:g}; feature set A, temporal test period, orders). Value in k cost units per test period with 95\\% CI over days; reviews per day in orders.", "tab:olist-strategies",
             ["Model", "Strategy"] + [f"value @{l:g}" for l in loads] + [f"rev./d @{l:g}" for l in loads], rows, "ll" + "c" * len(loads) + "r" * len(loads), group_breaks=tuple(brk[1:]), star=True,
-            note="Load is the escalated backlog per day divided by the review capacity $C$; over-capacity orders get their band action; calibration is prior-shift for the class-weighted model and none otherwise.")
+            note="Load is the escalated backlog per day divided by the review capacity $C$; over-capacity orders get their band action; calibration is prior-shift for the class-weighted model and none otherwise. Values are savings relative to taking no action on any order (``No action'', 0 by definition); ``No review'' applies the band actions without any review.")
 
 
 def t4o():
