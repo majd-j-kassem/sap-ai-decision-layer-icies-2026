@@ -1,0 +1,14 @@
+{
+  "train_prior_pi": 0.548287920229893,
+  "holdout_rows": 36104,
+  "holdout_late_rate": 0.5483048969643253,
+  "mean_p_raw": 0.511628516590621,
+  "mean_p_prior_shift": 0.5492479178897184,
+  "eval_half_rows": 18052,
+  "eval_half_orders": 14134,
+  "n_LOW_MEDIUM_HIGH_raw": [
+    23432,
+    6308,
+    6364
+  ]
+}

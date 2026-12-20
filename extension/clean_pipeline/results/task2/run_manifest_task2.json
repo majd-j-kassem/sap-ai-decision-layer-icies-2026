@@ -1,0 +1,30 @@
+{
+  "smoke": false,
+  "bootstrap_n": 1000,
+  "config_sha256": "ccb2f563d9a9a93f0aaffffe781c3586cd7f84e4d777f3984c1fb489e3b09b86",
+  "runtime_seconds": 138.7,
+  "python": "3.12.3",
+  "libraries": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "lightgbm": "4.7.0"
+  },
+  "sim_rows": 54000,
+  "course_study": {
+    "train_prior_pi": 0.548287920229893,
+    "holdout_rows": 36104,
+    "holdout_late_rate": 0.5483048969643253,
+    "mean_p_raw": 0.511628516590621,
+    "mean_p_prior_shift": 0.5492479178897184,
+    "eval_half_rows": 18052,
+    "eval_half_orders": 14134,
+    "n_LOW_MEDIUM_HIGH_raw": [
+      23432,
+      6308,
+      6364
+    ]
+  },
+  "git_commit": "ae91d627066315fbeff42948659b743cbf22d5d9"
+}
