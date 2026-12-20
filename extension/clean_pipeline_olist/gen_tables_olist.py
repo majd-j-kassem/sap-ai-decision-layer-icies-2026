@@ -89,12 +89,12 @@ def t5o():
             holds = lambda prop: (lambda x: f"{int((x.verdict == 'holds').sum())}/{len(x)}")(g[g.property == prop])
             sm = g[g.detail == "smallest B with A[] qlen <= B"]; p4 = g[(g.property == "P4") & g.detail.str.startswith("P(day")]; p5 = g[g.property == "P5"]
             rows.append([mn if pk == "fixed" else "", pn, holds("P1"), (f"{int(sm.value.min())}" if sm.value.min() == sm.value.max() else f"{int(sm.value.min())}--{int(sm.value.max())}") + f" ({int((sm.verdict == 'holds').sum())}/{len(sm)})", holds("P3"),
-                         f"{pc(p4.value.min())}--{pc(p4.value.max())}", f"{pc(p5.value.min())}--{pc(p5.value.max())}"])
+                         G.cp_cells(g, "P4", V), G.cp_cells(g, "P5", V)])
     G.table("T5o", "Olist: verification of the three routing policies in UPPAAL (class-weighted model, feature set A; 4 loads $\\times$ 2 reviewers = 8 configurations per cell).",
             "tab:olist-verification", ["Over capacity", "Policy", "P1", "P2", "P3", "P4 (\\%)", "P5 (\\%)"], rows, "llccccc", star=True, group_breaks=tuple(brk[1:]),
             note="P1 sanity check, holds by the timing abstraction (configurations in which it holds). P2 largest review queue over the 8 configurations, in orders (configurations in which the queue stays within the capacity $C$). "
                  "P3 timeliness (configurations in which it holds). P4 harmful days: share of days on which review is worse than no review, range over configurations (SMC estimate). "
-                 "P5 environment property, depends only on arrivals and $C$: share of days on which the effective reviewer accuracy falls below 0.8, range over configurations (SMC estimate).")
+                 "P5 environment property, depends only on arrivals and $C$: share of days on which the effective reviewer accuracy falls below 0.8, range over configurations (SMC estimate). Square brackets: lowest lower and highest upper limit of the exact (Clopper--Pearson) 95\\% intervals of the configurations in the cell; one simulated day is one sample, so each estimate rests on 200 runs $\\times$ the days of the test period.")
     rows = []
     for met in ("mean daily value ($)", "mean daily value, no review ($)", "reviews per day"):
         for pk, pn in pols.items():

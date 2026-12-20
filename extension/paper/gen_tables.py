@@ -1,3 +1,4 @@
+import re
 """Generate tables/T1..T6.tex (booktabs) from the result files of extension/clean_pipeline. No number is typed here: every value is read from
 a CSV/JSON (or, for the ICIES 'reported' column, parsed from the camera-ready .tex). tables/_sources.json lists the files each table reads."""
 import json, re, sys
@@ -130,6 +131,16 @@ def t4():
           note=f"Reviewer: $a_0={REF['acc_0']}$, $a_{{min}}={REF['acc_min']}$ (for $k=0$ accuracy stays at $a_0$). Over-capacity orders get the band action.")
 
 
+def cp_cells(g, prop, V):
+    """Range of the SMC point estimates over configurations, with the lowest lower and highest upper Clopper-Pearson 95% limit.
+    One SMC sample = one simulated day: n = runs x days per run (days read from the 'Pr[<=N days]' query text)."""
+    from scipy.stats import beta
+    days = int(re.search(r"Pr\[<=(\d+) days\]", V[(V.property == "P4") & V.detail.str.startswith("Pr[")].detail.iloc[0]).group(1))
+    x = g[(g.property == prop) & g.detail.str.contains("per day")]; n = (x.runs * days).to_numpy(); k = np.round(x.value.to_numpy() * n)
+    lo = np.where(k == 0, 0.0, beta.ppf(0.025, k, n - k + 1)); hi = np.where(k == n, 1.0, beta.ppf(0.975, k + 1, n - k))
+    return f"{pc(x.value.min())}--{pc(x.value.max())} [{pc(lo.min())}, {pc(hi.max())}]"
+
+
 def t5():
     V = pd.read_csv(CP / "verification" / "results.csv"); VAL = pd.read_csv(CP / "verification" / "validation.csv")
     SRC["T5"] = ["clean_pipeline/verification/results.csv", "clean_pipeline/verification/validation.csv"]
@@ -144,12 +155,12 @@ def t5():
                 x = g[g.property == prop]; return f"{int((x.verdict == 'holds').sum())}/{len(x)}"
             sm = g[g.detail == "smallest B with A[] qlen <= B"]; p4 = g[(g.property == "P4") & g.detail.str.startswith("P(day")]; p5 = g[g.property == "P5"]
             rows.append([mn if pk == "fixed" else "", pn, holds("P1"), (f"{int(sm.value.min())}" if sm.value.min() == sm.value.max() else f"{int(sm.value.min())}--{int(sm.value.max())}") + f" ({int((sm.verdict == 'holds').sum())}/{len(sm)})", holds("P3"),
-                         f"{pc(p4.value.min())}--{pc(p4.value.max())}", f"{pc(p5.value.min())}--{pc(p5.value.max())}"])
+                         cp_cells(g, "P4", V), cp_cells(g, "P5", V)])
     table("T5a", "Verification of the three routing policies in UPPAAL (class-weighted model, feature set A; 4 loads $\\times$ 2 reviewers = 8 configurations per cell).",
           "tab:verification", ["Over capacity", "Policy", "P1", "P2", "P3", "P4 (\\%)", "P5 (\\%)"], rows, "llccccc", star=True, group_breaks=tuple(breaks[1:]),
           note="P1 sanity check, holds by the timing abstraction (configurations in which it holds). P2 largest review queue over the 8 configurations, in orders (configurations in which the queue stays within the capacity $C$). "
                "P3 timeliness: every escalated order gets a decision by the end of its day (configurations in which it holds). P4 harmful days: share of days on which review is worse than no review, range over configurations (SMC estimate). "
-               "P5 environment property, depends only on arrivals and $C$: share of days on which the effective reviewer accuracy falls below 0.8, range over configurations (SMC estimate); it is the same for every policy at a given load.")
+               "P5 environment property, depends only on arrivals and $C$: share of days on which the effective reviewer accuracy falls below 0.8, range over configurations (SMC estimate); it is the same for every policy at a given load. Square brackets: lowest lower and highest upper limit of the exact (Clopper--Pearson) 95\\% intervals of the configurations in the cell; one simulated day is one sample, so each estimate rests on 200 runs $\\times$ the days of the test period.")
     rows = []
     for met in ("mean daily value ($)", "mean daily value, no review ($)", "reviews per day"):
         for pk, pn in pols.items():
