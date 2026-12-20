@@ -1,10 +1,24 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage{booktabs,longtable}
+\usepackage{booktabs,longtable,graphicx,array}
 \usepackage[margin=2.5cm]{geometry}
 \renewcommand{\thetable}{S\arabic{table}}
 \begin{document}
 \section*{Supplementary material}
 \input{tables/S1}
+\clearpage
+\section*{Second dataset: Olist}
+\input{tables/olist/T1o}
+\input{tables/olist/T2o}
+\input{tables/olist/T3o}
+\input{tables/olist/T4o}
+\input{tables/olist/T5o}
+\input{tables/olist/T5o_val}
+\clearpage
+\section*{Olist robustness: random forest and drift}
+\input{tables/olist/T_olist_rf}
+\input{tables/olist/T_olist_rf3}
+\input{tables/olist/T_drift}
+\input{tables/olist/T_drift_value}
 \end{document}

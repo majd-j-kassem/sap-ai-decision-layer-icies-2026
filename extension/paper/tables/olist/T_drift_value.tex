@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Olist: value of the main policy (0.125/0.25, band actions, no review) on the test period as observed and with the test orders reweighted so that the late rate equals the training rate (k cost units).}
+\label{tab:drift-value}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrr}
+\toprule
+Model & Method & Value, observed & Value at training late rate & Change (\%) \\
+\midrule
+LightGBM & raw & -42.4 & -40.1 & +5.5 \\
+LightGBM, class-weighted & raw & -161.5 & -132.7 & +17.8 \\
+LightGBM, class-weighted & prior-shift & -35.3 & -34.1 & +3.4 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Class-prior reweighting: late orders get weight (training rate / test rate), on-time orders the complementary weight. It isolates the effect of the base rate drop (7.8\% to 3.5\%) from the effect of the model and the cost model.}
+\end{table}

@@ -1,0 +1,20 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Generalisation: the headline claims of the paper on DataCo (item level split for C1) and on Olist, with the key number of each cell and the verdict (same rules for both datasets, see GENERALISATION.md; values in cost units).}
+\label{tab:gen}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{p{.18\linewidth}p{.27\linewidth}p{.07\linewidth}p{.27\linewidth}p{.07\linewidth}}
+\toprule
+Claim & DataCo &  & Olist &  \\
+\midrule
+C1 Random split overstates performance vs temporal & AUC 0.800 vs 0.766 (set B, random vs temporal) & \textbf{holds} & AUC 0.783 vs 0.677 (set B, random vs temporal) & \textbf{holds} \\
+C2 Recalibration changes the action mix much more than the review share, and raises value & value 64.9k to 131.1k; review share +0.5 pp; 11\% of orders change band & \textbf{holds} & value -161.5k to -35.3k; review share -76.7 pp; 93\% of orders change band & \textbf{partly} \\
+C3a FIFO review is worse than no review in most loaded settings & 132 of 168 loaded settings & \textbf{holds} & 0 of 168 loaded settings & \textbf{does not hold} \\
+C3b The value of review rule beats FIFO and both top-$C$ rules in all settings & significant wins vs FIFO / top-$C$ confident / top-$C$ uncertain: 224 / 224 / 224 of 224 & \textbf{holds} & significant wins vs FIFO / top-$C$ confident / top-$C$ uncertain: 68 / 0 / 90 of 224 & \textbf{does not hold} \\
+C3c Perfect-reviewer planning has a positive gap and optimism & gap above zero in 224, optimism in 224 of 224 & \textbf{holds} & gap above zero in 0, optimism in 224 of 224 & \textbf{does not hold} \\
+C4 Only the rule satisfies P2 and P3 in both scenarios; P4 lower for the rule & only the rule meets P2 and P3: yes; P4 lower for the rule: yes & \textbf{holds} & only the rule meets P2 and P3: yes; P4 lower for the rule: no & \textbf{partly} \\
+\bottomrule
+\end{tabular}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Verdict rules: holds, partly or does not hold; fixed before the Olist numbers were seen. Counts are over the 224 settings of the reviewer grid (main scenario) unless stated.}
+\end{table*}

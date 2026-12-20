@@ -1,0 +1,37 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Olist drift: mean predicted probability against the observed late rate on the calibration part and on the test part (\%), raw and after each calibration method.}
+\label{tab:drift}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Model & Method & Calibration part: mean $p$ & Calibration part: observed & Test part: mean $p$ & Test part: observed \\
+\midrule
+LightGBM & raw & 8.51 & 5.91 & 9.21 & 3.49 \\
+ & Platt & 5.91 & 5.91 & 6.26 & 3.49 \\
+ & isotonic & 5.91 & 5.91 & 6.32 & 3.49 \\
+ & prior-shift & 0.86 & 5.91 & 0.93 & 3.49 \\
+ & Venn-Abers & 6.08 & 5.91 & 6.50 & 3.49 \\
+\midrule
+LightGBM, class-weighted & raw & 42.09 & 5.91 & 43.34 & 3.49 \\
+ & Platt & 5.90 & 5.91 & 6.15 & 3.49 \\
+ & isotonic & 5.91 & 5.91 & 6.22 & 3.49 \\
+ & prior-shift & 7.47 & 5.91 & 7.92 & 3.49 \\
+ & Venn-Abers & 6.09 & 5.91 & 6.40 & 3.49 \\
+\midrule
+Random forest & raw & 8.28 & 5.91 & 9.17 & 3.49 \\
+ & Platt & 5.91 & 5.91 & 6.63 & 3.49 \\
+ & isotonic & 5.91 & 5.91 & 6.57 & 3.49 \\
+ & prior-shift & 0.79 & 5.91 & 0.88 & 3.49 \\
+ & Venn-Abers & 6.08 & 5.91 & 6.77 & 3.49 \\
+\midrule
+Random forest, class-weighted & raw & 44.02 & 5.91 & 45.28 & 3.49 \\
+ & Platt & 5.91 & 5.91 & 6.19 & 3.49 \\
+ & isotonic & 5.91 & 5.91 & 6.20 & 3.49 \\
+ & prior-shift & 7.08 & 5.91 & 7.39 & 3.49 \\
+ & Venn-Abers & 6.13 & 5.91 & 6.43 & 3.49 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Observed late rate of the training part: 7.83\%. Predictions on the training part are not cached, so only its observed rate is shown.}
+\end{table}
