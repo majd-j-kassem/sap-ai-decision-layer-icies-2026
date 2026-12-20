@@ -1,0 +1,16 @@
+IDENTICAL: 63
+DIFFERENT: 12
+   paper_claims_validation_v2.csv -> [('evidence', 1, 'Brier Score = 0.194068; ECE = 0.004642', 'Brier Score = 0.195652; ECE = 0.006749')]
+   paper_claims_validation_v2.json -> text differs
+   paper_final_results.json -> text differs
+   paper_final_results.md -> text differs
+   paper_results_summary.json -> text differs
+   paper_table_advanced_models.csv -> [('model', 2, 'LightGBM', 'XGBoost'), ('precision', 2, 0.8401847575057737, 0.839296683046683), ('recall', 2, 0.5513234996969084, 0.5521822590422307), ('f1', 2, 0.6657719758433478, 0.6661182205971968), ('roc_auc', 2, 0.7305012600192308, 0.7299064930651735), ('pr_auc', 2, 0.8010846598071415, 0.8005070194568377), ('cv_roc_auc_mean', 2, 0.7300177929014018, 0.730333785293579), ('cv_roc_auc_std', 2, 0.002794954608659, 0.0041152191833682), ('cv_pr_auc_mean', 2, 0.8004618834278896, 0.8007834644536432), ('cv_pr_auc_std', 2, 0.0021511972249775, 0.0031849928308433)]
+   sample_sap_request.json -> text differs
+   sap_audit_trail.csv -> [('timestamp', 180519, '2026-08-10T14:39:22.843834+00:00', '2026-12-20T01:19:54.370694+00:00')]
+   sap_workflow_audit_trail.csv -> [('timestamp', 3, '2026-08-10T15:21:47.707633', '2026-12-20T01:23:35.819132'), ('workflow_id', 3, '8c030ddd-c3b0-41aa-abb7-bd30eee41b9e', 'ba59258d-2e0a-47b3-a6f0-4c6309b0954d')]
+   table_calibration.csv -> [('mean_predicted_probability', 9, 0.1564319180982474, 0.1722499537203166), ('observed_frequency', 9, 0.3333333333333333, 0.7142857142857143), ('absolute_calibration_error', 9, 0.1769014152350858, 0.5420357605653977)]
+   table_calibration.tex -> text differs
+   table_model_performance.tex -> text differs
+ONLY IN COMMITTED: ['decision_layer_pipeline.tex', 'model_comparison_chart.tex']
+ONLY IN RERUN: ['Category_Name_distribution.csv', 'Category_Name_late_risk_rates.csv', 'Customer_Segment_distribution.csv', 'Customer_Segment_late_risk_rates.csv', 'Department_Name_distribution.csv', 'Department_Name_late_risk_rates.csv', 'Market_distribution.csv', 'Market_late_risk_rates.csv', 'Order_Region_distribution.csv', 'Order_Region_late_risk_rates.csv', 'Shipping_Mode_distribution.csv', 'Shipping_Mode_late_risk_rates.csv', 'chi_square_results.csv', 'dataset_profile.csv', 'descriptive_statistics.csv', 'missing_values.csv', 'shipping_mode_performance.csv', 'supply_deviation_statistics.csv', 'supply_deviation_vs_late_risk.csv', 'target_distribution.csv']

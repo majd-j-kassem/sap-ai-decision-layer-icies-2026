@@ -1,0 +1,5 @@
+Shipping Mode,count,mean,std,min,max
+First Class,27814,2.0,0.0,2,2
+Same Day,9737,0.478,0.5,0,1
+Second Class,35216,3.991,1.416,2,6
+Standard Class,107752,3.996,1.417,2,6
