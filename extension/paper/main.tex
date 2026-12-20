@@ -9,6 +9,7 @@
 %\setlength\parindent{24pt}% To increase paragraph indentation when line spacing is doubled
 
 \usepackage[longnamesfirst,sort]{natbib}% Citation support using natbib.sty
+\usepackage{url}
 \bibpunct[, ]{(}{)}{;}{a}{,}{,}% Citation support using natbib.sty
 \renewcommand\bibfont{\fontsize{10}{12}\selectfont}% To set the list of references in 10 point font using natbib.sty
 
@@ -60,11 +61,13 @@ Decision support systems; human-in-the-loop; probability calibration; enterprise
 \input{sections/05_results}
 \input{sections/06_discussion}
 \input{sections/07_conclusion}
+\input{sections/08_declarations}
 
 \bibliographystyle{apalike}
 \bibliography{refs}
 
 \appendix
 \input{sections/appendix_corrections}
+\input{sections/appendix_additional}
 
 \end{document}

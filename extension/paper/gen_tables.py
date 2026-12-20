@@ -78,9 +78,9 @@ def t2():
           ["Split", "Model", "Method", "ECE [95\\% CI]", "gap at 0.50", "gap at 0.75"], rowsA, "lllccc", group_breaks=tuple(breaks[1:]),
           note="Prediction metrics at item level, order-clustered CIs; decision and value metrics at order level. Methods are fitted on the calibration part only; prior-shift uses the late rate of the training part.")
     breaksB = [0, len(rowsB) // 2]
-    table("T2b", "Effect of calibration on routing, thresholds 0.50/0.75, feature set A: band shares, review share (MEDIUM+HIGH), expedite share (HIGH), in \\%; value in k\\$ per test period at order level (no review, band actions).", "tab:calib-routing",
+    table("T2b", "Effect of calibration on routing, thresholds 0.50/0.75, feature set A: band shares, review share (MEDIUM+HIGH), expedite share (HIGH), in \\%; value in k cost units per test period at order level (no review, band actions).", "tab:calib-routing",
           ["Split", "Model", "Method", "LOW", "MEDIUM", "HIGH", "Review [95\\% CI]", "Expedite [95\\% CI]", "Value"], rowsB, "lllrrrccc", group_breaks=tuple(breaksB[1:]), star=True,
-          note="Temporal split (primary evaluation). Prediction metrics at item level, order-clustered CIs; decision and value metrics at order level. Value: band actions without review, load 1.0, reference reviewer setting, 95\\% CI over test days.")
+          note="Temporal split (primary evaluation). Prediction metrics at item level, order-clustered CIs; decision and value metrics at order level. Value: band actions with no review, 95\\% CI over test days.")
 
 
 def reviewers(T, mk, fs=("A",)):
@@ -105,7 +105,7 @@ def t3():
                 r.append(f"{x.reviews_per_day:.1f}")
             rows.append(r)
     table("T3", f"Review strategies by load (reference reviewer $a_0={REF['acc_0']}$, $a_{{min}}={REF['acc_min']}$, $k={REF['k']}$; thresholds 0.50/0.75; feature set A, temporal test period, orders). "
-          "Value in k\\$ per test period with 95\\% CI over days; reviews per day in orders.", "tab:strategies",
+          "Value in k cost units per test period with 95\\% CI over days; reviews per day in orders.", "tab:strategies",
           ["Model", "Strategy"] + [f"value @{l:g}" for l in loads] + [f"rev./d @{l:g}" for l in loads], rows, "ll" + "c" * len(loads) + "r" * len(loads), group_breaks=tuple(breaks[1:]), star=True,
           note="Load is the escalated backlog per day divided by the review capacity $C$; over-capacity orders get their band action; calibration is prior-shift for the class-weighted model and none otherwise.")
 
@@ -125,7 +125,7 @@ def t4():
                     x = g[(g.strategy == strat) & (g.load_target == l) & (g.setting == s)].iloc[0]
                     r.append(k(x[col], x[col + "_lo"], x[col + "_hi"]))
                 rows.append(r)
-    table("T4", "Cost of the perfect-reviewer assumption (k\\$ per test period, 95\\% CI over days; feature set A). Planning gap: value of planning with the true accuracy curve minus planning with accuracy 1, both evaluated with load-dependent accuracy. "
+    table("T4", "Cost of the perfect-reviewer assumption (k cost units per test period, 95\\% CI over days; feature set A). Planning gap: value of planning with the true accuracy curve minus planning with accuracy 1, both evaluated with load-dependent accuracy. "
           "Optimism: value promised by the perfect-reviewer analysis minus the value realised.", "tab:planning-gap", ["Model", "Quantity", "$k$"] + [f"load {l:g}" for l in loads], rows, "lllcccc", group_breaks=tuple(breaks[1:]), star=True,
           note=f"Reviewer: $a_0={REF['acc_0']}$, $a_{{min}}={REF['acc_min']}$ (for $k=0$ accuracy stays at $a_0$). Over-capacity orders get the band action.")
 
@@ -134,20 +134,22 @@ def t5():
     V = pd.read_csv(CP / "verification" / "results.csv"); VAL = pd.read_csv(CP / "verification" / "validation.csv")
     SRC["T5"] = ["clean_pipeline/verification/results.csv", "clean_pipeline/verification/validation.csv"]
     pols = {"fixed": "(1) fixed 0.50/0.75, FIFO", "icies": "(2) ICIES 0.30/0.70, FIFO", "vor": "(3) value-of-review rule"}
+    pols5 = {"fixed": "(1) Fixed 0.50/0.75, FIFO", "icies": "(2) ICIES 0.30/0.70, FIFO", "vor": "(3) Value of review rule"}
     rows, breaks = [], []
-    for mode, mn in (("auto", "band action"), ("unreviewed", "no action")):
+    for mode, mn in (("auto", "Band action"), ("unreviewed", "No action")):
         breaks.append(len(rows))
-        for pk, pn in pols.items():
+        for pk, pn in pols5.items():
             g = V[(V["mode"] == mode) & (V.policy == pk)]
             def holds(prop):
                 x = g[g.property == prop]; return f"{int((x.verdict == 'holds').sum())}/{len(x)}"
             sm = g[g.detail == "smallest B with A[] qlen <= B"]; p4 = g[(g.property == "P4") & g.detail.str.startswith("P(day")]; p5 = g[g.property == "P5"]
-            rows.append([mn if pk == "fixed" else "", pn, holds("P1"), f"{int(sm.value.min())}--{int(sm.value.max())}; {int((sm.verdict == 'holds').sum())}/{len(sm)} $\\le C$", holds("P2-overflow"), holds("P3"),
+            rows.append([mn if pk == "fixed" else "", pn, holds("P1"), (f"{int(sm.value.min())}" if sm.value.min() == sm.value.max() else f"{int(sm.value.min())}--{int(sm.value.max())}") + f" ({int((sm.verdict == 'holds').sum())}/{len(sm)})", holds("P3"),
                          f"{pc(p4.value.min())}--{pc(p4.value.max())}", f"{pc(p5.value.min())}--{pc(p5.value.max())}"])
-    table("T5a", "Verification of the three routing policies in UPPAAL (class-weighted model, feature set A; 4 loads $\\times$ 2 reviewers = 8 configurations per cell). Entries are the number of configurations in which the property holds, or ranges over configurations.",
-          "tab:verification", ["Over capacity", "Policy", "P1 sanity (holds by the timing abstraction)", "P2 smallest queue bound $B$", "P2 no wait beyond $C$", "P3 timeliness", "P4 harmful day, \\% of days", "P5 environment property (depends only on arrivals and $C$), \\% of days"],
-          rows, "p{.06\\linewidth}p{.15\\linewidth}p{.10\\linewidth}p{.10\\linewidth}p{.08\\linewidth}p{.08\\linewidth}p{.10\\linewidth}p{.12\\linewidth}", star=True, group_breaks=tuple(breaks[1:]),
-          note="P4 and P5 are SMC estimates; P1 holds because a day has room for exactly $C$ reviews (a sanity check of the model, not a result about the policies); P5 depends only on the arrival distribution and $C$, so it is the same for every policy at a given load.")
+    table("T5a", "Verification of the three routing policies in UPPAAL (class-weighted model, feature set A; 4 loads $\\times$ 2 reviewers = 8 configurations per cell).",
+          "tab:verification", ["Over capacity", "Policy", "P1", "P2", "P3", "P4 (\\%)", "P5 (\\%)"], rows, "llccccc", star=True, group_breaks=tuple(breaks[1:]),
+          note="P1 sanity check, holds by the timing abstraction (configurations in which it holds). P2 largest review queue over the 8 configurations, in orders (configurations in which the queue stays within the capacity $C$). "
+               "P3 timeliness: every escalated order gets a decision by the end of its day (configurations in which it holds). P4 harmful days: share of days on which review is worse than no review, range over configurations (SMC estimate). "
+               "P5 environment property, depends only on arrivals and $C$: share of days on which the effective reviewer accuracy falls below 0.8, range over configurations (SMC estimate); it is the same for every policy at a given load.")
     rows = []
     for met in ("mean daily value ($)", "mean daily value, no review ($)", "reviews per day"):
         for pk, pn in pols.items():
@@ -218,8 +220,57 @@ def s1():
     (TAB / "S1.tex").write_text("\n".join(L) + "\n")
 
 
+def t1b():
+    M = pd.read_csv(RES / "model_metrics.csv"); SRC["T1b"] = ["clean_pipeline/results/model_metrics.csv"]
+    M = M[M.calibration == "none"]
+    names = {"lr_plain": "Logistic regression", "lr_balanced": "Logistic regression, class-weighted", "rf_plain": "Random forest", "rf_balanced": "Random forest, class-weighted",
+             "lgbm_plain": "LightGBM", "lgbm_balanced": "LightGBM, class-weighted", "lookup": "Baseline: lookup of the training late rate per feature tuple", "shipmode_rule": "Baseline: shipping mode rule"}
+    rows, breaks = [], []
+    for sp in ("order", "temporal"):
+        for fs in ("A", "B"):
+            breaks.append(len(rows))
+            for i, (mk, nm) in enumerate(names.items()):
+                r = [f"{sp}, set {fs}" if i == 0 else "", nm]
+                for me in ("roc_auc", "pr_auc", "brier"):
+                    x = M[(M.split == sp) & (M.feature_set == fs) & (M.model == mk) & (M.metric == me)].iloc[0]; r.append(ci(x.value, x.ci_lo, x.ci_hi))
+                rows.append(r)
+    table("T1b", "Prediction quality of all models and baselines on the test part: ROC-AUC, PR-AUC and Brier score with 95\\% bootstrap CIs, order and temporal split, feature sets A and B.", "tab:models",
+          ["Split, feature set", "Model", "ROC-AUC", "PR-AUC", "Brier"], rows, "llccc", group_breaks=tuple(breaks[1:]), star=True,
+          note="Prediction metrics at item level, order-clustered CIs; decision and value metrics at order level. The lookup baseline predicts the late rate observed in the training part for the same feature tuple (the overall training rate for unseen tuples); "
+               "the shipping mode rule predicts the training late rate of the order's shipping mode.")
+
+
+def t_sens():
+    X = pd.read_csv(HERE / "results_extra/T_sens.csv"); SRC["T_sens"] = ["paper/results_extra/T_sens.csv (compute_t_sens.py)"]
+    P = X[X.calibration == "prior_shift"]; g = ["late_cost", "intervention_cost", "medium_factor", "load_target"]
+    S = {st: P[P.strategy == st].set_index(g) for st in ("none", "fifo", "topC_confident", "topC_uncertain", "vor")}
+    raw = X[(X.calibration == "none") & (X.strategy == "none")].set_index(g)
+    rows, breaks = [], []
+    for CL in sorted(X.late_cost.unique()):
+        for CI in sorted(X.intervention_cost.unique()):
+            for fm in (1.0, 0.6):
+                key = lambda l: (CL, CI, fm, l)
+                v1 = S["vor"].loc[key(1.0)]
+                r = [f"{CL:g}" if (CI == 5 and fm == 1.0) else "", f"{CI:g}" if fm == 1.0 else "", f"{fm:g}", k(raw.loc[key(1.0)].saving), k(S["none"].loc[key(1.0)].saving)]
+                flags = []
+                for l in (1.0, 2.0):
+                    r += [k(S["fifo"].loc[key(l)].saving), k(S["topC_uncertain"].loc[key(l)].saving), k(S["vor"].loc[key(l)].saving)]
+                    v = S["vor"].loc[key(l)]; f = S["fifo"].loc[key(l)]
+                    beats = all(v[c] > 0 for c in ("d_none_lo", "d_fifo_lo", "d_topC_confident_lo", "d_topC_uncertain_lo"))
+                    fw = "worse" if f.d_none_hi < 0 else ("better" if f.d_none_lo > 0 else "same")
+                    flags += ["yes" if beats else "no", fw]
+                rows.append(r + flags)
+            if not (CI == 20): pass
+        breaks.append(len(rows))
+    table("T_sens", "Cost sensitivity, class-weighted LightGBM, feature set A, temporal split, reference reviewer, thresholds 0.50/0.75 (k cost units per test period). Costs in cost units per order; MEDIUM factor = residual late cost of an intervened MEDIUM order relative to the late cost.", "tab:sens",
+          ["Late cost", "Interv. cost", "MEDIUM factor", "No review, raw", "No review, prior-shift", "FIFO @1", "Top-$C$ unc. @1", "Rule @1", "FIFO @2", "Top-$C$ unc. @2", "Rule @2", "Rule best @1", "FIFO vs none @1", "Rule best @2", "FIFO vs none @2"],
+          rows, "lllrrrrrrrrcccc", star=True, group_breaks=tuple(breaks[:-1]),
+          note="@1 and @2: load 1.0 and 2.0. Rule best = the value of review rule beats no review, FIFO, top-$C$ most confident and top-$C$ most uncertain with a 95\\% paired day bootstrap CI above zero. FIFO vs none: worse or better when the paired CI excludes zero. "
+               "Capacity $C$ is the one of the main analysis; all columns except the first use prior-shift calibration. Confidence intervals for every cell are in results\\_extra/T\\_sens.csv.")
+
+
 def main():
-    for f in (t1, t2, t3, t4, t5, t6, t_costs, s1): f()
+    for f in (t1, t1b, t2, t3, t4, t5, t6, t_costs, s1, t_sens): f()
     (TAB / "_sources.json").write_text(json.dumps(SRC, indent=2))
     print("wrote", sorted(p.name for p in TAB.glob("*.tex")))
 

@@ -55,7 +55,7 @@ def f2(T):
         g = t3sel(T, st, setting=REF_SET)
         ax.plot(g.load_target, g.saving / 1000, color="black", ls=LS[i % 4], marker=MK[i], ms=3.5, label=nm, mfc="white" if i % 2 else "black")
         ax.fill_between(g.load_target, g.saving_lo / 1000, g.saving_hi / 1000, color="0.5", alpha=0.15, lw=0)
-    ax.set_xlabel("load (escalated orders per day / capacity)"); ax.set_ylabel("value (k$ per test period)"); ax.set_xticks(sorted(T.load_target.unique())); ax.legend(fontsize=6.5, loc="lower left")
+    ax.set_xlabel("load (escalated orders per day / capacity)"); ax.set_ylabel("value (k cost units per test period)"); ax.set_xticks(sorted(T.load_target.unique())); ax.legend(fontsize=6.5, loc="lower left")
     fig.savefig(FIG / "F2.pdf"); plt.close(fig)
 
 

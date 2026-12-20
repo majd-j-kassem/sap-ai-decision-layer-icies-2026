@@ -1,3 +1,28 @@
+# Number check, third pass (Task 6: 02_related_work, 04_method, 06_discussion, 08_declarations, appendix_corrections)
+
+Your text was not edited. Checked against `clean_pipeline/results`, `config.yaml`, `git` and the table sources.
+
+| file:line | your text | check | result |
+|---|---|---|---|
+| 02_related_work | no numbers (citations only); all 31 bib keys resolve (no undefined citation in the build) | `main.log`, `main.blg` | ok |
+| 04_method.tex:38 | "1{,}000 resamples", "285 test days" | `config.yaml` bootstrap n = 1000; 285 test days in `run_manifest_task3.json` | ok |
+| 04_method.tex:52 | "65 automated tests (56 for the pipeline, 9 for the paper build)" | `pytest --collect-only`: 56 pipeline + 10 paper = **66** (new test for units and the new tables); the Olist folder adds 8 more | **mismatch: 65 -> 66** (74 with the Olist tests) |
+| 06_discussion.tex:16 | "sending MEDIUM orders to review only ... loses 1.1k [0.6, 1.8] at load 2.0" (equal-effect variant) | `partT3_results.csv.gz`, strategy vor, `equal_effect`, load 2.0: d_medium_review_only = -1110.3 [-1801.6, -582.1] | ok |
+| 06_discussion.tex:16 | "the size of the calibration effect depends on the cost model, while its direction does not" | `T_sens.csv` (new): the gain of prior-shift over raw (no review, load 1.0) is 32--134k when a MEDIUM intervention has no effect (factor 1.0) but only -0.8 to +1.7k when MEDIUM interventions work as well as HIGH ones (factor 0.6); it is slightly negative in 3 of 9 cost cells (late/intervention cost 50/10: -0.2k, 50/20: -0.8k, 100/20: -0.3k) | **the size claim holds, the direction claim does not hold without qualification**: with effective MEDIUM interventions the gain is about zero and its sign varies |
+| 08_declarations | repository URL | equals `git remote get-url origin` without `.git`; branch `journal-extension` and tag `icies-2026-camera-ready` exist | ok |
+| appendix_corrections | "all 34 scripts", "published seed" | `extension/REPRODUCTION.md` (34 scripts) | ok |
+
+## Part B results (new)
+
+**T1b.** All eight models and baselines at the order and temporal split, sets A and B, are in `tables/T1b.tex` from `model_metrics.csv` (all cells existed; nothing was recomputed).
+
+**T_sens (cost sensitivity).** Class-weighted LightGBM, set A, temporal split, reference reviewer, thresholds 0.50/0.75, prior-shift; capacity C as in the main analysis. 18 cost combinations x loads 1.0 and 2.0 = 36 cells. The main cell (100, 10, 1.0) reproduces the task 3 grid.
+- *Value of review rule beats all four alternatives (no review, FIFO, top-C confident, top-C uncertain; paired 95% CI above zero):* 27 of 36 cells (12 of 18 at load 1.0, 15 of 18 at load 2.0). The 9 cells where it does not are all high-intervention-cost cells (late/intervention 50/10, 50/20, 100/20 at load 1.0, both MEDIUM factors; 50/20 at load 2.0; 200/5 with factor 0.6 at load 2.0), where it ties the best alternative. It beats no review in 35 of 36 cells.
+- *FIFO worse than no review:* 18 of 36 cells (6 of 18 at load 1.0, 12 of 18 at load 2.0), and FIFO is significantly BETTER than no review in 12 of 36 cells, all with high intervention cost (a larger intervention cost makes the band actions unprofitable, so any review helps). The statement "FIFO is worse than no review in most loaded settings" therefore holds for the reference costs but not across the cost grid.
+- *Calibration (prior-shift vs raw, no review):* +32 to +134k when MEDIUM interventions have no effect (the paper's cost model); -0.8 to +1.7k when they work (factor 0.6).
+
+---
+
 # Number check, second pass (after your corrections to 03_case, 04_method, 05_results)
 
 Result: **no remaining mismatches.** Mismatches 1-8 of the first pass are resolved; 9 (Alashwal AUC 0.7414, publisher abstract) is accepted. New numbers in the corrected text were re-checked: 99.6% (clean pipeline, 0.9961), 13.2% and 12.7% (`cost_icies_reproduction.csv`), 65 tests = 56 + 9 (`pytest --collect-only`), Platt gaps 0.2/0.5 and isotonic/Venn-Abers 3.4 (`T2a`), 7.7--16.4 pp in 8 class-weighted cells and 0--4.4 for the plain model (`partA_calibration_methods.csv`), 1.6--3.7% (`partT3_results.csv.gz`), 0 of 600 FIFO and 75 of 1,200 top-C differences (`RESULTS_TASK2.md`). Sections 00, 01, 02, 06, 07 are unchanged since the first pass.

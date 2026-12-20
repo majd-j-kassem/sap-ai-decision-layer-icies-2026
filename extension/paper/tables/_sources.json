@@ -2,6 +2,9 @@
   "T1": [
     "clean_pipeline/results/model_metrics.csv"
   ],
+  "T1b": [
+    "clean_pipeline/results/model_metrics.csv"
+  ],
   "T2": [
     "clean_pipeline/results/task2/partA_calibration_methods.csv",
     "clean_pipeline/results/task3/partT3_results.csv.gz",
@@ -29,5 +32,8 @@
   ],
   "S1": [
     "clean_pipeline/results/feature_availability.csv"
+  ],
+  "T_sens": [
+    "paper/results_extra/T_sens.csv (compute_t_sens.py)"
   ]
 }

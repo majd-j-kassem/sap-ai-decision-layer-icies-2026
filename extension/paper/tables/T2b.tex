@@ -1,7 +1,7 @@
 \begin{table*}[t]
 \centering
 \footnotesize
-\caption{Effect of calibration on routing, thresholds 0.50/0.75, feature set A: band shares, review share (MEDIUM+HIGH), expedite share (HIGH), in \%; value in k\$ per test period at order level (no review, band actions).}
+\caption{Effect of calibration on routing, thresholds 0.50/0.75, feature set A: band shares, review share (MEDIUM+HIGH), expedite share (HIGH), in \%; value in k cost units per test period at order level (no review, band actions).}
 \label{tab:calib-routing}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{lllrrrccc}
@@ -21,5 +21,5 @@ temporal &  & prior-shift & 64.5 & 4.5 & 31.1 & 35.5 [34.7, 36.4] & 31.1 [30.3, 
 temporal &  & Venn-Abers & 64.6 & 7.3 & 28.0 & 35.4 [34.5, 36.3] & 28.0 [27.3, 28.9] & 113.0 [106.6, 119.5] \\
 \bottomrule
 \end{tabular}}
-\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Temporal split (primary evaluation). Prediction metrics at item level, order-clustered CIs; decision and value metrics at order level. Value: band actions without review, load 1.0, reference reviewer setting, 95\% CI over test days.}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Temporal split (primary evaluation). Prediction metrics at item level, order-clustered CIs; decision and value metrics at order level. Value: band actions with no review, 95\% CI over test days.}
 \end{table*}

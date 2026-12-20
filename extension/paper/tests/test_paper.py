@@ -33,8 +33,8 @@ def test_t3_matches_csv():
 
 def test_p_labels_in_verification():
     t = (P / "tables/T5a.tex").read_text()
-    assert "sanity (holds by the timing abstraction)" in t
-    assert "environment property (depends only on arrivals and $C$)" in t
+    assert "P1 sanity check, holds by the timing abstraction" in t
+    assert "P5 environment property, depends only on arrivals and $C$" in t
     v = (CP / "verification/VERIFICATION.md").read_text()
     assert "sanity (holds by the timing abstraction)" in v and "environment property" in v
 
@@ -75,3 +75,9 @@ def test_value_cells_have_no_blanks():
             assert not line.rstrip(" \\").endswith("&"), line
             assert line.count("&") == 8
     assert "--" not in body
+
+
+def test_units_and_new_tables():
+    for f in (P / "tables").glob("*.tex"):
+        assert "k\\$" not in f.read_text(), f.name
+    assert (P / "tables/T1b.tex").read_text().count("\\\\") >= 32 and (P / "tables/T_sens.tex").exists()
