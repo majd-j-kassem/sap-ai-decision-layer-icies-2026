@@ -32,10 +32,10 @@ def run_group(a):
                     for s in a["strategies"]:
                         sv, cg, un, nrev, acc, pe, sh = res[(s, med)]
                         base = {k: res[(k, med)][0] for k in ("none", "fifo", "topC_confident", "topC_uncertain", "vor_perfect_plan")}
-                        vn = res[("vor", med)][0] if ("vor", med) in res else np.zeros(D)
+                        v_nom = res[("vor", med)][0] if ("vor", med) in res else np.zeros(D)       # (not `vn`: that is the cost-variant loop variable)
                         daily.append([sv, sv - base["none"], sv - base["fifo"], sv - base["topC_confident"], sv - base["topC_uncertain"], sv - base["vor_perfect_plan"], pe - sv,
                                       (res[(s, "none")][0] - res[(s, "band")][0]) if mode == "auto" else np.zeros(D),
-                                      sv - vn, sh[0] - base["none"], sh[1] - base["none"]])
+                                      sv - v_nom, sh[0] - base["none"], sh[1] - base["none"]])
                         meta.append({"load_def": a["load_def"], "mode": mode, "medium_action": med, "cost_variant": vn, "setting": st["setting"], "acc_0": st["acc_0"],
                                      "acc_min": st["acc_min"], "k": st["k"], "strategy": s, "reviews_per_day": float(nrev.mean()), "mean_review_accuracy": float(acc.mean()),
                                      "late_caught": float(cg.sum()), "unnecessary": float(un.sum()), "saving_if_perfect_eval": float(pe.sum())})

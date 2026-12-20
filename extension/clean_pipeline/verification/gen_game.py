@@ -26,7 +26,8 @@ def reduce(P):
     return R
 
 
-def build(ver, cfg):
+def build(ver, cfg, scenario=None):
+    """scenario: fix the day type (0..7) instead of letting the environment draw it (per day type evaluation)."""
     P0 = G.params(ver, cfg); P = reduce(P0); NC, NS = P["NC"], len(P["days"])
     arr = lambda xs: "{" + ", ".join(str(x) for x in xs) + "}"
     decl = f"""// generated REDUCED game model (4 classes, {NS} day types, one-day horizon): {cfg.tag()}
@@ -51,7 +52,7 @@ void endDay() {{ value_total += val_day; norev_total += val_norev; done = 1; }}
     lb = lambda k, v: f'<label kind="{k}">{escape(v)}</label>'
     game = ("<template><name>Game</name>\n" + loc(0, "Start", 0, "<committed/>") + loc(1, "Decide", 150, "<committed/>") + loc(2, "EndDay", 300, '<label kind="invariant">t &lt;= 1</label>') + loc(3, "Done", 450, '<label kind="exponentialrate">1</label>') +
             '\n<init ref="id0"/>\n' +
-            tr(0, 1, lb("select", "i : int[0,NS-1]") + lb("assignment", "startDay(i)"), False) +
+            tr(0, 1, lb("select", "i : int[0,NS-1]" if scenario is None else f"i : int[{scenario},{scenario}]") + lb("assignment", "startDay(i)"), False) +
             tr(1, 1, lb("guard", "c < NC && cnt > 0") + lb("assignment", "reviewClass()")) +
             tr(1, 1, lb("guard", "c < NC") + lb("assignment", "nextClass()")) +
             tr(1, 2, lb("guard", "c >= NC") + lb("assignment", "endDay()")) +
