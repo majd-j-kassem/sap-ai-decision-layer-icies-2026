@@ -1,2 +1,3 @@
 .venv/
 results/q1_invoice_table.csv.gz
+results/q2_model_table.csv.gz
