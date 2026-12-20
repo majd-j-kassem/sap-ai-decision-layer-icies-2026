@@ -26,7 +26,7 @@ for (ds, sp), g in S.groupby(["dataset", "split"], sort=False):
         L.append(f"{ds if (i == 0 and ds not in firstds) else ''} & {sp if i == 0 else ''} & {r.part.replace('cal', 'calibration')} & {fm(r.rows)} ({100 * r.rows / tot:.1f}\\%) & {fm(r.orders)} ({100 * r.orders / to:.1f}\\%) & {fm(r.days)} & {100 * r.late_rate:.1f} & {r.first}--{r.last} \\\\")
         if i == 0: firstds.add(ds)
     L.append("\\midrule")
-t = S[(S.dataset == 'DataCo') & (S.split == 'temporal')]; TSH = '/'.join(f'{100 * x / t.orders.sum():.0f}' for x in t.orders) + '\\\\%'
+t = S[(S.dataset == 'DataCo') & (S.split == 'temporal')]; TSH = '/'.join(f'{100 * x / t.orders.sum():.0f}' for x in t.orders) + '\\%'
 tex = ("\\begin{table}[t]\n\\centering\n\\footnotesize\n\\caption{Sizes of the train, calibration and test parts: rows (items on DataCo, orders on Olist), distinct orders and distinct calendar days with at least one order, with late rate and date range. Percentages are shares of all rows and of all orders. The 70/10/20 fractions refer to \\emph{orders} in the order split, to \\emph{rows} in the item split, and to \\emph{rows} in the temporal split, which is cut at the first order boundary after each target share (so on DataCo its order shares are " + TSH + ", not 70/10/20\\%); on Olist rows and orders coincide. Order parts can share days, so the day counts do not add up.}\n\\label{tab:splits}\n"
        "\\resizebox{\\linewidth}{!}{%\n\\begin{tabular}{lllrrrrl}\n\\toprule\nDataset & Split & Part & Rows & Orders & Days & Late (\\%) & Order dates \\\\\n\\midrule\n" + "\n".join(L[:-1]) + "\n\\bottomrule\n\\end{tabular}}\n\\end{table}\n")
 (HERE / "tables" / "S_splits.tex").write_text(tex); print(S.round(4).to_string())
