@@ -81,3 +81,15 @@ def apply_reviewer(cnt, q, C, setting, mode, cfg, medium_factor):
         saving += i_late * (CL * (1 - fac[bi]) - CI) - i_on * CI
         caught += i_late; unnec += i_on
     return saving, caught, unnec, a
+
+
+def no_review_daily(band, y, day_id, D, cfg, medium_factor):
+    """Baseline without any reviewer: every escalated item gets the band action (equals mode 'auto' with zero review slots).
+    Returns per-day (saving, late items caught, unnecessary interventions)."""
+    c = cfg["costs"]; CL, CI = c["late_cost"], c["intervention_cost"]
+    fac = {1: medium_factor, 2: c["high_residual_factor"]}
+    sv = np.zeros(D); cg = np.zeros(D); un = np.zeros(D)
+    for b in (1, 2):
+        late = np.bincount(day_id[(band == b) & (y == 1)], minlength=D); on = np.bincount(day_id[(band == b) & (y == 0)], minlength=D)
+        sv += late * (CL * (1 - fac[b]) - CI) - on * CI; cg += late; un += on
+    return sv, cg, un

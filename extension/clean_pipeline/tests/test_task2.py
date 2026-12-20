@@ -113,3 +113,13 @@ def test_run_task2_smoke_writes_all_files(tmp_path, cfg):
     assert set(a.calibration) == {"none", "platt", "isotonic", "prior_shift", "venn_abers"}
     sims = pd.read_csv(out / "partB_reviewer_sims.csv.gz")
     assert (sims.days_over_capacity >= 0).all() and sims.mean_review_accuracy.between(0, 1).all()
+
+
+def test_no_review_baseline_equals_auto_mode_with_zero_slots(cfg):
+    rng = np.random.default_rng(5); day_id, p, y, D = _toy(rng, n=2500, days=15)
+    band = np.where(p >= 0.75, 2, np.where(p >= 0.5, 1, 0)); esc = band >= 1
+    cnt = RV.counts(band, y, day_id, D, np.zeros(len(y), bool), esc); q = np.bincount(day_id[esc], minlength=D).astype(float)
+    st = {"setting": "x", "acc_0": 0.9, "acc_min": 0.6, "k": 0.1}
+    sv, cg, un, _ = RV.apply_reviewer(cnt, q, 1.0, st, "auto", cfg, 0.6)
+    nsv, ncg, nun = RV.no_review_daily(band, y, day_id, D, cfg, 0.6)
+    assert np.allclose(sv, nsv) and np.allclose(cg, ncg) and np.allclose(un, nun)

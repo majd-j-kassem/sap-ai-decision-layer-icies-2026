@@ -76,7 +76,7 @@ def main(argv=None):
     loads = [float(x) for x in rv["load_targets"]]
     policies = grid_policies(cfg)
     variants = {k: (cfg["costs"]["medium_residual_factor"] if v is None else v) for k, v in rv["cost_variants"].items()}
-    rowsB, daily, load_rows = [], {}, []
+    rowsB, daily, load_rows, nr_rows = [], {}, [], []
     Wd = None
     for (mk, fs), (p_by, te) in probs.items():
         ts_ = df["_order_ts"].to_numpy()[te]
@@ -94,6 +94,12 @@ def main(argv=None):
             for lo, hi in policies:
                 band = assign_band(p, lo, hi); esc = band >= 1
                 q = np.bincount(day_id[esc], minlength=nd).astype(float)
+                nr = {vn: RV.no_review_daily(band, y, day_id, nd, cfg, mf) for vn, mf in variants.items()}
+                X = np.array([nr[vn][0] for vn in variants] + [nr["existing"][1], nr["existing"][2]]); pt, lo_, hi_ = ci_of(Wd, X, CI)
+                row = {"model": mk, "feature_set": fs, "calibration": method, "low": lo, "high": hi}
+                for i, vn in enumerate(variants): row[f"saving_{vn}"], row[f"saving_{vn}_lo"], row[f"saving_{vn}_hi"] = pt[i], lo_[i], hi_[i]
+                row["late_caught"], row["unnecessary_interventions"] = pt[len(variants)], pt[len(variants) + 1]
+                nr_rows.append(row)
                 for t, Cap in Cs.items():
                     for sel in rv["selections"]:
                         rev = RV.review_slots(esc, day_id, nd, Cap, sel, p)
@@ -130,6 +136,7 @@ def main(argv=None):
     sims = pd.DataFrame(rowsB)
     sims.to_csv(out / "partB_reviewer_sims.csv.gz", index=False)
     pd.DataFrame(load_rows).to_csv(out / "partB_capacity.csv", index=False)
+    pd.DataFrame(nr_rows).to_csv(out / "partB_no_review_baseline.csv", index=False)
 
     # ---- ranking: does the best (calibration, thresholds) under load-dependent accuracy differ from the perfect-reviewer / unlimited-capacity pick?
     rank_rows = []

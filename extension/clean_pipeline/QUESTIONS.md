@@ -10,9 +10,8 @@ Default: excluded (`columns:` entries, `known: no`).
 **Q2. Scheduled lead time and order status.** `Days for shipment (scheduled)` is treated as known at order time (it is a function
 of the shipping mode in this data). `Order Status` is treated as an outcome (set after the order). Default: as stated.
 
-**Q3. "17.5% → 30.9%".** I could not match these to an escalation share in any ICIES run. In the ICIES re-run, the escalation share of the
-script-12 model is 35.10% and 17.5% is its MEDIUM share (6,308 of 36,104). Which two numbers did you mean? The pipeline reports
-escalation (MEDIUM + HIGH), MEDIUM share and HIGH share separately, raw and calibrated, so any of them can be read off.
+**Q3. "17.5% → 30.9%" (ANSWERED).** It is the HIGH/expedite share (p ≥ 0.75) of the class-weighted model before and after prior-shift correction, in
+`empirical_data_modeling`; review load there is 34.9% → 35.5%. Task 2 reproduces all six course-study indicators to rounding (see `RESULTS_TASK2.md`, A.4).
 
 **Q4. Customer-level leakage.** The `order` split groups by Order Id as requested, but one customer can have orders in train and test
 (`Customer Id` is excluded as a feature). Do you also want a split grouped by customer? Default: no.
@@ -33,3 +32,15 @@ to intervene on MEDIUM at all is a design decision I left alone. Default: as ICI
 
 **Q9. Class weights.** All learned models are reported with and without `class_weight="balanced"`; the main figures use LightGBM in both
 variants (`main_models`). Which variant is the paper's primary model? Default: no choice made.
+
+## Task 2
+
+**Q10. Unit of review.** The simulation treats one *order item* (one dataset row) as one review. Orders have several items, but label and shipping mode are constant within an order. Should capacity count orders instead? Default: items.
+
+**Q11. Over-capacity default.** Both `auto` (band action) and `unreviewed` (no intervention) are reported. The papers/literature convention is unclear; which is the main case? Default: `auto` as reference.
+
+**Q12. Selection rule.** `fifo` (first arrivals reviewed) is the reference; `topC` is the capacity-aware rule from the task. Under `auto`, top-C by probability reviews the orders where review adds least; I did not add an uncertainty-based rule (new method, not requested). Do you want it?
+
+**Q13. MEDIUM residual factor.** The existing cost model gives MEDIUM no cost reduction, so every MEDIUM intervention loses money. I also report an `equal_effect` variant (MEDIUM factor 0.60 = HIGH). Which is the paper's cost model? Default: `existing`.
+
+**Q14. Reference reviewer and handoff policies.** Reference = acc_0 0.95, acc_min 0.70, k 0.10, load 1.5, auto, fifo. The policies exported to `verification_inputs.json` follow from it; please confirm or give the policies to verify.
