@@ -98,7 +98,7 @@ def main():
     G.TAB = HERE / "tables"
     G.table("T_gen_long", "Generalisation (detailed): the headline claims of the paper on DataCo and on Olist (same rules, see GENERALISATION.md).", "tab:gen-long",
             ["Claim", "DataCo", "", "Olist", ""], [[tex(r[0]), tex(r[1]), f"\\textbf{{{r[2]}}}", tex(r[3]), f"\\textbf{{{r[4]}}}"] for r in rows],
-            "p{.18\\linewidth}p{.27\\linewidth}p{.06\\linewidth}p{.27\\linewidth}p{.06\\linewidth}", star=True,
+            "p{.18\\linewidth}p{.26\\linewidth}p{.07\\linewidth}p{.26\\linewidth}p{.07\\linewidth}", star=True,
             note="Verdict rules are fixed in advance and listed in GENERALISATION.md; CIs are 95\\%.")
     return cd, co
 

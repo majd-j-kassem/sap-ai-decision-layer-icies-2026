@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Effect of calibration on routing on the order split, thresholds 0.50/0.75, feature set A: band shares, review share (MEDIUM+HIGH) and expedite share (HIGH), in \%. Companion of the routing table for the temporal split in the main text; no value is reported because value is evaluated on the temporal test period only.}
+\label{tab:calib-routing-order}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrcc}
+\toprule
+Model & Method & LOW & MEDIUM & HIGH & Review [95\% CI] & Expedite [95\% CI] \\
+\midrule
+LightGBM & raw & 63.3 & 5.3 & 31.4 & 36.7 [35.8, 37.7] & 31.4 [30.5, 32.3] \\
+ & Platt & 63.0 & 2.0 & 35.0 & 37.0 [36.1, 38.0] & 35.0 [34.1, 36.0] \\
+ & isotonic & 64.2 & 0.0 & 35.8 & 35.8 [34.9, 36.8] & 35.8 [34.9, 36.8] \\
+ & prior-shift & 61.4 & 3.1 & 35.4 & 38.6 [37.7, 39.5] & 35.4 [34.5, 36.4] \\
+ & Venn-Abers & 64.2 & 0.0 & 35.7 & 35.8 [34.9, 36.8] & 35.7 [34.8, 36.7] \\
+\midrule
+LightGBM, class-weighted & raw & 64.0 & 16.7 & 19.3 & 36.0 [35.1, 37.0] & 19.3 [18.6, 20.1] \\
+ & Platt & 62.9 & 2.4 & 34.6 & 37.1 [36.2, 38.1] & 34.6 [33.7, 35.6] \\
+ & isotonic & 64.2 & 0.0 & 35.7 & 35.8 [34.9, 36.8] & 35.7 [34.8, 36.8] \\
+ & prior-shift & 63.3 & 5.4 & 31.3 & 36.7 [35.8, 37.7] & 31.3 [30.4, 32.2] \\
+ & Venn-Abers & 64.2 & 0.0 & 35.7 & 35.8 [34.9, 36.8] & 35.7 [34.8, 36.7] \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Order split (70/10/20 of orders). Prediction metrics at item level, order-clustered CIs; band shares are shares of test items.}
+\end{table*}

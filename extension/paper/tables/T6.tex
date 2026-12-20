@@ -12,7 +12,8 @@ Test AUC & 0.7311 & 0.7311 (script-12 model); 0.7447 (served model) & 0.735 [0.7
 ECE on test rows & 0.0046 & 0.0046 (served); 0.0367 (script-12, raw) & 0.0055 [0.0045, 0.0149] (train-only) & Reported ECE belongs to the model that saw the test rows; the model of script 12 was never calibrated (measured, not applied). \\
 P(late $\mid$ MEDIUM) & 0.6789 & 0.6789 (unweighted mean of sub-groups) & 0.7670 (row-weighted) & Script 17 averages the per-action rates of a band without weighting by their sizes. \\
 P(late $\mid$ HIGH) & 0.9320 & 0.9320 (unweighted) & 0.9310 (row-weighted) & Same cause. \\
-Economic saving & 3.40\% & 3.40\% (0.30/0.70, all rows, served model) & 12.7\% (0.50/0.75); 3.42\% (0.30/0.70), train-only model, test rows & The figure comes from the 0.30/0.70 policy of scripts 26/27, not the 0.50/0.75 policy described in the text; leakage changes it little (served model on test rows only: 3.45\%), the policy changes it by a factor of 3.7. \\
+Economic saving & 3.40\% & 3.40\% (0.30/0.70, all rows, served model); 13.2\% under 0.50/0.75 (all rows, served model) & 12.7\% (0.50/0.75); 3.42\% (0.30/0.70), train-only model, test rows & The figure comes from the 0.30/0.70 policy of scripts 26/27, not the 0.50/0.75 policy described in the text; leakage changes it little (served model on test rows only: 3.45\%), the policy changes it by a factor of 3.7. \\
+Orders escalated under the policy behind the 3.40\% & not reported & 99.65\% (0.30/0.70, all rows, served model); 35.78\% under 0.50/0.75 & 99.6\% (0.30/0.70), 35.9\% (0.50/0.75), train-only model, test rows & Under 0.30/0.70 almost every order is sent to review, so the saving of the conference paper is not the saving of a selective decision layer. \\
 Rows in label-conflicting feature tuples & not reported & 94.0\% & grouped splits by order & Item-level split: 98.4\% of test rows share their feature tuple with training rows. \\
 \bottomrule
 \end{tabular}

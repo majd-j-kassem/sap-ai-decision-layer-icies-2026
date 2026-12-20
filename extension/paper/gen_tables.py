@@ -63,7 +63,7 @@ def t2():
     SRC["T2"] = ["clean_pipeline/results/task2/partA_calibration_methods.csv", "clean_pipeline/results/task3/partT3_results.csv.gz"]
     A = A[A.feature_set == "A"]
     VAL = pd.read_csv(HERE / "results_extra/T2b_value_all_calibrations.csv"); SRC["T2"].append("paper/results_extra/T2b_value_all_calibrations.csv (compute_t2b_value.py)")
-    rowsA, rowsB, breaks = [], [], []
+    rowsA, rowsB, rowsO, breaks = [], [], [], []
     for sp in ("order", "temporal"):
         for mk in MODELS:
             breaks.append(len(rowsA))
@@ -74,6 +74,7 @@ def t2():
                 v = ""
                 if sp == "temporal":
                     x2 = VAL[(VAL.model == mk) & (VAL.calibration == me)].iloc[0]; v = k(x2.saving, x2.saving_lo, x2.saving_hi)
+                if sp == "order": rowsO.append(lab[1:] + [pc(x.share_LOW), pc(x.share_MEDIUM), pc(x.share_HIGH), pc(x.review_share, x.review_share_lo, x.review_share_hi), pc(x.expedite_share, x.expedite_share_lo, x.expedite_share_hi)])
                 if sp == "temporal": rowsB.append(lab + [pc(x.share_LOW), pc(x.share_MEDIUM), pc(x.share_HIGH), pc(x.review_share, x.review_share_lo, x.review_share_hi), pc(x.expedite_share, x.expedite_share_lo, x.expedite_share_hi), v])
     table("T2a", "Calibration of the LightGBM models, feature set A: global ECE (10 bins) with 95\\% CI and local calibration gap in a $\\pm0.05$ window around the thresholds (percentage points).", "tab:calib-ece",
           ["Split", "Model", "Method", "ECE [95\\% CI]", "gap at 0.50", "gap at 0.75"], rowsA, "lllccc", group_breaks=tuple(breaks[1:]),
@@ -82,6 +83,11 @@ def t2():
     table("T2b", "Effect of calibration on routing, thresholds 0.50/0.75, feature set A: band shares, review share (MEDIUM+HIGH), expedite share (HIGH), in \\%; value in k cost units per test period at order level (no review, band actions).", "tab:calib-routing",
           ["Split", "Model", "Method", "LOW", "MEDIUM", "HIGH", "Review [95\\% CI]", "Expedite [95\\% CI]", "Value"], rowsB, "lllrrrccc", group_breaks=tuple(breaksB[1:]), star=True,
           note="Temporal split (primary evaluation). Prediction metrics at item level, order-clustered CIs; decision and value metrics at order level. Value: band actions with no review, 95\\% CI over test days.")
+
+    nO = len(METH)
+    table("T2b_order", "Effect of calibration on routing on the order split, thresholds 0.50/0.75, feature set A: band shares, review share (MEDIUM+HIGH) and expedite share (HIGH), in \\%. Companion of the routing table for the temporal split in the main text; no value is reported because value is evaluated on the temporal test period only.", "tab:calib-routing-order",
+          ["Model", "Method", "LOW", "MEDIUM", "HIGH", "Review [95\\% CI]", "Expedite [95\\% CI]"], rowsO, "llrrrcc", group_breaks=tuple(range(nO, len(rowsO), nO)), star=True,
+          note="Order split (70/10/20 of orders). Prediction metrics at item level, order-clustered CIs; band shares are shares of test items.")
 
 
 def reviewers(T, mk, fs=("A",)):
@@ -193,9 +199,11 @@ def t6():
         ["P(late $\\mid$ MEDIUM)", f"{P['medium']:.4f}", f"{P['medium']:.4f} (unweighted mean of sub-groups)", f"{J['rerun_decision_layer_bands']['MEDIUM']['late_rate']:.4f} (row-weighted)",
          "Script 17 averages the per-action rates of a band without weighting by their sizes."],
         ["P(late $\\mid$ HIGH)", f"{P['high']:.4f}", f"{P['high']:.4f} (unweighted)", f"{J['rerun_decision_layer_bands']['HIGH']['late_rate']:.4f} (row-weighted)", "Same cause."],
-        ["Economic saving", f"{P['saving']:.2f}\\%", f"{100 * c_real.expected_saving_rate:.2f}\\% (0.30/0.70, all rows, served model)",
+        ["Economic saving", f"{P['saving']:.2f}\\%", f"{100 * c_real.expected_saving_rate:.2f}\\% (0.30/0.70, all rows, served model); {100 * C.iloc[2].expected_saving_rate:.1f}\\% under 0.50/0.75 (all rows, served model)",
          f"{100 * c_paper.expected_saving_rate:.1f}\\% (0.50/0.75); {100 * c_ices.expected_saving_rate:.2f}\\% (0.30/0.70), train-only model, test rows",
          "The figure comes from the 0.30/0.70 policy of scripts 26/27, not the 0.50/0.75 policy described in the text; leakage changes it little (served model on test rows only: " + f"{100 * C.iloc[1].expected_saving_rate:.2f}\\%), the policy changes it by a factor of {c_paper.expected_saving_rate / c_ices.expected_saving_rate:.1f}."],
+        ["Orders escalated under the policy behind the 3.40\\%", "not reported", f"{100 * c_real.escalation_share:.2f}\\% (0.30/0.70, all rows, served model); {100 * C.iloc[2].escalation_share:.2f}\\% under 0.50/0.75",
+         f"{100 * c_ices.escalation_share:.1f}\\% (0.30/0.70), {100 * c_paper.escalation_share:.1f}\\% (0.50/0.75), train-only model, test rows", "Under 0.30/0.70 almost every order is sent to review, so the saving of the conference paper is not the saving of a selective decision layer."],
         ["Rows in label-conflicting feature tuples", "not reported", f"{100 * J['share_rows_in_conflicting_tuples']:.1f}\\%", "grouped splits by order",
          f"Item-level split: {100 * J['share_test_rows_tuple_in_train']:.1f}\\% of test rows share their feature tuple with training rows."],
     ]
