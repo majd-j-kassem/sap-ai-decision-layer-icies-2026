@@ -1,0 +1,6 @@
+# UPPAAL 5.0.0 (rev. 714BA9DB36F49691), licensed to BME academic; /opt/uppaal/lib/app/bin/verifyta; author's machine, 2026-11-15.
+# Queries (formal/uppaal/sla.q): Q1 A[] (Pending imply x<=T) | Q2 Pending --> (Resolved or Escalated) | Q3 A[] not deadlock | Q4 E<> Escalated
+# Values: ok = satisfied, NOT = NOT satisfied
+spec_sla     T=2: ok  ok  ok  ok  | T=4: ok  ok  ok  ok  | T=8: ok  ok  ok  ok
+late_timeout T=2: NOT ok  ok  ok  | T=4: NOT ok  ok  ok  | T=8: NOT ok  ok  ok
+no_timeout   T=2: NOT NOT ok  NOT | T=4: NOT NOT ok  NOT | T=8: NOT NOT ok  NOT

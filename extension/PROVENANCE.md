@@ -26,15 +26,12 @@ Paper baseline for this branch: tag `icies-2026-camera-ready` (commit `ed80579`)
 
 | File | Source path | Commit | Status |
 |---|---|---|---|
-| `ese_calibration_homework.py` | `ese_calibration_homework.py` | content identical to `a9f9aa6` (also `22a905b`) | copied unmodified |
-| `ese_calibration_homework.ipynb` | `ese_calibration_homework.ipynb` | content identical to `a9f9aa6` (also `22a905b`) | copied unmodified |
+| `ese_calibration_homework.py` | `ese_calibration_homework.py` | `89047e3` (2026-11-22 09:20, source HEAD at import) | identical to the committed blob, copied unmodified |
+| `ese_calibration_homework.ipynb` | `ese_calibration_homework.ipynb` | `89047e3` (2026-11-22 09:20, source HEAD at import) | identical to the committed blob, copied unmodified |
 
-**Caveat: these are not the latest version.** They match the source repository at `a9f9aa6`
-(2026-11-22 09:03), not at its HEAD `89047e3`. The later commits `cd0da03` ("Review pass: prior-shift mechanism,
-calibration test, lineup, hypothesis log") and `89047e3` (generative-AI statement) changed both files, and the
-source working tree has further uncommitted changes to the notebook and to `results/ese_calibration/`.
-The copies therefore lack the §1.4 data-quality section, the hypothesis log and the AI-use statement.
-They were left unmodified on purpose; refresh from `empirical_data_modeling` before building on them.
+Both were taken with `git show 89047e3:<file>`, not from the source working tree. The source working tree had
+uncommitted changes to the notebook (and to the figures in `results/ese_calibration/`); those are not included.
+An earlier import of this branch (`feacdd1`) used the older version `a9f9aa6`; it was replaced on 2026-12-20.
 
 ### `extension/formal/` (from `10-vv_assignment`, VIMMD052)
 
@@ -57,5 +54,7 @@ All identical to source HEAD. Timed SLA models for FR-03b (T = 2, 4, 8) and the 
 - Models: `sla_spec_sla_T{2,4,8}.xml`, `sla_late_timeout_T{2,4,8}.xml`, `sla_no_timeout_T{2,4,8}.xml`
 - Generator and runner: `gen_models.py`, `run.sh`
 
-UPPAAL results (`results/uppaal_results.txt` in the source) were not imported. The source README states that
-UPPAAL 5.0.0 was run on the author's machine.
+### `extension/formal/results/uppaal_results.txt` (from `10-vv_assignment`, VIMMD052)
+
+Source path `results/uppaal_results.txt`, last changed in `74e4707` (2026-11-22); identical to source HEAD `969c2a6`.
+Recorded output of the UPPAAL 5.0.0 runs on the author's machine (per the source README) for the models above.
