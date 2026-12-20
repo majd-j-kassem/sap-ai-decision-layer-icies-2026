@@ -30,9 +30,9 @@ def verdict_table(R, mode):
                 p1 = f("P1").verdict.iloc[0]; p3 = f("P3").verdict.iloc[0]; p2 = f("P2", "smallest B with A[] qlen <= B"); p2o = f("P2-overflow").verdict.iloc[0]
                 p4 = g[(g.property == "P4") & g.detail.str.startswith("P(day")].iloc[0]; p4b = g[(g.property == "P4") & g.detail.str.startswith("Pr[")].iloc[0]
                 p5 = g[g.property == "P5"].iloc[0]; C = int(g.C.iloc[0])
-                rows.append({"policy": NAMES[pol], "reviewer": REV[rev], "load": load, "C": C, "P1 capacity": p1, "P2 smallest B (queue)": f"{int(p2.value.iloc[0])} ({'≤ C' if p2.value.iloc[0] <= C else '> C'})",
+                rows.append({"policy": NAMES[pol], "reviewer": REV[rev], "load": load, "C": C, "P1 sanity (holds by the timing abstraction)": p1, "P2 smallest B (queue)": f"{int(p2.value.iloc[0])} ({'≤ C' if p2.value.iloc[0] <= C else '> C'})",
                              "P2 waits beyond C": "none" if p2o == "holds" else "VIOLATED", "P3 timeliness": p3, "P4 harmful day, per day": pct(p4.value, p4.lo, p4.hi),
-                             "P4 Pr[≥1 harmful day in 285]": f"{p4b.value:.3f} [{p4b.lo:.3f}, {p4b.hi:.3f}]", "P5 acc < 0.8, per day": pct(p5.value, p5.lo, p5.hi)})
+                             "P4 Pr[≥1 harmful day in 285]": f"{p4b.value:.3f} [{p4b.lo:.3f}, {p4b.hi:.3f}]", "P5 environment property (depends only on arrivals and C): acc < 0.8, per day": pct(p5.value, p5.lo, p5.hi)})
     return pd.DataFrame(rows)
 
 
@@ -70,9 +70,9 @@ def main():
          "`fixed` and `icies` put every escalated order in the review queue in random arrival order (FIFO); `vor` plans, per day, the classes with positive value V = [a·p·G − (1−a)(1−p)·CI] − d·[p·G − (1−p)·CI] "
          "(highest V first, at most C orders; a = the day's accuracy, d = default action without review, G = gain of an intervention on a late order), computed on the class mean p. "
          "Orders without a review get the band action at the end of the day (`auto`, main) or no action (`unreviewed`, secondary). In the SMC model each order is late with the class late rate (outcomes of the day are drawn once, so a day with review and the same day without review are compared on the same outcomes).\n",
-         "Properties: **P1** `A[] reviews_today <= C`; **P2** smallest B with `A[] qlen <= B` (qlen = orders in the review queue at the start of the day) and `A[] overflow <= 0` (overflow = max(0, qlen − C)); "
+         "Properties: **P1** (sanity, holds by the timing abstraction) `A[] reviews_today <= C`; **P2** smallest B with `A[] qlen <= B` (qlen = orders in the review queue at the start of the day) and `A[] overflow <= 0` (overflow = max(0, qlen − C)); "
          "**P3** `A[] EOD imply undecided == 0` (an order is decided if it was reviewed or got the band action by the end of its day; in `unreviewed` mode orders left in the queue are undecided); "
-         "**P4** (SMC) probability that the day's value with review is lower than without review; **P5** (SMC) probability that the day's accuracy is below 0.8.\n",
+         "**P4** (SMC) probability that the day's value with review is lower than without review; **P5** (environment property: depends only on arrivals and C) (SMC) probability that the day's accuracy is below 0.8.\n",
          "## Verdicts, main scenario (over-capacity orders get the band action)\n", md(verdict_table(R, "auto")), "",
          "## Verdicts, secondary scenario (over-capacity orders get no action)\n", md(verdict_table(R, "unreviewed")), "",
          "## Expected outcome vs result (loads ≥ 1.0)\n"]

@@ -1,0 +1,67 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs,graphicx,amsmath,amssymb}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[authoryear]{natbib}
+\bibliographystyle{apalike}
+\graphicspath{{figures/}}
+\title{TODO: title}
+\author{TODO: authors}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+% TODO: abstract
+\end{abstract}
+
+\section{Introduction}
+% TODO: motivation, gap, contributions.
+
+\section{Related work}
+% TODO: calibration, human-in-the-loop review, workload-dependent reviewers, formal verification.
+
+\section{Case and decision layer}
+% TODO: DataCo case, features known at order time, LOW/MEDIUM/HIGH decision layer.
+
+\section{Method}
+% TODO: splits, models, calibration methods, reviewer model, value-of-review rule, UPPAAL model.
+
+\section{Results}
+\subsection{RQ1: Does calibration change the routing?}
+% TODO: text for RQ1.
+\input{tables/T1}
+\input{tables/T2a}
+\input{tables/T2b}
+\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{F1.pdf}\caption{Band shares, raw vs calibrated, class-weighted model.}\label{fig:bands}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=0.95\linewidth]{F4.pdf}\caption{Reliability diagrams, class-weighted model, raw vs prior-shift correction (temporal test period, orders).}\label{fig:reliability}\end{figure}
+
+\subsection{RQ2: Which review strategy is best under load?}
+% TODO: text for RQ2.
+\input{tables/T3}
+\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{F2.pdf}\caption{Value against load for each review strategy (95\% CI bands).}\label{fig:value-load}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{F3.pdf}\caption{Reviews per day scheduled by the value-of-review rule.}\label{fig:reviews-per-day}\end{figure}
+
+\subsection{RQ3: What does the perfect-reviewer assumption cost?}
+% TODO: text for RQ3.
+\input{tables/T4}
+
+\subsection{RQ4: Which properties of the routing policies can be verified?}
+% TODO: text for RQ4.
+\input{tables/T5a}
+\input{tables/T5b}
+\begin{figure}[t]\centering\includegraphics[width=0.9\linewidth]{F5.pdf}\caption{Daily review queue over the test period at load 1.5.}\label{fig:queue}\end{figure}
+
+\section{Discussion}
+% TODO: implications, limits, threats to validity.
+
+\section{Conclusion}
+% TODO: conclusion.
+
+\bibliography{refs}
+
+\appendix
+\section{Corrections to the ICIES 2026 results}
+% TODO: explain each correction.
+\input{tables/T6}
+\end{document}

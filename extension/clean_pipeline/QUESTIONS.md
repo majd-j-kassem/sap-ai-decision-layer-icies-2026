@@ -56,3 +56,11 @@ Decisions taken from your answers: Q10 → unit = order (an order's p = mean of 
 **Q17. Calibration of policy (2).** ICIES used uncalibrated probabilities with 0.30/0.70, so policy (2) is exported with `none`; policies (1) and (3) use the main calibration (prior-shift for the class-weighted model, none for the unweighted one). Default: as stated.
 
 **Q18. Cost per order.** The cost model (late 100, intervention 10) is applied per order, not per item as in ICIES scripts 26/27, so savings are not comparable in absolute size with task 2 (items). Default: per order.
+
+## Task 5 (paper tables and figures)
+
+**Q19. Unit of T1 and T2.** You asked for orders everywhere. T1 (AUC) and T2 (calibration, bands, ECE) come from tasks 1 and 2, which score item rows and bootstrap whole orders; only the temporal split has cached predictions, and T3/T4/T5/F2/F3/F5 are order level. An order-level T1/T2 for the order and item splits needs one more fit of those splits (a few minutes for LightGBM). The tables say "item rows, order-grouped CIs" in their notes. Do you want the refit?
+
+**Q20. Template.** `interact.cls` (Taylor & Francis Interact) is not installed and could not be downloaded from here, so `main.tex` uses plain `article` with `natbib` (`apalike`). Switching later means changing the first lines of `main.tex`; the tables and figures are template independent. Please drop the template files into `extension/paper/` if you want me to switch.
+
+**Q21. Value column of T2.** The review value (cost saving) exists only for the temporal split and for the calibrations in the task-3 grid (none, prior-shift for the class-weighted model), so the other cells show "--".
