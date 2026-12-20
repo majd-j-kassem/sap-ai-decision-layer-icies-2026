@@ -53,7 +53,7 @@ def t1():
         rows.append(r)
     table("T1", "ROC-AUC on the test part by split and feature set, with 95\\% bootstrap CIs.", "tab:auc",
           ["Split", "A, plain", "A, class-weighted", "B, plain", "B, class-weighted"], rows, "lcccc",
-          note="Test rows are scored per item and the bootstrap resamples whole orders; predictions for the order split are not cached, so an order-level AUC is not available for it (QUESTIONS Q19). "
+          note="Prediction metrics at item level, order-clustered CIs; decision and value metrics at order level. "
                "Set A: the five ICIES features; set B: all columns known at order time.")
 
 
@@ -69,18 +69,19 @@ def t2():
                 x = A[(A.split == sp) & (A.model == mk) & (A.calibration == me)].iloc[0]
                 lab = [sp, MODELS[mk] if me == "none" else "", METH[me]]
                 rowsA.append(lab + [ci(x.ece, x.ece_lo, x.ece_hi, 4), pc(x["local_gap_t0.5"], d=1), pc(x["local_gap_t0.75"], d=1)])
-                v = "--"
+                v = ""
                 if sp == "temporal" and me in CFG["task3"]["calibrations"][mk]:
                     t = T[(T.model == mk) & (T.feature_set == "A") & (T.calibration == me) & (T.thresholds == "fixed") & (T.strategy == "none") & (T.load_target == 1.0) & (T.load_def == "backlog") &
                           (T["mode"] == "auto") & (T.medium_action == "band") & (T.cost_variant == "existing") & (T.setting == REF_SET)]
                     if len(t) == 1: v = k(t.iloc[0].saving, t.iloc[0].saving_lo, t.iloc[0].saving_hi)
-                rowsB.append(lab + [pc(x.share_LOW), pc(x.share_MEDIUM), pc(x.share_HIGH), pc(x.review_share, x.review_share_lo, x.review_share_hi), pc(x.expedite_share, x.expedite_share_lo, x.expedite_share_hi), v])
+                if sp == "temporal": rowsB.append(lab + [pc(x.share_LOW), pc(x.share_MEDIUM), pc(x.share_HIGH), pc(x.review_share, x.review_share_lo, x.review_share_hi), pc(x.expedite_share, x.expedite_share_lo, x.expedite_share_hi), v])
     table("T2a", "Calibration of the LightGBM models, feature set A: global ECE (10 bins) with 95\\% CI and local calibration gap in a $\\pm0.05$ window around the thresholds (percentage points).", "tab:calib-ece",
           ["Split", "Model", "Method", "ECE [95\\% CI]", "gap at 0.50", "gap at 0.75"], rowsA, "lllccc", group_breaks=tuple(breaks[1:]),
-          note="Methods are fitted on the calibration part only; prior-shift uses the late rate of the training part. Rows are items, CIs resample orders.")
+          note="Prediction metrics at item level, order-clustered CIs; decision and value metrics at order level. Methods are fitted on the calibration part only; prior-shift uses the late rate of the training part.")
+    breaksB = [0, len(rowsB) // 2]
     table("T2b", "Effect of calibration on routing, thresholds 0.50/0.75, feature set A: band shares, review share (MEDIUM+HIGH), expedite share (HIGH), in \\%; value in k\\$ per test period at order level (no review, band actions).", "tab:calib-routing",
-          ["Split", "Model", "Method", "LOW", "MEDIUM", "HIGH", "Review [95\\% CI]", "Expedite [95\\% CI]", "Value"], rowsB, "lllrrrccc", group_breaks=tuple(breaks[1:]), star=True,
-          note="Value is available at order level for the temporal split and the calibrations used in the review-strategy analysis only (``--'' otherwise).")
+          ["Split", "Model", "Method", "LOW", "MEDIUM", "HIGH", "Review [95\\% CI]", "Expedite [95\\% CI]", "Value"], rowsB, "lllrrrccc", group_breaks=tuple(breaksB[1:]), star=True,
+          note="Temporal split (primary evaluation). Prediction metrics at item level, order-clustered CIs; decision and value metrics at order level. Value is given for the calibrations used in the review-strategy analysis (raw, prior-shift, isotonic).")
 
 
 def reviewers(T, mk, fs=("A",)):
@@ -190,8 +191,36 @@ def t6():
           note="Reported values are read from the camera-ready LaTeX source; reproduced values from re-running the unchanged ICIES scripts (extension/REPRODUCTION.md); corrected values from the clean pipeline.")
 
 
+def t_costs():
+    c = CFG["costs"]; SRC["tab:costs"] = ["clean_pipeline/config.yaml (costs)"]
+    CL, CI, fh, fm = c["late_cost"], c["intervention_cost"], c["high_residual_factor"], c["medium_residual_factor"]
+    f = lambda v: f"{v:g}"
+    rows = [["LOW", "no action", "late", "0", f(CL), f(CL)],
+            ["LOW", "no action", "on time", "0", "0", "0"]]
+    for band, fac in (("MEDIUM", fm), ("HIGH", fh)):
+        rows.append([band, "intervention", "late", f(CI), f(CL * fac), f(CI + CL * fac)])
+        rows.append([band, "intervention", "on time", f(CI), "0", f(CI)])
+    table("T_costs", "Cost model: cost per order by band action and outcome (cost units, parameters from \\texttt{config.yaml}).", "tab:costs",
+          ["Band", "Action", "Outcome", "Intervention cost", "Residual late cost", "Total cost"], rows, "lllrrr",
+          note=f"Late cost {f(CL)}, intervention cost {f(CI)}; the residual late cost of an intervened late order is the late cost times the residual factor ({f(fh)} for HIGH, {f(fm)} for MEDIUM, i.e.\\ no reduction as in ICIES). "
+               "Saving of an intervention on a late order = late cost $\\times$ (1 $-$ residual factor) $-$ intervention cost.", group_breaks=(2, 4))
+
+
+def s1():
+    F = pd.read_csv(RES / "feature_availability.csv"); SRC["S1"] = ["clean_pipeline/results/feature_availability.csv"]
+    yn = lambda v: "yes" if v in (True, "True", "yes") else "no"
+    L = ["\\begin{longtable}{p{3.4cm}cp{1.9cm}p{6.2cm}cc}",
+         "\\caption{Feature availability audit: which columns are known at order time and which are used in feature sets A and B.}\\label{tab:S1}\\\\",
+         "\\toprule Column & Known at order time & Role & Reason & Set A & Set B \\\\ \\midrule \\endfirsthead",
+         "\\toprule Column & Known at order time & Role & Reason & Set A & Set B \\\\ \\midrule \\endhead", "\\bottomrule \\endfoot"]
+    for _, r in F.iterrows():
+        L.append(" & ".join([tex(r.column), yn(r.known_at_order_time), tex(r.role), tex(r.reason), yn(r.in_feature_set_A), yn(r.in_feature_set_B)]) + " \\\\")
+    L.append("\\end{longtable}")
+    (TAB / "S1.tex").write_text("\n".join(L) + "\n")
+
+
 def main():
-    for f in (t1, t2, t3, t4, t5, t6): f()
+    for f in (t1, t2, t3, t4, t5, t6, t_costs, s1): f()
     (TAB / "_sources.json").write_text(json.dumps(SRC, indent=2))
     print("wrote", sorted(p.name for p in TAB.glob("*.tex")))
 

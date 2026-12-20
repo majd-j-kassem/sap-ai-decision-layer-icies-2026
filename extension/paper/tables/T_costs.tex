@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Cost model: cost per order by band action and outcome (cost units, parameters from \texttt{config.yaml}).}
+\label{tab:costs}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lllrrr}
+\toprule
+Band & Action & Outcome & Intervention cost & Residual late cost & Total cost \\
+\midrule
+LOW & no action & late & 0 & 100 & 100 \\
+LOW & no action & on time & 0 & 0 & 0 \\
+\midrule
+MEDIUM & intervention & late & 10 & 100 & 110 \\
+MEDIUM & intervention & on time & 10 & 0 & 10 \\
+\midrule
+HIGH & intervention & late & 10 & 60 & 70 \\
+HIGH & intervention & on time & 10 & 0 & 10 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Late cost 100, intervention cost 10; the residual late cost of an intervened late order is the late cost times the residual factor (0.6 for HIGH, 1 for MEDIUM, i.e.\ no reduction as in ICIES). Saving of an intervention on a late order = late cost $\times$ (1 $-$ residual factor) $-$ intervention cost.}
+\end{table}

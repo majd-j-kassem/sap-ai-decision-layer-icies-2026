@@ -1,0 +1,63 @@
+\begin{longtable}{p{3.4cm}cp{1.9cm}p{6.2cm}cc}
+\caption{Feature availability audit: which columns are known at order time and which are used in feature sets A and B.}\label{tab:S1}\\
+\toprule Column & Known at order time & Role & Reason & Set A & Set B \\ \midrule \endfirsthead
+\toprule Column & Known at order time & Role & Reason & Set A & Set B \\ \midrule \endhead
+\bottomrule \endfoot
+Type & yes & feature & payment type chosen at checkout & no & yes \\
+Days for shipping (real) & no & outcome & realised shipping duration; the target is derived from it & no & no \\
+Days for shipment (scheduled) & yes & feature & scheduled lead time fixed at order time (a function of shipping mode) & no & yes \\
+Benefit per order & no & outcome & realised profit; depends on cost data not available at order time (see QUESTIONS.md Q1) & no & no \\
+Sales per customer & yes & duplicate & identical to Order Item Total in all rows & no & no \\
+Delivery Status & no & outcome & realised delivery result; encodes the target directly & no & no \\
+Late\_delivery\_risk & no & target & the prediction target & no & no \\
+Category Id & yes & duplicate & id of Category Name & no & no \\
+Category Name & yes & feature & product category of the ordered item & no & yes \\
+Customer City & yes & feature & customer master data & no & yes \\
+Customer Country & yes & feature & customer master data & no & yes \\
+Customer Email & yes & pii & masked constant & no & no \\
+Customer Fname & yes & pii & personal name; not a causal driver & no & no \\
+Customer Id & yes & identifier & identifier; would let models memorise customers (see QUESTIONS.md Q4) & no & no \\
+Customer Lname & yes & pii & personal name; not a causal driver & no & no \\
+Customer Password & yes & pii & masked constant & no & no \\
+Customer Segment & yes & feature & customer master data & no & yes \\
+Customer State & yes & feature & customer master data & no & yes \\
+Customer Street & yes & pii & street address; near-unique & no & no \\
+Customer Zipcode & yes & duplicate & near-unique and redundant with city/state & no & no \\
+Department Id & yes & duplicate & id of Department Name & no & no \\
+Department Name & yes & feature & product department & no & yes \\
+Latitude & yes & feature & store/customer location & no & yes \\
+Longitude & yes & feature & store/customer location & no & yes \\
+Market & yes & feature & sales market of the order & yes & yes \\
+Order City & yes & feature & destination known at order time & no & yes \\
+Order Country & yes & feature & destination known at order time & no & yes \\
+Order Customer Id & yes & identifier & identifier (same as Customer Id) & no & no \\
+order date (DateOrders) & yes & date\_source & order timestamp; used for temporal split and derived date parts & no & no \\
+Order Id & yes & identifier & order identifier; used only for grouping splits and bootstrap & no & no \\
+Order Item Cardprod Id & yes & duplicate & same as Product Card Id & no & no \\
+Order Item Discount & yes & feature & discount agreed at order time & no & yes \\
+Order Item Discount Rate & yes & feature & discount agreed at order time & no & yes \\
+Order Item Id & yes & identifier & item identifier & no & no \\
+Order Item Product Price & yes & duplicate & identical to Product Price in all rows & no & no \\
+Order Item Profit Ratio & no & outcome & realised profit ratio (see QUESTIONS.md Q1) & no & no \\
+Order Item Quantity & yes & feature & ordered quantity & yes & yes \\
+Sales & yes & feature & list value of the item at order time & no & yes \\
+Order Item Total & yes & feature & item total after discount at order time & no & yes \\
+Order Profit Per Order & no & outcome & realised profit; same as Benefit per order & no & no \\
+Order Region & yes & feature & destination region & yes & yes \\
+Order State & yes & feature & destination known at order time & no & yes \\
+Order Status & no & outcome & fulfilment status (COMPLETE or CANCELED or ...) is only determined after the order & no & no \\
+Order Zipcode & yes & missing & mostly missing & no & no \\
+Product Card Id & yes & feature & product ordered & no & yes \\
+Product Category Id & yes & duplicate & id of Category Name & no & no \\
+Product Description & yes & missing & empty in all rows & no & no \\
+Product Image & yes & duplicate & one URL per product; redundant with Product Card Id & no & no \\
+Product Name & yes & duplicate & one name per product; redundant with Product Card Id & no & no \\
+Product Price & yes & feature & list price & yes & yes \\
+Product Status & yes & constant & constant & no & no \\
+shipping date (DateOrders) & no & outcome & realised shipping timestamp & no & no \\
+Shipping Mode & yes & feature & chosen at order time & yes & yes \\
+order\_weekday & yes & feature & weekday of the order timestamp & no & yes \\
+order\_month & yes & feature & month of the order timestamp & no & yes \\
+order\_hour & yes & feature & hour of the order timestamp & no & yes \\
+order\_dom & yes & feature & day of month of the order timestamp & no & yes \\
+\end{longtable}

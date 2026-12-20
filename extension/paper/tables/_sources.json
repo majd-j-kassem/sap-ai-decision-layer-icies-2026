@@ -22,5 +22,11 @@
     "clean_pipeline/results/cost_icies_reproduction.csv",
     "clean_pipeline/results/model_metrics.csv",
     "clean_pipeline/results/calibration_ece.csv"
+  ],
+  "tab:costs": [
+    "clean_pipeline/config.yaml (costs)"
+  ],
+  "S1": [
+    "clean_pipeline/results/feature_availability.csv"
   ]
 }

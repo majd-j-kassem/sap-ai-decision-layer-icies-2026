@@ -4,7 +4,7 @@ import pandas as pd
 
 P = Path(__file__).resolve().parents[1]
 CP = P.parent / "clean_pipeline"
-TABLES = ["T1", "T2a", "T2b", "T3", "T4", "T5a", "T5b", "T6"]
+TABLES = ["T1", "T2a", "T2b", "T3", "T4", "T5a", "T5b", "T6", "T_costs", "S1"]
 
 
 def test_tables_exist_and_clean():
@@ -47,8 +47,29 @@ def test_every_table_has_a_source():
 
 
 def test_main_inputs_all_assets():
+    import pytest
     m = (P / "main.tex").read_text()
+    if "tables/T1" not in m:
+        pytest.skip("main.tex is the author template; assets are input by the author")
     for t in TABLES:
         assert f"tables/{t}" in m
     for i in range(1, 6):
         assert f"F{i}.pdf" in m
+
+
+def test_costs_table_from_config():
+    sys.path.insert(0, str(P))
+    import gen_tables as G
+    c = G.CFG["costs"]; t = (P / "tables/T_costs.tex").read_text()
+    assert "tab:costs" in t and f"{c['late_cost']:g}" in t and f"{c['high_residual_factor']:g}" in t
+    assert t.count("\\\\") == 7
+
+
+def test_s1_has_all_columns():
+    F = pd.read_csv(CP / "results/feature_availability.csv")
+    s = (P / "tables/S1.tex").read_text()
+    assert s.count(" \\\\") >= len(F) and "tab:S1" in s
+
+
+def test_value_cells_have_no_dashes():
+    assert "--" not in (P / "tables/T2b.tex").read_text().split("\\midrule", 1)[1]

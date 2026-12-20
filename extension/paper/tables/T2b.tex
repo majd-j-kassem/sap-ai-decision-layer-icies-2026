@@ -8,30 +8,18 @@
 \toprule
 Split & Model & Method & LOW & MEDIUM & HIGH & Review [95\% CI] & Expedite [95\% CI] & Value \\
 \midrule
-order & LightGBM & raw & 63.3 & 5.3 & 31.4 & 36.7 [35.8, 37.7] & 31.4 [30.5, 32.3] & -- \\
-order &  & Platt & 63.0 & 2.0 & 35.0 & 37.0 [36.1, 38.0] & 35.0 [34.1, 36.0] & -- \\
-order &  & isotonic & 64.2 & 0.0 & 35.8 & 35.8 [34.9, 36.8] & 35.8 [34.9, 36.8] & -- \\
-order &  & prior-shift & 61.4 & 3.1 & 35.4 & 38.6 [37.7, 39.5] & 35.4 [34.5, 36.4] & -- \\
-order &  & Venn-Abers & 64.2 & 0.0 & 35.7 & 35.8 [34.9, 36.8] & 35.7 [34.8, 36.7] & -- \\
-\midrule
-order & LightGBM, class-weighted & raw & 64.0 & 16.7 & 19.3 & 36.0 [35.1, 37.0] & 19.3 [18.6, 20.1] & -- \\
-order &  & Platt & 62.9 & 2.4 & 34.6 & 37.1 [36.2, 38.1] & 34.6 [33.7, 35.6] & -- \\
-order &  & isotonic & 64.2 & 0.0 & 35.7 & 35.8 [34.9, 36.8] & 35.7 [34.8, 36.8] & -- \\
-order &  & prior-shift & 63.3 & 5.4 & 31.3 & 36.7 [35.8, 37.7] & 31.3 [30.4, 32.2] & -- \\
-order &  & Venn-Abers & 64.2 & 0.0 & 35.7 & 35.8 [34.9, 36.8] & 35.7 [34.8, 36.7] & -- \\
-\midrule
 temporal & LightGBM & raw & 64.5 & 4.6 & 30.9 & 35.5 [34.7, 36.4] & 30.9 [30.1, 31.8] & 130.6 [124.1, 137.4] \\
-temporal &  & Platt & 64.4 & 6.3 & 29.3 & 35.6 [34.8, 36.5] & 29.3 [28.6, 30.2] & -- \\
+temporal &  & Platt & 64.4 & 6.3 & 29.3 & 35.6 [34.8, 36.5] & 29.3 [28.6, 30.2] &  \\
 temporal &  & isotonic & 64.5 & 0.9 & 34.7 & 35.5 [34.7, 36.4] & 34.7 [33.8, 35.6] & 143.0 [137.1, 149.1] \\
-temporal &  & prior-shift & 62.3 & 3.0 & 34.8 & 37.7 [36.9, 38.6] & 34.8 [34.0, 35.7] & -- \\
-temporal &  & Venn-Abers & 64.5 & 0.9 & 34.7 & 35.5 [34.7, 36.4] & 34.7 [33.8, 35.6] & -- \\
+temporal &  & prior-shift & 62.3 & 3.0 & 34.8 & 37.7 [36.9, 38.6] & 34.8 [34.0, 35.7] &  \\
+temporal &  & Venn-Abers & 64.5 & 0.9 & 34.7 & 35.5 [34.7, 36.4] & 34.7 [33.8, 35.6] &  \\
 \midrule
 temporal & LightGBM, class-weighted & raw & 64.9 & 14.7 & 20.4 & 35.1 [34.2, 35.9] & 20.4 [19.7, 21.0] & 64.9 [59.9, 70.2] \\
-temporal &  & Platt & 64.5 & 6.4 & 29.1 & 35.5 [34.7, 36.4] & 29.1 [28.3, 29.9] & -- \\
+temporal &  & Platt & 64.5 & 6.4 & 29.1 & 35.5 [34.7, 36.4] & 29.1 [28.3, 29.9] &  \\
 temporal &  & isotonic & 64.6 & 7.1 & 28.2 & 35.4 [34.5, 36.3] & 28.2 [27.5, 29.0] & 119.7 [113.2, 126.4] \\
 temporal &  & prior-shift & 64.5 & 4.5 & 31.1 & 35.5 [34.7, 36.4] & 31.1 [30.3, 31.9] & 131.1 [124.8, 138.0] \\
-temporal &  & Venn-Abers & 64.6 & 7.3 & 28.0 & 35.4 [34.5, 36.3] & 28.0 [27.3, 28.9] & -- \\
+temporal &  & Venn-Abers & 64.6 & 7.3 & 28.0 & 35.4 [34.5, 36.3] & 28.0 [27.3, 28.9] &  \\
 \bottomrule
 \end{tabular}}
-\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Value is available at order level for the temporal split and the calibrations used in the review-strategy analysis only (``--'' otherwise).}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Temporal split (primary evaluation). Prediction metrics at item level, order-clustered CIs; decision and value metrics at order level. Value is given for the calibrations used in the review-strategy analysis (raw, prior-shift, isotonic).}
 \end{table*}
