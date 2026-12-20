@@ -44,3 +44,15 @@ variants (`main_models`). Which variant is the paper's primary model? Default: n
 **Q13. MEDIUM residual factor.** The existing cost model gives MEDIUM no cost reduction, so every MEDIUM intervention loses money. I also report an `equal_effect` variant (MEDIUM factor 0.60 = HIGH). Which is the paper's cost model? Default: `existing`.
 
 **Q14. Reference reviewer and handoff policies.** Reference = acc_0 0.95, acc_min 0.70, k 0.10, load 1.5, auto, fifo. The policies exported to `verification_inputs.json` follow from it; please confirm or give the policies to verify.
+
+## Task 3
+
+Decisions taken from your answers: Q10 → unit = order (an order's p = mean of its items' calibrated p); Q11 → `auto` is the main over-capacity scenario, `unreviewed` secondary; Q12 → implemented (value-of-review rule, `src/vor.py`); policies to verify = fixed 0.50/0.75, ICIES 0.30/0.70, value-of-review rule.
+
+**Q15. Load definition for the rule.** The text says to recompute load from the planned number of reviews n. With n ≤ C, load n/C ≤ 1, so acc(ℓ) = acc_0 always and k, acc_min have no effect on the rule. The main scenario therefore keeps the task-2 definition (load = escalated backlog / C, the same for every strategy, so comparisons are paired and fair); the planned-load version is reported as a secondary scenario. Default: backlog.
+
+**Q16. Cost-weighted value vs. confidence.** The rule uses the cost model: V = a(1−p)·CI − (1−a)·p·G_b for an order that would otherwise get the intervention (G_b = CL(1−f_b) − CI). Only when G_b = CI does it reduce to "review iff accuracy > max(p, 1−p)" (the unit tests use that symmetric case). With the existing costs HIGH has G = 30 > CI = 10, so the rule demands a more accurate reviewer than the confidence rule, and MEDIUM (G = −10) is always worth reviewing. Default: cost-weighted.
+
+**Q17. Calibration of policy (2).** ICIES used uncalibrated probabilities with 0.30/0.70, so policy (2) is exported with `none`; policies (1) and (3) use the main calibration (prior-shift for the class-weighted model, none for the unweighted one). Default: as stated.
+
+**Q18. Cost per order.** The cost model (late 100, intervention 10) is applied per order, not per item as in ICIES scripts 26/27, so savings are not comparable in absolute size with task 2 (items). Default: per order.

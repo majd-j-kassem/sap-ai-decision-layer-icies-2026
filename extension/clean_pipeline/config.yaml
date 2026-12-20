@@ -177,3 +177,24 @@ smoke:
   bootstrap_n: 20
   rf_trees: 20
   lgbm_trees: 30
+
+# ---- Task 3: value-of-review rule (temporal split, unit = ORDER) -------------------------------------------
+task3:
+  split: temporal
+  models: [lgbm_plain, lgbm_balanced]
+  calibrations:                        # calibrators fitted on the calibration part only
+    lgbm_plain: [none, isotonic]
+    lgbm_balanced: [none, prior_shift, isotonic]
+  main_calibration: {lgbm_plain: none, lgbm_balanced: prior_shift}
+  thresholds:                          # (1) fixed paper policy, (2) ICIES script 26/27 / API policy
+    fixed: {low: 0.50, high: 0.75}
+    icies: {low: 0.30, high: 0.70}
+  strategies: [none, fifo, topC_confident, topC_uncertain, vor, vor_perfect_plan]
+  order_probability: mean_of_items     # an order's p = mean of its items' calibrated p (label and ship mode are constant within an order)
+  planned_load_scope: main             # 'planned' load scenario only for the main calibration and the fixed policy
+  cache_dir: results/cache
+  n_jobs: -1
+  verification:                        # policies exported to verification_inputs.json
+    - {label: fixed_0.50_0.75, thresholds: fixed, calibration: main, selection: fifo}
+    - {label: icies_0.30_0.70, thresholds: icies, calibration: none, selection: fifo}
+    - {label: value_of_review_on_0.50_0.75, thresholds: fixed, calibration: main, selection: vor}
