@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.1//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_2.dtd'>
+<nta><declaration>// generated REDUCED game model (4 classes, 8 day types, one-day horizon): lgbm_balanced_A_vor_L1.0_ref_auto
+typedef int[-2000000000, 2000000000] big;
+const int NS = 8; const int NC = 4; const int C = 22; const int CI = 10;
+const int A0 = 950; const int AMIN = 700; const int KK = 100;
+const int GC[NC] = {-10, -10, 30, 30}; const int PM[NC] = {666, 744, 777, 951}; const int DEF[NC] = {1, 1, 1, 1};
+const int CNT[NS][NC] = {{0, 1, 4, 3}, {0, 0, 9, 6}, {0, 0, 12, 5}, {4, 6, 5, 5}, {4, 2, 6, 11}, {0, 0, 24, 1}, {0, 0, 11, 18}, {0, 0, 16, 34}};
+clock t;
+int c = 0; int q = 0; int qlen = 0; int lvl = 0; int cnt = 0; int today = 0; int done = 0;
+big acc = 1000; big val_day = 0; big value_total = 0; big norev_total = 0; big val_norev = 0;   // ordinary variables: `meta` variables are not kept between transitions
+big accm(int qq) { big e = qq - C; big a; if (e &lt;= 0) return A0; a = A0 - (2 * KK * e + C) / (2 * C); if (a &lt; AMIN) return AMIN; return a; }
+big vdef(int k) { return DEF[k] * (PM[k] * GC[k] - (1000 - PM[k]) * CI); }
+big vrev(int k) { return (acc * PM[k] * GC[k] - (1000 - acc) * (1000 - PM[k]) * CI) / 1000; }
+void startDay(int i) { int k; today = i; q = 0; val_norev = 0; for (k = 0; k &lt; NC; k++) { q += CNT[i][k]; val_norev += CNT[i][k] * vdef(k); } acc = accm(q); val_day = val_norev; c = 0; qlen = 0; lvl = 0; cnt = CNT[i][0]; }
+void nextClass() { c++; if (c &lt; NC) cnt = CNT[today][c]; else cnt = 0; }
+void reviewClass() { val_day += cnt * (vrev(c) - vdef(c)); qlen += cnt; lvl = (5 * qlen) / C; if (lvl &gt; 5) lvl = 5; nextClass(); }
+void endDay() { value_total += val_day; norev_total += val_norev; done = 1; }
+</declaration>
+<template><name>Game</name>
+<location id="id0" x="0" y="0"><name x="0" y="-30">Start</name><committed/></location><location id="id1" x="150" y="0"><name x="150" y="-30">Decide</name><committed/></location><location id="id2" x="300" y="0"><name x="300" y="-30">EndDay</name><label kind="invariant">t &lt;= 1</label></location><location id="id3" x="450" y="0"><name x="450" y="-30">Done</name><label kind="exponentialrate">1</label></location>
+<init ref="id0"/>
+<transition controllable="false"><source ref="id0"/><target ref="id1"/><label kind="select">i : int[0,NS-1]</label><label kind="assignment">startDay(i)</label></transition><transition><source ref="id1"/><target ref="id1"/><label kind="guard">c &lt; NC &amp;&amp; cnt &gt; 0</label><label kind="assignment">reviewClass()</label></transition><transition><source ref="id1"/><target ref="id1"/><label kind="guard">c &lt; NC</label><label kind="assignment">nextClass()</label></transition><transition><source ref="id1"/><target ref="id2"/><label kind="guard">c &gt;= NC</label><label kind="assignment">endDay()</label></transition><transition controllable="false"><source ref="id2"/><target ref="id3"/><label kind="guard">t &gt;= 1</label></transition>
+</template>
+<system>G = Game();
+system G;</system>
+</nta>
