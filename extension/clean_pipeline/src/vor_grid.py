@@ -4,7 +4,7 @@ import numpy as np
 from . import vor as V
 from .policy import assign_band
 
-SERIES = ["saving", "d_none", "d_fifo", "d_topC_confident", "d_topC_uncertain", "d_vor_perfect_plan", "optimism", "d_medium_review_only"]
+SERIES = ["saving", "d_none", "d_fifo", "d_topC_confident", "d_topC_uncertain", "d_vor_perfect_plan", "optimism", "d_medium_review_only", "d_vor", "d_none_s05", "d_none_s10"]
 
 
 def run_group(a):
@@ -26,13 +26,16 @@ def run_group(a):
                         if s not in static: sel = V.select_reviews(s, esc, band, p, ts, ids, day, q, C, st, a["load_def"], mode, med, cfg, mf)
                         sv, cg, un, nrev, acc = V.evaluate(sel, esc, band, y, day, D, q, C, st, a["load_def"], mode, med, cfg, mf)
                         pe = V.evaluate(sel, esc, band, y, day, D, q, C, st, a["load_def"], mode, med, cfg, mf, acc_override=1.0)[0]
-                        res[(s, med)] = (sv, cg, un, nrev, acc, pe)
+                        sh = [V.evaluate(sel, esc, band, y, day, D, q, C, st, a["load_def"], mode, med, cfg, mf, acc_shift=x)[0] for x in (0.05, 0.10)]
+                        res[(s, med)] = (sv, cg, un, nrev, acc, pe, sh)
                 for med in mediums:
                     for s in a["strategies"]:
-                        sv, cg, un, nrev, acc, pe = res[(s, med)]
+                        sv, cg, un, nrev, acc, pe, sh = res[(s, med)]
                         base = {k: res[(k, med)][0] for k in ("none", "fifo", "topC_confident", "topC_uncertain", "vor_perfect_plan")}
+                        vn = res[("vor", med)][0] if ("vor", med) in res else np.zeros(D)
                         daily.append([sv, sv - base["none"], sv - base["fifo"], sv - base["topC_confident"], sv - base["topC_uncertain"], sv - base["vor_perfect_plan"], pe - sv,
-                                      (res[(s, "none")][0] - res[(s, "band")][0]) if mode == "auto" else np.zeros(D)])
+                                      (res[(s, "none")][0] - res[(s, "band")][0]) if mode == "auto" else np.zeros(D),
+                                      sv - vn, sh[0] - base["none"], sh[1] - base["none"]])
                         meta.append({"load_def": a["load_def"], "mode": mode, "medium_action": med, "cost_variant": vn, "setting": st["setting"], "acc_0": st["acc_0"],
                                      "acc_min": st["acc_min"], "k": st["k"], "strategy": s, "reviews_per_day": float(nrev.mean()), "mean_review_accuracy": float(acc.mean()),
                                      "late_caught": float(cg.sum()), "unnecessary": float(un.sum()), "saving_if_perfect_eval": float(pe.sum())})

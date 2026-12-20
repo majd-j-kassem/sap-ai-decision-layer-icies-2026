@@ -55,13 +55,20 @@ def select_reviews(strategy, esc, band, p, ts_key, ids, day_id, q, C, setting, l
         a = np.ones(len(q)) if strategy == "vor_perfect_plan" else day_accuracy(q, C, setting, load_def)
         V = value_of_review(p, band, a[day_id], CI, G1, G2, default_action(band, mode, medium_action))
         return rank_select(esc & (V > cfg["costs"].get("review_cost", 0.0) + 1e-12), day_id, -V, ids, C)   # a review must pay for itself (review_cost defaults to 0: main analysis)
+    if strategy == "vor_robust":
+        # accuracy is only known within [acc - delta, acc + delta]; V is linear in the accuracy, so its minimum over the interval is at an end point.
+        d = float(cfg.get("robust", {}).get("delta", 0.05)); nom = day_accuracy(q, C, setting, load_def); dd = default_action(band, mode, medium_action)
+        Vn = value_of_review(p, band, nom[day_id], CI, G1, G2, dd)
+        Vmin = np.minimum(value_of_review(p, band, np.clip(nom - d, 0, 1)[day_id], CI, G1, G2, dd), value_of_review(p, band, np.clip(nom + d, 0, 1)[day_id], CI, G1, G2, dd))
+        return rank_select(esc & (Vmin > cfg["costs"].get("review_cost", 0.0) + 1e-12), day_id, -Vn, ids, C)
     raise ValueError(strategy)
 
 
-def evaluate(selected, esc, band, y, day_id, D, q, C, setting, load_def, mode, medium_action, cfg, medium_factor, acc_override=None):
+def evaluate(selected, esc, band, y, day_id, D, q, C, setting, load_def, mode, medium_action, cfg, medium_factor, acc_override=None, acc_shift=0.0):
     """Expected per-day saving, late orders caught, unnecessary interventions, reviews done."""
     CI, G1, G2 = gains(cfg, medium_factor)
     a = day_accuracy(q, C, setting, load_def) if acc_override is None else np.full(D, float(acc_override))
+    if acc_shift: a = np.clip(a - acc_shift, 0.0, 1.0)      # misspecification test: the true accuracy is worse than the planning curve
     ar = a[day_id]
     d = default_action(band, mode, medium_action)
     qi = np.where(selected, np.where(y == 1, ar, 1 - ar), d) * esc
