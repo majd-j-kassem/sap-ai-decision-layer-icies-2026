@@ -1,0 +1,24 @@
+{
+ "T_game": [
+  "clean_pipeline/verification/results_game_table.csv",
+  "clean_pipeline/verification/GAME.md"
+ ],
+ "T_robust": [
+  "clean_pipeline_olist/results/robust/h2h_robust.csv",
+  "clean_pipeline_olist/results/robust/misspec.csv",
+  "clean_pipeline_olist/results/robust/robust_share.csv"
+ ],
+ "T_p4prime": [
+  "clean_pipeline/verification/results_p4prime.csv"
+ ],
+ "T_bpic": [
+  "bpic2019_feasibility/results/q2_models.csv",
+  "bpic2019_feasibility/results/q2_models_secondary_proxy.csv",
+  "bpic2019_feasibility/results/q2_user_types.csv",
+  "bpic2019_feasibility/results/q1_auc.csv",
+  "bpic2019_feasibility/results/q1_base_rates.csv"
+ ],
+ "F6": [
+  "bpic2019_feasibility/results/q2_deciles.csv"
+ ]
+}

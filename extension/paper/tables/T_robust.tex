@@ -1,0 +1,22 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Robust value-of-review rule. Left: wins, non-significant differences and losses of the robust rule against the nominal rule, no review and FIFO over the 224 settings of the reviewer grid (95\% paired day bootstrap), and the share of escalated orders reviewed by the robust and the nominal rule. Right: of the 168 loaded settings (load $\ge 1$), the number in which a strategy planned with the nominal curve falls significantly below no review when the true accuracy curve is 0.05 or 0.10 worse than planned.}
+\label{tab:robust}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccrr}
+\toprule
+Dataset & Review cost & vs nominal & vs no review & vs FIFO & Robust & Nominal & 0.05 worse & 0.10 worse \\
+ & & \multicolumn{3}{c}{wins/n.s./losses of robust} & \multicolumn{2}{c}{reviewed (\%)} & \multicolumn{2}{c}{below no review (nominal/robust/FIFO)} \\
+\midrule
+DataCo & 0 & 0/126/98 & 224/0/0 & 206/4/14 & 17.8 & 30.5 & 0/0/168 & 22/0/168 \\
+ & 2 & 0/224/0 & 224/0/0 & 224/0/0 & 17.8 & 17.8 & 0/0/168 & 0/0/168 \\
+ & 5 & 0/224/0 & 0/224/0 & 224/0/0 & 0.0 & 0.0 & 0/0/168 & 0/0/168 \\
+\midrule
+Olist & 0 & 0/224/0 & 224/0/0 & 68/156/0 & 60.7 & 60.7 & 0/0/0 & 0/0/0 \\
+ & 2 & 0/210/14 & 224/0/0 & 64/153/7 & 60.7 & 60.7 & 0/0/0 & 0/0/0 \\
+ & 5 & 0/86/138 & 224/0/0 & 5/171/48 & 58.3 & 59.9 & 0/0/0 & 0/0/0 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Review cost is in cost units per reviewed order. The robust rule reviews only if review pays at the lower end of an accuracy interval of $\pm 0.05$. FIFO, the nominal rule and the robust rule are evaluated on the same days.}
+\end{table*}

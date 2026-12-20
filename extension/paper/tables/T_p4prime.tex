@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Property P4$'$: probability that a day on which review is worse than no review is at most $\alpha$, tested by UPPAAL statistical model checking (hypothesis testing, 95\% confidence). Entries are the number of configurations out of eight (four loads $\times$ reference and worst-case reviewer) in which P4$'$ holds.}
+\label{tab:p4prime}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Dataset & Over capacity & \multicolumn{2}{c}{(1) Fixed + FIFO} & \multicolumn{2}{c}{(3) Nominal rule} & \multicolumn{2}{c}{(3') Robust rule} \\
+ & & $\alpha=0.05$ & $0.10$ & $\alpha=0.05$ & $0.10$ & $\alpha=0.05$ & $0.10$ \\
+\midrule
+DataCo & Band action & 0/8 & 0/8 & 3/8 & 4/8 & 8/8 & 8/8 \\
+ & No action & 8/8 & 8/8 & 8/8 & 8/8 & 8/8 & 8/8 \\
+\midrule
+Olist & Band action & 8/8 & 8/8 & 8/8 & 8/8 & 8/8 & 8/8 \\
+ & No action & 0/8 & 0/8 & 0/8 & 0/8 & 0/8 & 0/8 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Class-weighted model, feature set A, temporal test period. The rule in (3) and (3') is the value-of-review rule on 0.50/0.75; (3') plans with the lower end of the accuracy interval.}
+\end{table}

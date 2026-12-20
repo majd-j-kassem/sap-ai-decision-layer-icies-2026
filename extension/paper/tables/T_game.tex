@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{Reduced routing game, per day type (milli cost units per day): exact optimum found by enumeration, nominal value-of-review rule, no review (exact), strategy learned by UPPAAL Stratego (statistical model checking, SMC) and random safe controller (SMC).}
+\label{tab:game}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{rrrrrrr}
+\toprule
+Day type & Escalated & No review & Rule & Exact optimum & Learned (SMC) & Random safe (SMC) \\
+\midrule
+0 & 8 & 158{,}440 & 165{,}056 & 165{,}056 & 165{,}056 & 160{,}451 \\
+1 & 15 & 357{,}960 & 366{,}537 & 366{,}537 & 360{,}771 & 360{,}793 \\
+2 & 17 & 393{,}160 & 404{,}596 & 404{,}596 & 399{,}791 & 398{,}522 \\
+3 & 20 & 145{,}600 & 181{,}213 & 181{,}213 & 176{,}408 & 159{,}363 \\
+4 & 23 & 374{,}920 & 399{,}620 & 399{,}620 & 399{,}620 & 382{,}343 \\
+5 & 25 & 533{,}960 & 533{,}960 & 533{,}960 & 533{,}960 & 533{,}139 \\
+6 & 29 & 736{,}600 & 738{,}085 & 738{,}085 & 738{,}085 & 735{,}938 \\
+7 & 50 & 1{,}290{,}640 & 1{,}290{,}640 & 1{,}290{,}640 & 1{,}290{,}640 & 1{,}268{,}650 \\
+\midrule
+Mean & & 498{,}910 & 509{,}963 & 509{,}963 & 508{,}041 & 499{,}900 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Four order classes, six backlog levels, one-day horizon, capacity $C=22$. The exact optimum equals the rule in every day type. A safe strategy for the constraint ``queue $\le C$'' exists (UPPAAL: satisfied); the largest queue of the learned strategies was 20 orders against $C=22$. The learned strategy is learned separately for each day type with a small learning budget.}
+\end{table*}

@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\footnotesize
+\caption{BPI Challenge 2019: effect of a user's daily workload on the odds that a human-recorded goods or invoice receipt is later cancelled (logistic regression, user fixed effects, controls for activity, item category, weekday and vendor size; standard errors clustered by user), and the go/no-go rule for using the log as a third case.}
+\label{tab:bpic}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{p{5.6cm}rrrl}
+\toprule
+Model & Entries & Users & Reversed & Odds ratio per +100 events/day [95\% CI] \\
+\midrule
+Main: events per day, user fixed effects & 360{,}523 & 109 & 7{,}338 & 0.997 [0.906, 1.098] \\
+Distinct items per day & 360{,}523 & 109 & 7{,}338 & 0.969 [0.877, 1.071] \\
+Excluding the five busiest users & 254{,}372 & 106 & 4{,}273 & 0.909 [0.814, 1.015] \\
+Excluding the five users with most errors & 193{,}178 & 104 & 2{,}593 & 0.906 [0.787, 1.044] \\
+Other proxy: price or quantity change within 30 days of creation & 230{,}224 & 111 & 19{,}556 & 0.989 [0.796, 1.230] \\
+\midrule
+\multicolumn{5}{l}{\emph{Go/no-go rule}} \\
+(a) A label with base rate 2--40\%, no leakage, AUC $\ge 0.65$ (lower CI $\ge 0.62$) & \multicolumn{3}{l}{invoice later unblocked: AUC 0.799 [0.777, 0.821]} & met \\
+(b) Positive slope, CI excluding zero, in the main model and one check & \multicolumn{3}{l}{main OR 0.997, CI includes 1} & not met \\
+(c) At least 30 human users identify the slope & \multicolumn{3}{l}{109 of 607} & met \\
+\multicolumn{4}{l}{\textbf{Verdict}} & \textbf{NO-GO} \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Users: users with at least 50 entries and both outcomes, who identify the within-user slope; 607 human users appear in the log. The last row uses a different outcome (human-created purchase-order items followed by a price or quantity change).}
+\end{table*}

@@ -11,6 +11,7 @@ assets:
 	$(PY) gen_tables.py
 	mkdir -p tables/olist && cp ../clean_pipeline_olist/tables/*.tex tables/olist/
 	$(PY) make_figures.py
+	$(PY) gen_tables_final.py
 supplement:
 	pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
 	pdflatex -interaction=nonstopmode -halt-on-error supplement.tex
