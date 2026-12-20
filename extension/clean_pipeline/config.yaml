@@ -140,6 +140,37 @@ report:
   min_effect_pp: 0.5                  # an escalation change smaller than this (percentage points) is called negligible even if its CI excludes 0
   min_effect_ece: 0.005               # an ECE change smaller than this is called negligible
 
+# ======================= TASK 2 ============================================================================
+task2:
+  # Part A: extra calibration methods, run only for these models / splits (feature sets A and B)
+  methods: [none, platt, isotonic, prior_shift, venn_abers]
+  models: [lgbm_plain, lgbm_balanced]
+  splits: [order, temporal]
+  # Part A.4: the course study (empirical_data_modeling @ 89047e3): script-12 model, ICIES 80/20 item split, evaluation half
+  # taken by an order-grouped StratifiedGroupKFold(2, shuffle, seed). Published values are copied from its results/ese_calibration/workflow_impact.csv.
+  course_study:
+    lgbm: {n_estimators: 200, learning_rate: 0.05, max_depth: 6, num_leaves: 31, min_child_samples: 50, subsample: 0.8, colsample_bytree: 0.8, class_weight: balanced}
+    eval_half_folds: 2
+    override_rates: {HIGH: 0.15, MEDIUM: 0.08}      # 14_human_in_the_loop.py
+    published: {review_load: [0.34860403279415025, 0.3544759583425659], escalation_load: [0.17471748282738755, 0.3093840017726568],
+                late_capture_HIGH: [0.29591836734693877, 0.4847443928066276], HIGH_precision: [0.9286620164870006, 0.8590868397493285],
+                missed_late_LOW: [0.46090119216003234, 0.455849666599313], expected_overrides: [0.04011854642144915, 0.05001495679149124]}
+
+  # Part B / C: workload-dependent reviewer on the test period of one split, grouped by calendar day
+  reviewer:
+    split: temporal
+    load_targets: [0.5, 1.0, 1.5, 2.0, inf]       # mean daily load under the main policy / raw probabilities; inf = unlimited capacity (the literature baseline)
+    acc_0: [0.90, 0.95]
+    acc_min: [0.60, 0.70]
+    k: [0.0, 0.05, 0.10, 0.20]
+    over_capacity_modes: [auto, unreviewed]       # auto: band action is applied without review; unreviewed: no intervention
+    selections: [fifo, topC]                      # which escalated orders get the C review slots: first arrivals (fixed thresholds) or highest calibrated p (capacity-aware)
+    cost_variants:                                # residual-factor of MEDIUM interventions: existing = costs.medium_residual_factor
+      existing: null
+      equal_effect: 0.60
+    reference: {acc_0: 0.95, acc_min: 0.70, k: 0.10, load_target: 1.5, mode: auto, selection: fifo, cost_variant: existing}   # used to pick "chosen" policies for the handoff
+  verification_file: verification_inputs.json
+
 # ---- Smoke test overrides (used by tests; never for reported numbers) ------------------------------------
 smoke:
   n_orders: 1500
