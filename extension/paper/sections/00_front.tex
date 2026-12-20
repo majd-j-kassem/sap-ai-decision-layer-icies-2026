@@ -1,15 +1,17 @@
-% Title, authors, abstract and keywords: paste into main.tex in place of the TODO placeholders.
-\title{Calibrated and Load-Aware Human Review in an ERP Decision Layer: An Empirical and Formally Verified Study}
+% Title, authors, abstract and keywords (paste into main.tex in place of the current front matter).
+\title{When Does Human Review Pay? Calibrated, Load-Aware and Verified Routing in ERP Decision Layers}
 
 \author{
 \name{Majd Kassem\thanks{CONTACT Majd Kassem. Email: majd.kassem@edu.bme.hu}, Engida Ephrem Alamerew and Bal\'{a}zs J\'{a}nos Vill\'{a}nyi}
 \affil{Department of Electronics Technology, Faculty of Electrical Engineering and Informatics, Budapest University of Technology and Economics, Budapest, Hungary}
 }
 
+\maketitle
+
 \begin{abstract}
-Machine-learning decision layers in enterprise resource planning (ERP) systems map predicted risks to actions through fixed thresholds and send uncertain cases to human reviewers. Their design usually assumes that scores are calibrated probabilities and that reviewers decide correctly regardless of workload. We test both assumptions on a late-delivery decision layer for an order process, using the DataCo supply-chain data with leakage-safe order-grouped and temporal splits. Recalibrating a class-weighted model did not change how many orders were reviewed, but moved 8--16\% of orders from review to expediting and roughly doubled the value of the decision layer. We then model reviewers whose accuracy decreases with workload. Under load, reviewing escalated orders in arrival order was worse than not reviewing at all in 160 of 224 settings. A value-of-review rule, which sends an order to a reviewer only when the reviewer is expected to be more accurate than the model at the current load, outperformed all alternative strategies in all 224 settings, and planning with a perfect reviewer overstated savings in every setting. Statistical model checking in UPPAAL showed that only this rule keeps the review queue within capacity and decides every escalated order on time. We also report corrections to the conference version of this work and release code, tests and verification models.
+Machine-learning decision layers in enterprise resource planning (ERP) systems map predicted risks to actions through thresholds and send selected cases to human reviewers. Their design usually assumes that scores are calibrated probabilities and that human review always helps. We test both assumptions on two late-delivery settings with opposite class balance (DataCo, 55\% late; Olist, 7\% late), using leakage-safe order-grouped and temporal evaluation. Class weighting, a common default, silently changed routing in both settings: it moved 8--16\% of orders from review to expediting on DataCo and sent 96\% of orders to review on Olist, without changing discrimination. With reviewers whose accuracy may fall as their workload grows, the value of review was conditional: reviewing escalated orders in arrival order was worse than no review in most loaded DataCo settings, but recovered most of the losses of unprofitable automated actions on Olist. A value-of-review rule, which sends an order to a reviewer only when review is expected to beat the automated action at the current load, never lost significantly to any alternative in 1,792 comparisons on the two datasets and always beat no review. We prove that the rule is optimal for each day under the model, show that it equals the exact optimum of a synthesized routing game, and give a robust variant that never fell below no review when reviewer accuracy was overestimated. Statistical model checking in UPPAAL showed that only the rules keep the review queue within capacity and decide every escalated order on time. In a real SAP purchase-to-pay log, human error rates did not increase with daily workload, so the load-dependent accuracy we model is a stress test, not an observed fact.
 \end{abstract}
 
 \begin{keywords}
-Decision support systems; human-in-the-loop; probability calibration; enterprise resource planning; formal verification; late-delivery prediction
+Decision support systems; human-in-the-loop; probability calibration; enterprise resource planning; formal verification; process mining
 \end{keywords}
