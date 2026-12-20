@@ -1,0 +1,26 @@
+\section{Introduction}\label{sec:intro}
+
+Enterprise resource planning (ERP) systems increasingly embed machine-learning (ML) predictions in operational workflows. A common design is a \emph{decision layer}: a model scores each case, the score is mapped to risk bands by fixed thresholds, and each band triggers an action---proceed automatically, send the case to a human reviewer, or take a corrective step such as expediting a shipment. Human review is added because predictions are imperfect and because regulation and governance practice expect meaningful human oversight of automated decisions.
+
+Two assumptions are built into most such designs and into most of the literature that evaluates them. First, the score is treated as a probability, so that a threshold of 0.75 means ``late with probability at least 0.75''. Second, the reviewer is treated as reliable: a reviewed case is assumed to be decided correctly, whatever the reviewer's workload \citep{muric2026,singh2026}. Neither assumption is usually checked. Models trained with class weighting are known to produce distorted probabilities \citep{vandengoorbergh2022}, and empirical work shows that people rely on AI advice less appropriately as mental workload rises \citep{zhang2024} and that human--AI combinations often do not outperform the better of the two alone \citep{vaccaro2024}. When both assumptions fail, a decision layer can route cases to the wrong action and spend scarce reviewer time where it adds no value, without either problem being visible in standard accuracy metrics.
+
+This paper studies these questions on a late-delivery decision layer for an SAP-style order process, first presented at ICIES~2026 \citep{kassem2026icies}. Re-examining that system, we found that some of its reported results depended on the evaluation set-up and on which threshold policy was applied; we report these corrections openly (Appendix~\ref{app:corrections}). We then extend the work in four directions, each answering one research question:
+
+\begin{description}
+  \item[RQ1 (evaluation)] How much do split choices (item-level, order-grouped, temporal) change the measured performance of late-delivery prediction?
+  \item[RQ2 (calibration)] How does recalibrating a class-weighted model change band assignment, review and expedite load, and economic value?
+  \item[RQ3 (human review)] How does load-dependent reviewer accuracy change the value of review strategies, and what does the perfect-reviewer assumption cost?
+  \item[RQ4 (assurance)] Which routing policies satisfy capacity, bounded-queue, timeliness and no-harm properties when checked formally?
+\end{description}
+
+Our contributions are as follows.
+\begin{enumerate}
+  \item A leakage-safe re-evaluation of the decision layer. With richer order-time features, an item-level random split overstates discrimination (AUC 0.800 against about 0.77 on order-grouped and temporal splits), because items of one order share their label and most test orders also appear in training.
+  \item Evidence that calibration changes \emph{which action} a case receives rather than how many cases are reviewed. Recalibrating the class-weighted model moves 8--16 percentage points of orders from the review band to the expedite band, while the review share changes by at most 1.2 points. Calibration is the largest economic lever in our setting.
+  \item A load-dependent reviewer model and a value-of-review rule that sends a case to a reviewer only when the reviewer is expected to improve on the model at the current load. Under realistic loads, reviewing cases first-come-first-served is worse than not reviewing at all in 160 of 224 settings, whereas the value-of-review rule outperforms all alternative review strategies in all 224 settings. Planning as if reviewers were perfect overstates the achievable saving by 3.7--7.4\%.
+  \item A formal verification of three routing policies with UPPAAL \citep{david2015uppaal}. Only the value-of-review rule keeps the review queue within capacity and meets timeliness in both operating scenarios; the share of days on which review does harm falls from 31--76\% under fixed thresholds to 1.3--17.5\%.
+\end{enumerate}
+
+All experiments use one public dataset, the DataCo Smart Supply Chain data, and a reviewer accuracy curve that is assumed rather than measured; we treat it as a parameter and report results across its plausible range. Code, cached predictions, verification models and the test suite are publicly available to reproduce every number in the paper.
+
+The remainder of the paper is organised as follows. Section~\ref{sec:related} reviews related work. Section~\ref{sec:case} describes the case and the decision layer. Section~\ref{sec:method} presents the method, Section~\ref{sec:results} the results for RQ1--RQ4, and Section~\ref{sec:discussion} discusses implications and threats to validity. Section~\ref{sec:conclusion} concludes.

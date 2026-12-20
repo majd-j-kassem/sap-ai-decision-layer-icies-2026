@@ -1,0 +1,11 @@
+model,calibration,saving,saving_lo,saving_hi
+lgbm_plain,none,130610.0,124117.5,137430.5
+lgbm_plain,platt,122840.0,116469.5,129231.2
+lgbm_plain,isotonic,142960.0,137068.8,149080.2
+lgbm_plain,prior_shift,139750.0,133682.5,146061.8
+lgbm_plain,venn_abers,142830.0,136878.8,148853.2
+lgbm_balanced,none,64860.0,59916.8,70242.5
+lgbm_balanced,platt,119520.0,113299.0,125931.2
+lgbm_balanced,isotonic,119650.0,113219.0,126391.5
+lgbm_balanced,prior_shift,131120.0,124809.2,137951.0
+lgbm_balanced,venn_abers,113030.0,106639.0,119490.2

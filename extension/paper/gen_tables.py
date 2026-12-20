@@ -61,6 +61,7 @@ def t2():
     A = pd.read_csv(RES / "task2" / "partA_calibration_methods.csv"); T = pd.read_csv(RES / "task3" / "partT3_results.csv.gz")
     SRC["T2"] = ["clean_pipeline/results/task2/partA_calibration_methods.csv", "clean_pipeline/results/task3/partT3_results.csv.gz"]
     A = A[A.feature_set == "A"]
+    VAL = pd.read_csv(HERE / "results_extra/T2b_value_all_calibrations.csv"); SRC["T2"].append("paper/results_extra/T2b_value_all_calibrations.csv (compute_t2b_value.py)")
     rowsA, rowsB, breaks = [], [], []
     for sp in ("order", "temporal"):
         for mk in MODELS:
@@ -70,10 +71,8 @@ def t2():
                 lab = [sp, MODELS[mk] if me == "none" else "", METH[me]]
                 rowsA.append(lab + [ci(x.ece, x.ece_lo, x.ece_hi, 4), pc(x["local_gap_t0.5"], d=1), pc(x["local_gap_t0.75"], d=1)])
                 v = ""
-                if sp == "temporal" and me in CFG["task3"]["calibrations"][mk]:
-                    t = T[(T.model == mk) & (T.feature_set == "A") & (T.calibration == me) & (T.thresholds == "fixed") & (T.strategy == "none") & (T.load_target == 1.0) & (T.load_def == "backlog") &
-                          (T["mode"] == "auto") & (T.medium_action == "band") & (T.cost_variant == "existing") & (T.setting == REF_SET)]
-                    if len(t) == 1: v = k(t.iloc[0].saving, t.iloc[0].saving_lo, t.iloc[0].saving_hi)
+                if sp == "temporal":
+                    x2 = VAL[(VAL.model == mk) & (VAL.calibration == me)].iloc[0]; v = k(x2.saving, x2.saving_lo, x2.saving_hi)
                 if sp == "temporal": rowsB.append(lab + [pc(x.share_LOW), pc(x.share_MEDIUM), pc(x.share_HIGH), pc(x.review_share, x.review_share_lo, x.review_share_hi), pc(x.expedite_share, x.expedite_share_lo, x.expedite_share_hi), v])
     table("T2a", "Calibration of the LightGBM models, feature set A: global ECE (10 bins) with 95\\% CI and local calibration gap in a $\\pm0.05$ window around the thresholds (percentage points).", "tab:calib-ece",
           ["Split", "Model", "Method", "ECE [95\\% CI]", "gap at 0.50", "gap at 0.75"], rowsA, "lllccc", group_breaks=tuple(breaks[1:]),
@@ -81,7 +80,7 @@ def t2():
     breaksB = [0, len(rowsB) // 2]
     table("T2b", "Effect of calibration on routing, thresholds 0.50/0.75, feature set A: band shares, review share (MEDIUM+HIGH), expedite share (HIGH), in \\%; value in k\\$ per test period at order level (no review, band actions).", "tab:calib-routing",
           ["Split", "Model", "Method", "LOW", "MEDIUM", "HIGH", "Review [95\\% CI]", "Expedite [95\\% CI]", "Value"], rowsB, "lllrrrccc", group_breaks=tuple(breaksB[1:]), star=True,
-          note="Temporal split (primary evaluation). Prediction metrics at item level, order-clustered CIs; decision and value metrics at order level. Value is given for the calibrations used in the review-strategy analysis (raw, prior-shift, isotonic).")
+          note="Temporal split (primary evaluation). Prediction metrics at item level, order-clustered CIs; decision and value metrics at order level. Value: band actions without review, load 1.0, reference reviewer setting, 95\\% CI over test days.")
 
 
 def reviewers(T, mk, fs=("A",)):
@@ -127,7 +126,7 @@ def t4():
                     r.append(k(x[col], x[col + "_lo"], x[col + "_hi"]))
                 rows.append(r)
     table("T4", "Cost of the perfect-reviewer assumption (k\\$ per test period, 95\\% CI over days; feature set A). Planning gap: value of planning with the true accuracy curve minus planning with accuracy 1, both evaluated with load-dependent accuracy. "
-          "Optimism: value promised by the perfect-reviewer analysis minus the value realised.", "tab:gap", ["Model", "Quantity", "$k$"] + [f"load {l:g}" for l in loads], rows, "lllcccc", group_breaks=tuple(breaks[1:]), star=True,
+          "Optimism: value promised by the perfect-reviewer analysis minus the value realised.", "tab:planning-gap", ["Model", "Quantity", "$k$"] + [f"load {l:g}" for l in loads], rows, "lllcccc", group_breaks=tuple(breaks[1:]), star=True,
           note=f"Reviewer: $a_0={REF['acc_0']}$, $a_{{min}}={REF['acc_min']}$ (for $k=0$ accuracy stays at $a_0$). Over-capacity orders get the band action.")
 
 
@@ -147,7 +146,7 @@ def t5():
                          f"{pc(p4.value.min())}--{pc(p4.value.max())}", f"{pc(p5.value.min())}--{pc(p5.value.max())}"])
     table("T5a", "Verification of the three routing policies in UPPAAL (class-weighted model, feature set A; 4 loads $\\times$ 2 reviewers = 8 configurations per cell). Entries are the number of configurations in which the property holds, or ranges over configurations.",
           "tab:verification", ["Over-capacity", "Policy", "P1 sanity (holds by the timing abstraction)", "P2 smallest queue bound $B$", "P2 no wait beyond $C$", "P3 timeliness", "P4 harmful day, \\% of days", "P5 environment property (depends only on arrivals and $C$), \\% of days"],
-          rows, "p{1.4cm}p{2.4cm}p{1.6cm}p{1.7cm}p{1.4cm}p{1.4cm}p{1.7cm}p{2.1cm}", star=True, group_breaks=tuple(breaks[1:]),
+          rows, "p{.06\\linewidth}p{.15\\linewidth}p{.10\\linewidth}p{.10\\linewidth}p{.08\\linewidth}p{.08\\linewidth}p{.10\\linewidth}p{.12\\linewidth}", star=True, group_breaks=tuple(breaks[1:]),
           note="P4 and P5 are SMC estimates; P1 holds because a day has room for exactly $C$ reviews (a sanity check of the model, not a result about the policies); P5 depends only on the arrival distribution and $C$, so it is the same for every policy at a given load.")
     rows = []
     for met in ("mean daily value ($)", "mean daily value, no review ($)", "reviews per day"):
@@ -187,7 +186,7 @@ def t6():
         ["Rows in label-conflicting feature tuples", "not reported", f"{100 * J['share_rows_in_conflicting_tuples']:.1f}\\%", "grouped splits by order",
          f"Item-level split: {100 * J['share_test_rows_tuple_in_train']:.1f}\\% of test rows share their feature tuple with training rows."],
     ]
-    table("T6", "ICIES conference results: reported, reproduced and corrected values.", "tab:icies", ["Quantity", "Reported (ICIES)", "Reproduced", "Corrected (this paper)", "Cause"], rows, "p{2.0cm}p{1.6cm}p{2.8cm}p{3.2cm}p{4.0cm}", star=True,
+    table("T6", "ICIES conference results: reported, reproduced and corrected values.", "tab:icies", ["Quantity", "Reported (ICIES)", "Reproduced", "Corrected (this paper)", "Cause"], rows, "p{.12\\linewidth}p{.10\\linewidth}p{.15\\linewidth}p{.17\\linewidth}p{.20\\linewidth}", star=True,
           note="Reported values are read from the camera-ready LaTeX source; reproduced values from re-running the unchanged ICIES scripts (extension/REPRODUCTION.md); corrected values from the clean pipeline.")
 
 

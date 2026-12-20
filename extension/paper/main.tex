@@ -1,46 +1,76 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage[utf8]{inputenc}
-\usepackage{booktabs,graphicx,amsmath,amssymb}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage[authoryear]{natbib}
-\bibliographystyle{apalike}
-\graphicspath{{figures/}}
-\title{TODO: title}
-\author{TODO: authors}
-\date{}
+% Preamble from the Taylor & Francis Interact-APA sample (v1.05)
+
+\documentclass[]{interact}
+
+\usepackage{epstopdf}% To incorporate .eps illustrations using PDFLaTeX, etc.
+\usepackage[caption=false]{subfig}% Support for small, `sub' figures and tables
+%\usepackage[nolists,tablesfirst]{endfloat}% To `separate' figures and tables from text if required
+%\usepackage[doublespacing]{setspace}% To produce a `double spaced' document if required
+%\setlength\parindent{24pt}% To increase paragraph indentation when line spacing is doubled
+
+\usepackage[longnamesfirst,sort]{natbib}% Citation support using natbib.sty
+\bibpunct[, ]{(}{)}{;}{a}{,}{,}% Citation support using natbib.sty
+\renewcommand\bibfont{\fontsize{10}{12}\selectfont}% To set the list of references in 10 point font using natbib.sty
+
+%\usepackage[natbibapa,nodoi]{apacite}% Citation support using apacite.sty. Commands using natbib.sty MUST be deactivated first!
+%\setlength\bibhang{12pt}% To set the indentation in the list of references using apacite.sty. Commands using natbib.sty MUST be deactivated first!
+%\renewcommand\bibliographytypesize{\fontsize{10}{12}\selectfont}% To set the list of references in 10 point font using apacite.sty. Commands using natbib.sty MUST be deactivated first!
+
+\theoremstyle{plain}% Theorem-like structures provided by amsthm.sty
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem{notation}{Notation}
+
 \begin{document}
+
+\articletype{ARTICLE}
+
+\title{TODO: title}
+
+\author{
+\name{TODO: author name\textsuperscript{a}}
+\affil{\textsuperscript{a}TODO: affiliation}
+}
+
 \maketitle
+
 \begin{abstract}
 % TODO: abstract
 \end{abstract}
 
-\section{Introduction}
-% TODO: motivation, gap, contributions.
+\begin{keywords}
+% TODO: keywords
+\end{keywords}
 
-\section{Related work}
-% TODO: calibration, human-in-the-loop review, workload-dependent reviewers, formal verification.
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_case}
+\input{tables/T_costs}
+\input{sections/04_method}
 
-\section{Case and decision layer}
-% TODO: DataCo case, features known at order time, LOW/MEDIUM/HIGH decision layer.
-
-\section{Method}
-% TODO: splits, models, calibration methods, reviewer model, value-of-review rule, UPPAAL model.
-
-\section{Results}
+\section{Results}\label{sec:results}
 \subsection{RQ1: Does calibration change the routing?}
 % TODO: text for RQ1.
 \input{tables/T1}
 \input{tables/T2a}
 \input{tables/T2b}
-\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{F1.pdf}\caption{Band shares, raw vs calibrated, class-weighted model.}\label{fig:bands}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=0.95\linewidth]{F4.pdf}\caption{Reliability diagrams, class-weighted model, raw vs prior-shift correction (temporal test period, orders).}\label{fig:reliability}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{figures/F1.pdf}\caption{Band shares, raw vs calibrated, class-weighted model.}\label{fig:bands}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=0.95\linewidth]{figures/F4.pdf}\caption{Reliability diagrams, class-weighted model, raw vs prior-shift correction (temporal test period, orders).}\label{fig:reliability}\end{figure}
 
 \subsection{RQ2: Which review strategy is best under load?}
 % TODO: text for RQ2.
 \input{tables/T3}
-\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{F2.pdf}\caption{Value against load for each review strategy (95\% CI bands).}\label{fig:value-load}\end{figure}
-\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{F3.pdf}\caption{Reviews per day scheduled by the value-of-review rule.}\label{fig:reviews-per-day}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{figures/F2.pdf}\caption{Value against load for each review strategy (95\% CI bands).}\label{fig:value-load}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=0.7\linewidth]{figures/F3.pdf}\caption{Reviews per day scheduled by the value-of-review rule.}\label{fig:reviews-per-day}\end{figure}
 
 \subsection{RQ3: What does the perfect-reviewer assumption cost?}
 % TODO: text for RQ3.
@@ -50,18 +80,18 @@
 % TODO: text for RQ4.
 \input{tables/T5a}
 \input{tables/T5b}
-\begin{figure}[t]\centering\includegraphics[width=0.9\linewidth]{F5.pdf}\caption{Daily review queue over the test period at load 1.5.}\label{fig:queue}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=0.9\linewidth]{figures/F5.pdf}\caption{Daily review queue over the test period at load 1.5.}\label{fig:queue}\end{figure}
 
-\section{Discussion}
+\section{Discussion}\label{sec:discussion}
 % TODO: implications, limits, threats to validity.
 
-\section{Conclusion}
+\section{Conclusion}\label{sec:conclusion}
 % TODO: conclusion.
 
+\bibliographystyle{apalike}
 \bibliography{refs}
 
 \appendix
-\section{Corrections to the ICIES 2026 results}
-% TODO: explain each correction.
-\input{tables/T6}
+\input{sections/appendix_corrections}
+
 \end{document}

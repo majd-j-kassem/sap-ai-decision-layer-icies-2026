@@ -1,0 +1,18 @@
+\section{Case and decision layer}\label{sec:case}
+
+\subsection{Data}
+We use the DataCo Smart Supply Chain dataset, which contains 180{,}519 order-item records from 2015 to 2018. The target is the dataset's late-delivery flag; 54.83\% of items (98{,}977) are late, so ``late'' is the majority class. Each order can contain several items, and items of one order share the shipping mode and, in almost all cases, the label. This structure matters for evaluation (Section~\ref{sec:method-splits}).
+
+Only information available when the order is placed is used. We audited every column for availability at order time; fields that encode the outcome (actual shipping days, delivery status, the late-delivery flag itself and derived deviations) are excluded. We use two feature sets. Set~A contains the five features of the original decision layer: shipping mode, market, order region, item quantity and product price. Set~B contains all columns marked as available at order time in the audit (Supplementary Table~S1).
+
+\subsection{The decision layer}
+The decision layer of \citet{kassem2026icies} scores each item with a late-delivery probability $p$ and assigns it to a risk band by two thresholds $\tau_M < \tau_H$:
+\begin{itemize}
+  \item LOW ($p < \tau_M$): the order follows the standard process without intervention;
+  \item MEDIUM ($\tau_M \le p < \tau_H$): the order is sent to a human reviewer, who may confirm or reject a corrective action;
+  \item HIGH ($p \ge \tau_H$): a corrective action (e.g., expediting) is recommended and the order is also escalated to review.
+\end{itemize}
+The paper describes the thresholds only as ``predefined''. The code applies $\tau_M = 0.50$, $\tau_H = 0.75$ in the decision and review scripts, and $0.30/0.70$ in the economic analysis and the API. We study both. The cost model assigns a cost to each action and outcome (intervention cost, cost of an unmitigated late delivery, gain of a successful intervention); its parameters are taken unchanged from the original implementation and listed in Table~\ref{tab:costs}.
+
+\subsection{Corrections to the conference version}
+Reproducing all 34 original scripts with the published seed and library versions confirmed most reported numbers exactly, including the review share (35.10\%) and the reported saving (3.40\%). Three results did not hold as stated. The late rate of the MEDIUM band was computed as an unweighted mean of sub-group rates (0.679 reported, 0.767 when weighted by rows). The calibration figures came from a model trained on all rows, including the test rows. The 3.40\% saving was obtained under the 0.30/0.70 policy, which escalates 99.6\% of orders; under the 0.50/0.75 policy the same model and cost model give a saving of 12.7\%. The train/test leakage itself changes the saving very little (3.42\% with a train-only model). Appendix~\ref{app:corrections} lists every affected number with its cause. All results in this paper come from a new, single pipeline with one model configuration, one cost model and explicit policies.

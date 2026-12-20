@@ -47,12 +47,9 @@ def test_every_table_has_a_source():
 
 
 def test_main_inputs_all_assets():
-    import pytest
     m = (P / "main.tex").read_text()
-    if "tables/T1" not in m:
-        pytest.skip("main.tex is the author template; assets are input by the author")
-    for t in TABLES:
-        assert f"tables/{t}" in m
+    for t in [x for x in TABLES if x != "S1"]:
+        assert f"tables/{t}" in m or t == "T6" and "appendix_corrections" in m
     for i in range(1, 6):
         assert f"F{i}.pdf" in m
 
@@ -71,5 +68,10 @@ def test_s1_has_all_columns():
     assert s.count(" \\\\") >= len(F) and "tab:S1" in s
 
 
-def test_value_cells_have_no_dashes():
-    assert "--" not in (P / "tables/T2b.tex").read_text().split("\\midrule", 1)[1]
+def test_value_cells_have_no_blanks():
+    body = (P / "tables/T2b.tex").read_text().split("\\midrule", 1)[1].split("\\bottomrule")[0]
+    for line in body.splitlines():
+        if line.endswith("\\\\") and "&" in line:
+            assert not line.rstrip(" \\").endswith("&"), line
+            assert line.count("&") == 8
+    assert "--" not in body

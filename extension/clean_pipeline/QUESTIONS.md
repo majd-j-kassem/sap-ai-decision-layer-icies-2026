@@ -64,3 +64,5 @@ Decisions taken from your answers: Q10 → unit = order (an order's p = mean of 
 **Q20. Template.** `interact.cls` (Taylor & Francis Interact) is not installed and could not be downloaded from here, so `main.tex` uses plain `article` with `natbib` (`apalike`). Switching later means changing the first lines of `main.tex`; the tables and figures are template independent. Please drop the template files into `extension/paper/` if you want me to switch.
 
 **Q21. Value column of T2.** The review value (cost saving) exists only for the temporal split and for the calibrations in the task-3 grid (none, prior-shift for the class-weighted model), so the other cells show "--".
+
+**Q22. Reference style.** `main.tex` uses the Interact class with the sample's natbib setup and `\bibliographystyle{apalike}`; the T&F APA `.bst` was not supplied and `apacite` is not installed. Please send the journal's `.bst` if it differs. Table `tab:planning-gap` (T4) was renamed from `tab:gap` because the related-work table already uses `tab:gap`. The wide related-work table (`tab:gap`) overflows the Interact text width by 142 pt; it is your text, so I left it.

@@ -1,0 +1,52 @@
+\section{Method}\label{sec:method}
+
+\subsection{Splits}\label{sec:method-splits}
+We compare three ways of separating training and test data. The \emph{item} split is a random split of item records, as in the conference version; it is reported only for comparison. The \emph{order} split groups records by order, so that no order appears in two parts. The \emph{temporal} split sorts orders by order date. Both the order and the temporal split use 70\% of orders for training, 10\% for calibration and 20\% for testing. The temporal split is our primary evaluation because it mimics deployment: the model is trained on the past and applied to later orders. The test set is used once, for final evaluation; calibrators and thresholds never see test records.
+
+\subsection{Models and baselines}
+We train logistic regression, random forest and one LightGBM configuration, each with and without balanced class weighting. Two baselines check whether the models add value over simple rules: the late rate of each feature combination learned on the training data (a lookup table) and a rule based on shipping mode alone. Prediction metrics (ROC-AUC, PR-AUC, Brier score) are computed per item; their 95\% confidence intervals come from 1{,}000 bootstrap resamples of whole orders.
+
+\subsection{Calibration}
+Four post-hoc methods are fitted on the calibration part: Platt scaling, isotonic regression, inductive Venn--Abers prediction and an analytic prior-shift correction. The prior-shift correction multiplies the predicted odds by $\pi/(1-\pi)$, where $\pi$ is the late rate of the training part; it undoes the reweighting introduced by balanced class weights and uses no outcome data from the calibration or test parts. We report the expected calibration error with ten bins (ECE), a local ECE in a window of $\pm 0.05$ around each threshold, the share of orders in each band, the review share (MEDIUM and HIGH), the expedite share (HIGH) and the economic value.
+
+\subsection{Reviewer model}
+The test period of the temporal split covers 285 days. On each day, the orders escalated by the decision layer form the review queue. Reviewers can handle $C$ orders per day. We define the backlog load as $\ell = n_{\text{esc}}/C$, where $n_{\text{esc}}$ is the number of escalated orders on that day. Reviewer accuracy decreases with load:
+\begin{equation}
+  \mathrm{acc}(\ell) = \max\bigl(\mathrm{acc}_{\min},\; \mathrm{acc}_0 - k\cdot\max(0,\ell-1)\bigr).
+  \label{eq:acc}
+\end{equation}
+A correct review confirms the intervention for a late order and rejects it for an on-time order; an incorrect review does the opposite. We vary $\mathrm{acc}_0 \in \{0.90, 0.95\}$, $\mathrm{acc}_{\min} \in \{0.60, 0.70\}$ and $k \in \{0, 0.05, 0.10, 0.20\}$, and choose $C$ so that the mean load under the 0.50/0.75 policy is 0.5, 1.0, 1.5 or 2.0. The reference reviewer has $\mathrm{acc}_0 = 0.95$, $\mathrm{acc}_{\min} = 0.70$ and $k = 0.10$. Setting $k = 0$ and $\mathrm{acc}_0 = 1$ gives the perfect reviewer assumed in most prior work. Equation~\eqref{eq:acc} is an assumption, not an estimate; we therefore report results across the whole grid. Escalated orders that exceed capacity either receive their band action (main scenario) or no action (secondary scenario). Capacity and costs are counted per order; an order's probability is the mean of the calibrated probabilities of its items.
+
+\subsection{Review strategies}
+We compare five ways of using reviewer capacity: no review (every escalated order receives its band action); first-come-first-served (FIFO), which reviews escalated orders in arrival order up to $C$; top-$C$ most confident, which reviews the $C$ orders with the highest $\max(p,1-p)$; top-$C$ most uncertain, which reviews the $C$ orders with $p$ closest to 0.5; and the value-of-review rule introduced below.
+
+\subsection{Value-of-review rule}
+Let $c(a,y)$ be the cost of action $a$ when the outcome is $y \in \{\text{late}, \text{on time}\}$, and let $a_b$ be the action of the order's band. The expected cost of applying the band action is
+\begin{equation}
+  V_{\text{band}}(p) = p\,c(a_b,\text{late}) + (1-p)\,c(a_b,\text{on time}).
+\end{equation}
+With review at accuracy $\mathrm{acc}$, the reviewer intervenes on a late order with probability $\mathrm{acc}$ and on an on-time order with probability $1-\mathrm{acc}$:
+\begin{equation}
+\begin{split}
+  V_{\text{rev}}(p,\mathrm{acc}) ={}& p\,[\mathrm{acc}\,c(\text{int},\text{late}) + (1-\mathrm{acc})\,c(\text{none},\text{late})] \\
+  &+ (1-p)\,[\mathrm{acc}\,c(\text{none},\text{on time}) + (1-\mathrm{acc})\,c(\text{int},\text{on time})].
+\end{split}
+\end{equation}
+The value of reviewing an order is $\Delta(p,\mathrm{acc}) = V_{\text{band}}(p) - V_{\text{rev}}(p,\mathrm{acc})$. Each day, the rule sorts escalated orders by $\Delta$, evaluated at the day's accuracy $\mathrm{acc}(\ell)$, and reviews at most $C$ orders with $\Delta > 0$. The rule therefore reviews fewer orders when reviewers are loaded, and none when the reviewer is not expected to improve on the model. When the gain of a correct intervention equals its cost, the rule reduces to reviewing orders for which $\mathrm{acc}(\ell) > \max(p, 1-p)$.
+
+\subsection{Evaluation of policies}
+For each combination of calibration method, policy, load and reviewer parameters, we compute the realised saving over the test period relative to taking no action. Confidence intervals come from a paired bootstrap over the 285 test days, so that strategies are compared on the same days. We also measure two effects of the perfect-reviewer assumption: the \emph{planning gap}, the saving lost when the rule is planned with $\mathrm{acc} = 1$ but evaluated with Equation~\eqref{eq:acc}; and the \emph{optimism}, the difference between the saving promised under the perfect-reviewer assumption and the saving realised.
+
+\subsection{Formal verification}
+We model the daily routing process as a network of stochastic timed automata in UPPAAL~5.0 \citep{david2015uppaal}. To keep the model tractable, orders are represented as counts in eight classes (band and probability range) per day, drawn from the empirical arrival distribution of the test period; days are treated as independent. One automaton generates arrivals, one implements the routing policy and one the reviewers, with capacity $C$ and accuracy $\mathrm{acc}(\ell)$. A day has $2C+1$ time units, so that at most $C$ reviews fit in a day. We verify three policies: fixed 0.50/0.75 with FIFO review, the ICIES 0.30/0.70 policy with FIFO review, and the value-of-review rule on 0.50/0.75. For each policy, load and reviewer we check five properties:
+\begin{description}
+  \item[P1] at most $C$ reviews per day (a sanity property, which holds by the timing abstraction);
+  \item[P2] the review queue never exceeds capacity;
+  \item[P3] every escalated order receives a decision by the end of its day;
+  \item[P4] the probability that review makes a day worse than no review (statistical model checking);
+  \item[P5] the probability that the day's reviewer accuracy falls below 0.8 (an environment property, which depends only on arrivals and $C$).
+\end{description}
+P1--P3 are checked symbolically; violations produce counterexample traces. P4 and P5 are estimated with 200 runs per query. To validate the abstraction, we compare the model's mean daily value and reviews per day with the Python simulation for the same settings.
+
+\subsection{Reproducibility}
+All results come from one pipeline with a single configuration file and seed 42. Every number in the tables is generated from result files by script, and 62 automated tests check, among others, that no order appears in two split parts, that calibrators never see test data, that the review rules never exceed capacity and that the verification model is generated deterministically.

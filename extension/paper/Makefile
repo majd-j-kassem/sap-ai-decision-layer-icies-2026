@@ -6,6 +6,7 @@ paper: assets
 	pdflatex -interaction=nonstopmode -halt-on-error main.tex
 	pdflatex -interaction=nonstopmode -halt-on-error main.tex
 assets:
+	cd ../clean_pipeline && .venv/bin/python ../paper/compute_t2b_value.py
 	$(PY) gen_tables.py
 	$(PY) make_figures.py
 clean:
