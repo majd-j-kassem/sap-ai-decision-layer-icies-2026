@@ -1,0 +1,23 @@
+{
+  "dataset": "olist",
+  "seed": 42,
+  "smoke": false,
+  "orders": 96470,
+  "late_rate": 0.06773090079817559,
+  "steps": [
+    "task3"
+  ],
+  "bootstrap_n": 1000,
+  "config_sha256": "43f41326b409f79bf3ad046778d54ca3a044033763dc9f2167fe54668cdd560f",
+  "generated_config_sha256": "1efebd680eb54c2275db5ffda61ed811ab9e3a67749e3523cd3dfe08da810139",
+  "python": "3.12.3",
+  "libraries": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "lightgbm": "4.7.0",
+    "yaml": "6.0.3"
+  },
+  "runtime_seconds": 57.8
+}

@@ -1,0 +1,99 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.1//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_2.dtd'>
+<nta>
+<declaration>// generated: lgbm_balanced_A_vor_L1.5_ref_auto (symbolic); do not edit by hand
+const bool POLICY_VOR = true;
+typedef int[-2000000000, 2000000000] big;
+const int DAYS = 96;
+const int NC = 8;
+const int C = 26;      // review capacity per day (orders)
+const int RT = 2;           // time units per review
+const int DL = RT * C + 1;  // day length: at most C reviews fit
+const int CI = 10;
+const int A0 = 950;  const int AMIN = 700;  const int KK = 100;   // accuracy in milli
+const int LOWACC = 800;
+const bool AUTO = true;   // over-capacity orders get their band action
+const int GC[NC] = {-10, -10, -10, -10, 30, 30, 30, 30};     // gain of an intervention on a late order of the class
+const int PM[NC] = {132, 150, 176, 218, 259, 280, 308, 363};     // mean calibrated p of the class (milli)
+const int DEF[NC] = {1, 1, 1, 1, 1, 1, 1, 1};   // default action without review (1 = intervene)
+const int CNT[DAYS][NC] = {{0, 0, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {1, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {1, 0, 1, 0, 0, 0, 0, 0}, {1, 0, 1, 1, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 0, 0, 0, 0, 0, 0}, {2, 1, 0, 0, 0, 0, 0, 0}, {0, 0, 0, 0, 0, 0, 0, 0}, {1, 1, 0, 0, 1, 0, 0, 0}, {0, 1, 0, 0, 0, 0, 0, 0}, {1, 2, 6, 4, 0, 1, 0, 1}, {2, 7, 1, 4, 0, 0, 3, 1}, {0, 1, 6, 1, 0, 2, 1, 0}, {9, 7, 4, 7, 0, 0, 1, 1}, {11, 13, 5, 11, 0, 1, 2, 4}, {10, 6, 10, 6, 0, 0, 1, 0}, {4, 7, 3, 5, 2, 0, 1, 0}, {4, 4, 3, 5, 0, 0, 0, 2}, {8, 2, 2, 3, 0, 0, 0, 1}, {1, 5, 2, 1, 0, 0, 1, 0}, {6, 4, 3, 4, 1, 0, 0, 0}, {7, 14, 9, 7, 0, 0, 1, 0}, {6, 9, 5, 1, 0, 0, 0, 0}, {6, 8, 2, 2, 0, 0, 1, 0}, {7, 2, 3, 0, 0, 0, 0, 0}, {4, 2, 3, 5, 0, 0, 0, 0}, {2, 7, 5, 2, 0, 1, 1, 0}, {6, 5, 3, 1, 0, 1, 0, 2}, {7, 9, 8, 6, 0, 0, 0, 0}, {8, 6, 3, 5, 2, 0, 0, 0}, {7, 8, 8, 8, 0, 2, 0, 0}, {6, 7, 8, 4, 0, 2, 0, 0}, {4, 9, 11, 2, 0, 0, 1, 1}, {3, 5, 5, 3, 1, 0, 0, 0}, {2, 6, 3, 5, 0, 1, 0, 0}, {5, 4, 10, 6, 0, 1, 0, 0}, {5, 15, 12, 4, 0, 1, 2, 4}, {8, 8, 10, 7, 2, 1, 1, 0}, {9, 8, 4, 5, 1, 2, 1, 1}, {3, 5, 4, 3, 0, 1, 0, 1}, {3, 1, 5, 1, 1, 1, 3, 2}, {6, 3, 8, 5, 2, 1, 3, 0}, {7, 5, 8, 11, 1, 5, 1, 1}, {2, 4, 6, 8, 0, 2, 1, 6}, {4, 6, 9, 8, 0, 3, 2, 4}, {8, 1, 10, 9, 0, 3, 3, 2}, {11, 9, 11, 14, 5, 5, 1, 1}, {8, 8, 8, 20, 3, 4, 0, 5}, {7, 9, 7, 7, 2, 4, 2, 4}, {15, 17, 16, 18, 5, 2, 2, 7}, {10, 13, 11, 16, 2, 5, 6, 5}, {18, 16, 18, 28, 2, 9, 5, 5}, {11, 20, 12, 15, 7, 1, 2, 6}, {13, 11, 11, 13, 5, 3, 2, 2}, {8, 7, 10, 13, 4, 3, 2, 2}, {13, 9, 11, 8, 2, 1, 0, 4}, {20, 17, 18, 23, 2, 4, 9, 6}, {14, 14, 16, 11, 5, 4, 5, 5}, {13, 19, 13, 15, 3, 4, 4, 4}, {14, 8, 16, 14, 7, 5, 5, 6}, {11, 10, 10, 14, 5, 1, 1, 3}, {15, 9, 12, 14, 2, 3, 3, 4}, {6, 9, 8, 12, 2, 3, 0, 0}, {25, 8, 14, 10, 1, 6, 2, 0}, {19, 16, 13, 26, 5, 5, 1, 1}, {21, 20, 20, 16, 6, 3, 5, 3}, {21, 11, 10, 19, 2, 4, 5, 2}, {11, 21, 18, 21, 2, 4, 5, 5}, {11, 21, 15, 16, 2, 2, 3, 3}, {15, 10, 15, 17, 2, 1, 2, 1}, {22, 20, 19, 20, 4, 6, 6, 3}, {25, 25, 16, 17, 11, 3, 2, 4}, {14, 15, 20, 17, 2, 2, 4, 4}, {15, 10, 16, 6, 6, 2, 3, 5}, {17, 15, 15, 17, 4, 0, 2, 0}, {6, 8, 9, 10, 4, 5, 3, 0}, {9, 7, 9, 8, 3, 2, 0, 0}, {19, 20, 16, 19, 3, 0, 5, 1}, {11, 16, 20, 14, 7, 1, 3, 3}, {15, 12, 12, 15, 2, 3, 1, 2}, {10, 12, 12, 20, 0, 4, 6, 0}, {11, 12, 9, 8, 0, 0, 3, 2}, {6, 9, 10, 10, 1, 0, 2, 0}, {9, 11, 18, 10, 1, 1, 0, 1}, {16, 14, 14, 9, 1, 0, 2, 1}, {12, 14, 16, 5, 2, 0, 2, 1}, {9, 6, 2, 5, 1, 0, 0, 2}, {4, 4, 4, 4, 1, 1, 0, 2}, {5, 3, 2, 4, 0, 0, 0, 0}, {2, 0, 0, 2, 0, 0, 1, 0}, {7, 3, 7, 1, 0, 1, 1, 0}, {1, 3, 3, 1, 0, 0, 0, 0}, {0, 0, 1, 0, 0, 0, 0, 1}, {0, 1, 0, 0, 0, 0, 0, 0}};
+clock t, w;
+int q = 0;          // escalated orders today
+int qlen = 0;       // review queue length at day start
+int rq = 0;          // orders waiting for review
+int overflow = 0;    // max(0, qlen - C)
+int reviews_today = 0;
+int acc = 1000;      // today's accuracy (milli)
+int undecided = 0;   // orders without decision at the end of the day
+int plan[NC];
+int accm(int qq) { int e = qq - C; int a; if (e &lt;= 0) return A0; a = A0 - (2 * KK * e + C) / (2 * C); if (a &lt; AMIN) return AMIN; return a; }
+int CNT_today[NC];
+void startDay(int i) {
+  int c;
+  q = 0; for (c = 0; c &lt; NC; c++) { q += CNT[i][c]; plan[c] = 0; }
+  acc = accm(q);
+  for (c = 0; c &lt; NC; c++) CNT_today[c] = CNT[i][c];
+  reviews_today = 0; undecided = 0;
+}
+void routeFIFO() { qlen = q; rq = q; overflow = (qlen &gt; C) ? qlen - C : 0; }
+void routeVOR() {
+  int c; int j; int best; big bv; int left = C; big V[NC]; int m;
+  int cnt = 0;
+  for (c = 0; c &lt; NC; c++) { V[c] = acc * PM[c] * GC[c] - (1000 - acc) * (1000 - PM[c]) * CI - DEF[c] * 1000 * (PM[c] * GC[c] - (1000 - PM[c]) * CI); }
+  for (j = 0; j &lt; NC; j++) {
+    best = -1; bv = 0;
+    for (c = 0; c &lt; NC; c++) { if (V[c] &gt; bv &amp;&amp; plan[c] == 0 &amp;&amp; CNT_today[c] &gt; 0) { best = c; bv = V[c]; } }
+    if (best &gt;= 0 &amp;&amp; left &gt; 0) {
+      m = CNT_today[best] &lt; left ? CNT_today[best] : left;
+      plan[best] = m; left -= m; cnt += m; V[best] = -1;
+    }
+  }
+  qlen = cnt; rq = cnt; overflow = (qlen &gt; C) ? qlen - C : 0;
+}
+void reviewStep() { int c; int pick = -1; if (POLICY_VOR) { for (c = 0; c &lt; NC; c++) { if (pick &lt; 0 &amp;&amp; plan[c] &gt; 0) pick = c; } if (pick &gt;= 0) plan[pick]--; } rq--; reviews_today++; }
+void endDay() { undecided = AUTO ? 0 : rq; }
+broadcast chan go;
+broadcast chan eod;</declaration>
+<template><name>Router_fixed</name>
+<location id="id0" x="0" y="0"><name x="-20" y="-30">NewDay</name><committed/></location>
+<location id="id1" x="150" y="0"><name x="130" y="-30">InDay</name><label kind="invariant" x="0" y="0">t &lt;= DL</label></location>
+<location id="id2" x="300" y="0"><name x="280" y="-30">EOD</name><committed/></location>
+<init ref="id0"/>
+<transition><source ref="id0"/><target ref="id1"/><label kind="select">i : int[0,DAYS-1]</label><label kind="synchronisation">go!</label><label kind="assignment">startDay(i), routeFIFO(), t = 0</label></transition>
+<transition><source ref="id1"/><target ref="id2"/><label kind="guard">t == DL</label><label kind="synchronisation">eod!</label><label kind="assignment">endDay()</label></transition>
+<transition><source ref="id2"/><target ref="id0"/></transition>
+</template>
+<template><name>Router_icies</name>
+<location id="id0" x="0" y="0"><name x="-20" y="-30">NewDay</name><committed/></location>
+<location id="id1" x="150" y="0"><name x="130" y="-30">InDay</name><label kind="invariant" x="0" y="0">t &lt;= DL</label></location>
+<location id="id2" x="300" y="0"><name x="280" y="-30">EOD</name><committed/></location>
+<init ref="id0"/>
+<transition><source ref="id0"/><target ref="id1"/><label kind="select">i : int[0,DAYS-1]</label><label kind="synchronisation">go!</label><label kind="assignment">startDay(i), routeFIFO(), t = 0</label></transition>
+<transition><source ref="id1"/><target ref="id2"/><label kind="guard">t == DL</label><label kind="synchronisation">eod!</label><label kind="assignment">endDay()</label></transition>
+<transition><source ref="id2"/><target ref="id0"/></transition>
+</template>
+<template><name>Router_vor</name>
+<location id="id0" x="0" y="0"><name x="-20" y="-30">NewDay</name><committed/></location>
+<location id="id1" x="150" y="0"><name x="130" y="-30">InDay</name><label kind="invariant" x="0" y="0">t &lt;= DL</label></location>
+<location id="id2" x="300" y="0"><name x="280" y="-30">EOD</name><committed/></location>
+<init ref="id0"/>
+<transition><source ref="id0"/><target ref="id1"/><label kind="select">i : int[0,DAYS-1]</label><label kind="synchronisation">go!</label><label kind="assignment">startDay(i), routeVOR(), t = 0</label></transition>
+<transition><source ref="id1"/><target ref="id2"/><label kind="guard">t == DL</label><label kind="synchronisation">eod!</label><label kind="assignment">endDay()</label></transition>
+<transition><source ref="id2"/><target ref="id0"/></transition>
+</template>
+<template><name>Reviewer</name>
+<location id="id0" x="0" y="0"><name x="-20" y="-30">Idle</name></location>
+<location id="id1" x="100" y="0"><name x="80" y="-30">Next</name><committed/></location>
+<location id="id2" x="200" y="0"><name x="180" y="-30">Busy</name><label kind="invariant" x="200" y="20">w &lt;= RT</label></location>
+<init ref="id0"/>
+<transition><source ref="id0"/><target ref="id1"/><label kind="synchronisation">go?</label></transition>
+<transition><source ref="id1"/><target ref="id2"/><label kind="guard">rq &gt; 0 &amp;&amp; t &lt;= DL - RT</label><label kind="assignment">w = 0</label></transition>
+<transition><source ref="id1"/><target ref="id0"/><label kind="guard">rq == 0 || t &gt; DL - RT</label></transition>
+<transition><source ref="id2"/><target ref="id1"/><label kind="guard">w == RT</label><label kind="assignment">reviewStep()</label></transition>
+<transition><source ref="id2"/><target ref="id0"/><label kind="synchronisation">eod?</label></transition>
+<transition><source ref="id0"/><target ref="id0"/><label kind="synchronisation">eod?</label></transition>
+</template>
+<system>R = Router_vor();
+Rev = Reviewer();
+system R, Rev;</system>
+</nta>

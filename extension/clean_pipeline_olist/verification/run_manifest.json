@@ -1,0 +1,8 @@
+{
+  "wall_seconds": 257,
+  "jobs": 7,
+  "runs_per_query": 200,
+  "configs": 48,
+  "rows": 624,
+  "seed": 42
+}

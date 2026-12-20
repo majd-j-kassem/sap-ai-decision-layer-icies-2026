@@ -1,0 +1,188 @@
+{
+ "rules": {
+  "C1": "random AUC vs temporal AUC, LightGBM plain, feature set B (richer features): holds if the random CI lies entirely above the temporal CI; partly if the point estimate is higher but the CIs overlap; else does not hold.",
+  "C2": "class-weighted LightGBM, set A, temporal, main policy, prior-shift vs raw. (i) action mix: share of orders changing band >= 3 x |change in review share|; (ii) value: CI of the corrected model entirely above the CI of the raw model. holds = (i) and (ii); partly = one of them; else does not hold.",
+  "C3a": "share of loaded settings (load >= 1.0, main scenario, both main models, sets A and B, whole reviewer grid) in which FIFO review is significantly worse than no review (paired CI): holds if > 50%; partly if 10-50%; else does not hold.",
+  "C3b": "value-of-review rule vs FIFO, top-C most confident, top-C most uncertain in ALL main-scenario settings: holds if the paired CI excludes zero in 100% of the settings against each rival; partly if the point estimate is positive in >= 75%; else does not hold. (Also reported: rule vs no review.)",
+  "C3c": "planning gap and optimism positive in all settings: holds if the paired CI excludes zero in 100% of the settings for both; partly if >= 75%; else does not hold.",
+  "C4": "(i) the rule satisfies P2 (queue <= C) and P3 in every configuration of both scenarios; (ii) at least one fixed policy violates P2 or P3 somewhere; (iii) P4 of the rule is below P4 of fixed policy (1) in every main-scenario configuration with load >= 1.0. holds = all three; partly = (i) and one other, or (i) alone; else does not hold."
+ },
+ "dataco": {
+  "C1": [
+   "item 0.800 [0.794, 0.805] vs temporal 0.766 [0.758, 0.775] (set B); set A 0.730 vs 0.726",
+   "holds",
+   {
+    "random_B": [
+     0.7999182599478131,
+     0.7943585330766781,
+     0.8053340387306146
+    ],
+    "temporal_B": [
+     0.7659272731743084,
+     0.7579093404282385,
+     0.7745953096322289
+    ],
+    "random_A": [
+     0.7302847488087097,
+     0.7242046721950215,
+     0.7361194795306046
+    ],
+    "temporal_A": [
+     0.7263830596987559,
+     0.7173924835918344,
+     0.734751835119103
+    ]
+   }
+  ],
+  "C2": [
+   "band change 11.2% of orders, review share 35.1% to 35.5% (+0.5 pp), expedite 20.4% to 31.1%; value 64.9k [59.9, 70.2] to 131.1k [124.8, 138.0]",
+   "holds",
+   {
+    "band_change": 0.1116127066773755,
+    "d_review": 0.0046251419392361,
+    "value_raw": 64860.0,
+    "value_cal": 131120.0,
+    "i": true,
+    "ii": true
+   }
+  ],
+  "C3a": [
+   "FIFO significantly worse than no review in 132 of 168 loaded settings (79%); 160 of 224 over all loads",
+   "holds",
+   {
+    "sig": 132,
+    "n": 168,
+    "share": 0.7857142857142857
+   }
+  ],
+  "C3b": [
+   "rule better than FIFO / top-C confident / top-C uncertain with CI above zero in 224 / 224 / 224 of 224 settings; better than no review in 224 of 224",
+   "holds",
+   {
+    "res": {
+     "FIFO": [
+      224,
+      224
+     ],
+     "top-C confident": [
+      224,
+      224
+     ],
+     "top-C uncertain": [
+      224,
+      224
+     ]
+    },
+    "n": 224,
+    "vs_none": 224
+   }
+  ],
+  "C3c": [
+   "planning gap positive (CI above zero) in 224 of 224 settings, optimism in 224 of 224; planning gap 0.10k to 13.31k, optimism 1.70k to 18.31k",
+   "holds",
+   {
+    "gap": 224,
+    "opt": 224,
+    "n": 224
+   }
+  ],
+  "C4": [
+   "rule satisfies P2 and P3 in all configs of both scenarios: True; fixed/ICIES-type policies violate P2 or P3 in some config: True; P4 (auto) rule 1.3--17.5% vs fixed (1) 30.9--75.9% vs policy (2) 0.8--38.3%; rule below policy (1) in all loaded configs: True; P4 in the no-action scenario: rule 0.0--0.0% vs fixed (1) 0.0--0.5% vs policy (2) 3.7--32.9%",
+   "holds",
+   {
+    "rule_ok": true,
+    "others_violate": true,
+    "p4_ok": true
+   }
+  ]
+ },
+ "olist": {
+  "C1": [
+   "order 0.783 [0.770, 0.795] vs temporal 0.677 [0.658, 0.694] (set B); set A 0.699 vs 0.614",
+   "holds",
+   {
+    "random_B": [
+     0.7828306345412062,
+     0.7696941421400051,
+     0.7952037160106356
+    ],
+    "temporal_B": [
+     0.6767854353985855,
+     0.6582208960651256,
+     0.6941126817915306
+    ],
+    "random_A": [
+     0.6993920515065712,
+     0.6853133027038569,
+     0.7138742622042463
+    ],
+    "temporal_A": [
+     0.6143216508843112,
+     0.5940419543734022,
+     0.6337362345810709
+    ]
+   }
+  ],
+  "C2": [
+   "band change 92.7% of orders, review share 95.8% to 19.1% (-76.7 pp), expedite 79.7% to 3.1%; value -161.5k [-171.8, -150.3] to -35.3k [-40.3, -29.9]",
+   "partly",
+   {
+    "band_change": 0.9271794340209392,
+    "d_review": -0.7671296776199855,
+    "value_raw": -161470.0,
+    "value_cal": -35340.0,
+    "i": false,
+    "ii": true
+   }
+  ],
+  "C3a": [
+   "FIFO significantly worse than no review in 0 of 168 loaded settings (0%); 0 of 224 over all loads",
+   "does not hold",
+   {
+    "sig": 0,
+    "n": 168,
+    "share": 0.0
+   }
+  ],
+  "C3b": [
+   "rule better than FIFO / top-C confident / top-C uncertain with CI above zero in 68 / 0 / 90 of 224 settings; better than no review in 224 of 224",
+   "does not hold",
+   {
+    "res": {
+     "FIFO": [
+      68,
+      200
+     ],
+     "top-C confident": [
+      0,
+      0
+     ],
+     "top-C uncertain": [
+      90,
+      209
+     ]
+    },
+    "n": 224,
+    "vs_none": 224
+   }
+  ],
+  "C3c": [
+   "planning gap positive (CI above zero) in 0 of 224 settings, optimism in 224 of 224; planning gap -0.01k to 0.00k, optimism 0.03k to 5.36k",
+   "does not hold",
+   {
+    "gap": 0,
+    "opt": 224,
+    "n": 224
+   }
+  ],
+  "C4": [
+   "rule satisfies P2 and P3 in all configs of both scenarios: True; fixed/ICIES-type policies violate P2 or P3 in some config: True; P4 (auto) rule 0.0--0.0% vs fixed (1) 0.0--0.0% vs policy (2) 0.0--0.0%; rule below policy (1) in all loaded configs: False; P4 in the no-action scenario: rule 13.4--42.4% vs fixed (1) 67.5--77.3% vs policy (2) 71.4--87.1%",
+   "partly",
+   {
+    "rule_ok": true,
+    "others_violate": true,
+    "p4_ok": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "cost_derived": {
+    "low": 0.125,
+    "high": 0.25
+  },
+  "review_share_sensitivity": {
+    "low": 0.0779,
+    "high": 0.1558,
+    "review_share_on_calibration_part": 0.3500570125427594,
+    "source": "lgbm_balanced, set A, temporal, prior_shift, calibration part"
+  },
+  "reference_0.50_0.75": {
+    "low": 0.5,
+    "high": 0.75
+  }
+}

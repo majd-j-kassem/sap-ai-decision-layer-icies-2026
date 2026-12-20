@@ -1,0 +1,30 @@
+column,known_at_order_time,role,reason,feature_kind,in_feature_set_A,in_feature_set_B
+order_id,yes,identifier,order key (also the grouping key of the splits and bootstraps),,False,False
+order_purchase_timestamp,yes,date_source,purchase time; enters only through the derived weekday,,False,False
+late,no,target,delivered-to-customer date later than the estimated-delivery date,,False,False
+order_status,no,outcome,status after the purchase; only delivered orders are kept,,False,False
+order_approved_at,no,outcome,payment approval time,,False,False
+order_delivered_carrier_date,no,outcome,carrier hand-over date,,False,False
+order_delivered_customer_date,no,outcome,delivery date; the target is derived from it,,False,False
+order_estimated_delivery_date,yes,date_source,promised date fixed at purchase; enters only through promised_days,,False,False
+review_score,no,outcome,customer review written after delivery,,False,False
+customer_unique_id,yes,identifier,customer identifier; would let models memorise customers,,False,False
+customer_id,yes,identifier,per-order customer key,,False,False
+promised_days,yes,feature,estimated delivery date minus purchase time,num,True,True
+purchase_weekday,yes,feature,weekday of the purchase timestamp,cat,False,True
+purchase_month,yes,feature,month of the purchase timestamp,cat,False,True
+purchase_hour,yes,feature,hour of the purchase timestamp,cat,False,True
+customer_state,yes,feature,delivery destination state,cat,True,True
+seller_state,yes,feature,state of the main seller (highest item value in the order),cat,False,True
+same_state,yes,feature,customer state equals main seller state,cat,False,True
+n_items,yes,feature,number of items in the order,num,False,True
+n_sellers,yes,feature,number of distinct sellers,num,False,True
+n_products,yes,feature,number of distinct products,num,False,True
+total_price,yes,feature,sum of item prices,num,True,True
+total_freight,yes,feature,sum of freight values,num,True,True
+freight_ratio,yes,feature,total freight divided by total price,num,False,True
+total_weight,yes,feature,sum of product weights (g),num,False,True
+total_volume,yes,feature,sum of product volumes (cm3),num,False,True
+main_category,yes,feature,category of the highest-priced item,cat,True,True
+payment_type,yes,feature,payment type with the largest value,cat,False,True
+n_installments,yes,feature,maximum number of instalments chosen at checkout,num,False,True
