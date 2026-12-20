@@ -77,3 +77,10 @@ Licence CC BY-NC-SA 4.0. Downloaded manually by the author (zip `olist_archive.z
 | `product_category_name_translation.csv` | 2,613 | `a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278` |
 
 Used by the loader: orders, order items, products, customers, sellers, payments, reviews (only to list `review_score` as an excluded outcome column) and the category translation. The geolocation file is not used.
+
+## BPI Challenge 2019 (task 9, feasibility only)
+
+- Source: van Dongen, B.F. (2019), BPI Challenge 2019, 4TU.ResearchData, https://doi.org/10.4121/uuid:d06aff4b-79f0-45e6-8ec8-e19730c248f1 (4TU article 12715853), licence CC BY 4.0.
+- Downloaded file: `extension/data/bpic2019/BPI_Challenge_2019.xes` (git-ignored), from https://data.4tu.nl/file/35ed7122-966a-484e-a0e1-749b64e3366d/864493d1-3a58-47f6-ad6f-27f95f995828
+- Size: 728,558,522 bytes. SHA-256: `af63bc687fc4152f2123b05c3af7772b37ef3fce2d3f67f812666c9e356baae7`. MD5: `4eb909242351193a61e1c15b9c3cc814` (matches the 4TU metadata).
+- Derived (git-ignored): `events.csv.gz` (1,595,923 events) and `cases.csv.gz` (251,734 cases), written by `extension/bpic2019_feasibility/loader.py`.
