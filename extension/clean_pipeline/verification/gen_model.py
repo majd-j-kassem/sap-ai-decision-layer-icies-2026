@@ -12,7 +12,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-POLICY_KEYS = {"fixed": "fixed_0.50_0.75", "icies": "icies_0.30_0.70", "vor": "value_of_review_on_0.50_0.75"}
+POLICY_KEYS = {"fixed": "fixed_0.50_0.75", "icies": "icies_0.30_0.70", "vor": "value_of_review_on_0.50_0.75", "vorr": "value_of_review_on_0.50_0.75"}   # vorr = robust rule, same class table as vor
+DELTA = 50                         # milli: half-width of the accuracy interval of the robust rule (0.05)
 REVIEWERS = {"ref": (0.95, 0.70, 0.10), "worst": (0.95, 0.60, 0.20)}
 LOWACC = 800                       # milli: "effective accuracy below 0.8"
 
@@ -21,14 +22,15 @@ LOWACC = 800                       # milli: "effective accuracy below 0.8"
 class Config:
     model: str = "lgbm_balanced"
     fs: str = "A"
-    policy: str = "vor"            # fixed | icies | vor
+    policy: str = "vor"            # fixed | icies | vor | vorr (robust value-of-review rule)
     load: float = 1.0              # load target (selects C)
     reviewer: str = "ref"          # ref | worst
     mode: str = "auto"             # auto (band action) | unreviewed (no action)
     medium_action: str = "band"
+    oneday: bool = False           # SMC runs simulate ONE day drawn from the arrival table (for per-day probabilities, property P4prime)
 
     def tag(self):
-        return f"{self.model}_{self.fs}_{self.policy}_L{self.load}_{self.reviewer}_{self.mode}"
+        return f"{self.model}_{self.fs}_{self.policy}_L{self.load}_{self.reviewer}_{self.mode}" + ("_oneday" if self.oneday else "")
 
 
 def load_policy(ver, cfg):
@@ -65,7 +67,7 @@ def declarations(P, cfg, smc):
           f"const int DAYS = {DAYS};", f"const int NC = {NC};", f"const int C = {P['C']};      // review capacity per day (orders)",
           "const int RT = 2;           // time units per review", "const int DL = RT * C + 1;  // day length: at most C reviews fit",
           f"const int CI = {P['CI']};", f"const int A0 = {P['A0']};  const int AMIN = {P['AMIN']};  const int KK = {P['KK']};   // accuracy in milli",
-          f"const int LOWACC = {LOWACC};", f"const bool AUTO = {'true' if P['auto'] else 'false'};   // over-capacity orders get their band action",
+          f"const int LOWACC = {LOWACC};", f"const int DELTA = {DELTA};", f"const bool ROBUST = {'true' if cfg.policy == 'vorr' else 'false'};", f"const int RUNDAYS = {1 if cfg.oneday else DAYS};", f"const bool AUTO = {'true' if P['auto'] else 'false'};   // over-capacity orders get their band action",
           f"const int GC[NC] = {_arr(P['GC'])};     // gain of an intervention on a late order of the class",
           f"const int PM[NC] = {_arr(P['PM'])};     // mean calibrated p of the class (milli)",
           f"const int DEF[NC] = {_arr(P['DEF'])};   // default action without review (1 = intervene)",
@@ -86,10 +88,12 @@ def declarations(P, cfg, smc):
               "  for (c = 0; c < NC; c++) { Lt[c] = binom(CNT[i][c], LR[c]); Ot[c] = CNT[i][c] - Lt[c]; val_norev += DEF[c] * (Lt[c] * GC[c] - Ot[c] * CI); }"]
     L += ["}",
           "void routeFIFO() { qlen = q; rq = q; overflow = (qlen > C) ? qlen - C : 0; }",
+          "big VAL(int a, int c) { return a * PM[c] * GC[c] - (1000 - a) * (1000 - PM[c]) * CI - DEF[c] * 1000 * (PM[c] * GC[c] - (1000 - PM[c]) * CI); }",
           "void routeVOR() {",
           "  int c; int j; int best; big bv; int left = C; big V[NC]; int m;",
           "  int cnt = 0;",
-          "  for (c = 0; c < NC; c++) { V[c] = acc * PM[c] * GC[c] - (1000 - acc) * (1000 - PM[c]) * CI - DEF[c] * 1000 * (PM[c] * GC[c] - (1000 - PM[c]) * CI); }",
+          "  for (c = 0; c < NC; c++) { V[c] = VAL(acc, c); }",
+          "  if (ROBUST) { for (c = 0; c < NC; c++) { if (VAL(acc - DELTA, c) <= 0 || VAL(acc + DELTA, c) <= 0) V[c] = -1; } }",
           "  for (j = 0; j < NC; j++) {", "    best = -1; bv = 0;",
           "    for (c = 0; c < NC; c++) { if (V[c] > bv && plan[c] == 0 && CNT_today[c] > 0) { best = c; bv = V[c]; } }",
           "    if (best >= 0 && left > 0) {", "      m = CNT_today[best] < left ? CNT_today[best] : left;", "      plan[best] = m; left -= m; cnt += m; V[best] = -1;", "    }", "  }",
@@ -119,7 +123,7 @@ def declarations(P, cfg, smc):
         L += ["void reviewStep() { int c; int pick = -1; if (POLICY_VOR) { for (c = 0; c < NC; c++) { if (pick < 0 && plan[c] > 0) pick = c; } if (pick >= 0) plan[pick]--; } rq--; reviews_today++; }",
               "void endDay() { undecided = AUTO ? 0 : rq; }"]
     # POLICY_VOR flag
-    L.insert(1, f"const bool POLICY_VOR = {'true' if cfg.policy == 'vor' else 'false'};")
+    L.insert(1, f"const bool POLICY_VOR = {'true' if cfg.policy in ('vor', 'vorr') else 'false'};")
     return "\n".join(L)
 
 
@@ -129,15 +133,14 @@ def _loc(i, name, x, y, extra=""):
 
 def router(name, route_call, smc):
     inv = '<label kind="invariant" x="0" y="0">t &lt;= DL</label>'
-    fin_guard = "day == DAYS - 1" if smc else "false"
     loc = [_loc(0, "NewDay", 0, 0, "<committed/>"), _loc(1, "InDay", 150, 0, inv), _loc(2, "EOD", 300, 0, "<committed/>")]
     if smc: loc.append(_loc(3, "Finished", 450, 0))
     tr = [f'<transition><source ref="id0"/><target ref="id1"/><label kind="select">i : int[0,DAYS-1]</label>'
           f'<label kind="synchronisation">go!</label><label kind="assignment">startDay(i), {route_call}, t = 0</label></transition>',
           '<transition><source ref="id1"/><target ref="id2"/><label kind="guard">t == DL</label><label kind="synchronisation">eod!</label><label kind="assignment">endDay()</label></transition>']
     if smc:
-        tr.append('<transition><source ref="id2"/><target ref="id0"/><label kind="guard">day &lt; DAYS</label></transition>')
-        tr.append('<transition><source ref="id2"/><target ref="id3"/><label kind="guard">day &gt;= DAYS</label></transition>')
+        tr.append('<transition><source ref="id2"/><target ref="id0"/><label kind="guard">day &lt; RUNDAYS</label></transition>')
+        tr.append('<transition><source ref="id2"/><target ref="id3"/><label kind="guard">day &gt;= RUNDAYS</label></transition>')
     else:
         tr.append('<transition><source ref="id2"/><target ref="id0"/></transition>')
     return f'<template><name>{name}</name>\n' + "\n".join(loc) + '\n<init ref="id0"/>\n' + "\n".join(tr) + "\n</template>"
@@ -159,7 +162,7 @@ def reviewer_template():
 def build(ver, cfg, smc=True):
     P = params(ver, cfg)
     decl = declarations(P, cfg, smc) + "\nbroadcast chan go;\nbroadcast chan eod;"
-    sysline = {"fixed": "Router_fixed", "icies": "Router_icies", "vor": "Router_vor"}[cfg.policy]
+    sysline = {"fixed": "Router_fixed", "icies": "Router_icies", "vor": "Router_vor", "vorr": "Router_vor"}[cfg.policy]
     xml = ["<?xml version='1.0' encoding='utf-8'?>",
            "<!DOCTYPE nta PUBLIC '-//Uppaal Team//DTD Flat System 1.1//EN' 'http://www.it.uu.se/research/group/darts/uppaal/flat-1_2.dtd'>",
            "<nta>", "<declaration>" + escape(decl) + "</declaration>",
