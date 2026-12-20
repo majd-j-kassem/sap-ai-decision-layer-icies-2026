@@ -1,7 +1,7 @@
 \begin{table}[t]
 \centering
 \footnotesize
-\caption{Share of the escalated orders that the value of review rule sends to review, by load (reference reviewer; range over the whole reviewer grid).}
+\caption{Share of the escalated orders that the value of review rule sends to review, by load (reference reviewer; mean over LightGBM plain and class-weighted, feature sets A and B; range over the whole reviewer grid).}
 \label{tab:h2h-share}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{llrrrrr}
@@ -19,4 +19,5 @@ Olist & 0.5 & 47 & 23.4 & 22.4 & 91.7 & 82.5--96.2 \\
  & 2 & 12 & 23.4 & 9.4 & 36.3 & 23.4--40.7 \\
 \bottomrule
 \end{tabular}}
+\par\smallskip\parbox{0.95\linewidth}{\footnotesize\emph{Note.} Reference reviewer. Capacity, escalated orders, reviews per day and shares are means over four model cells: LightGBM without calibration and class-weighted LightGBM with the prior-shift correction, each with feature sets A and B; the range is over the whole reviewer grid. Table~\ref{tab:strategies} reports class-weighted LightGBM with feature set A only, so its reviews per day differ (DataCo, load 0.5: 12.3 there against 13.9 here; feature set B gives 15.6).}
 \end{table}

@@ -8,7 +8,7 @@ sys.path.insert(0, str(HERE.parent / "paper")); sys.path.insert(0, str(HERE.pare
 import gen_tables as G
 from src import data as D
 
-RES = HERE / "results"; TAB = HERE / "tables"; TAB.mkdir(exist_ok=True); G.TAB = TAB
+ROOT_DC = HERE.parent / "clean_pipeline"; RES = HERE / "results"; TAB = HERE / "tables"; TAB.mkdir(exist_ok=True); G.TAB = TAB
 CFG = D.load_config(str(HERE / "config.generated.yaml")); T3C = CFG["task3"]; REF = CFG["task2"]["reviewer"]["reference"]
 REF_SET = f"acc0={REF['acc_0']}|min={REF['acc_min']}|k={REF['k']}"; MAINCAL = T3C["main_calibration"]; FX = T3C["thresholds"]["fixed"]; IC = T3C["thresholds"]["icies"]
 MODELS = G.MODELS; METH = G.METH; ci, pc, k = G.ci, G.pc, G.k
@@ -143,8 +143,15 @@ def t_h2h():
         for ld in sorted(S.load_target.unique()):
             x = S[(S.dataset == ds) & (S.load_target == ld)].iloc[0]
             rows.append([names[ds] if ld == S.load_target.min() else "", f"{ld:g}", f"{x.capacity_C:.0f}", f"{x.escalated_per_day:.1f}", f"{x.reviews_per_day_reference:.1f}", f"{100 * x.share_reference:.1f}", f"{100 * x.share_min:.1f}--{100 * x.share_max:.1f}"])
-    G.table("T_h2h_share", "Share of the escalated orders that the value of review rule sends to review, by load (reference reviewer; range over the whole reviewer grid).", "tab:h2h-share",
-            ["Dataset", "Load", "Capacity $C$", "Escalated per day", "Reviews per day", "Share reviewed (\\%)", "Range over grid (\\%)"], rows, "llrrrrr", group_breaks=(4,))
+    T0 = pd.read_csv(ROOT_DC / "results/task3/partT3_results.csv.gz"); MAINC = {"lgbm_plain": "none", "lgbm_balanced": "prior_shift"}
+    r0 = T0[(T0.thresholds == "fixed") & (T0.load_def == "backlog") & (T0["mode"] == "auto") & (T0.medium_action == "band") & (T0.cost_variant == "existing") & (T0.strategy == "vor") & (T0.load_target == 0.5)
+            & (T0.setting == "acc0=0.95|min=0.7|k=0.1") & T0.model.isin(list(MAINC))]
+    r0 = r0[[MAINC[m] == c for m, c in zip(r0.model, r0.calibration)]]
+    a_cw = r0[(r0.model == "lgbm_balanced") & (r0.feature_set == "A")].reviews_per_day.mean(); b_cw = r0[(r0.model == "lgbm_balanced") & (r0.feature_set == "B")].reviews_per_day.mean(); mean4 = r0.reviews_per_day.mean()
+    note = ("Reference reviewer. Capacity, escalated orders, reviews per day and shares are means over four model cells: LightGBM without calibration and class-weighted LightGBM with the prior-shift correction, each with feature sets A and B; the range is over the whole reviewer grid. "
+            f"Table~\\ref{{tab:strategies}} reports class-weighted LightGBM with feature set A only, so its reviews per day differ (DataCo, load 0.5: {a_cw:.1f} there against {mean4:.1f} here; feature set B gives {b_cw:.1f}).")
+    G.table("T_h2h_share", "Share of the escalated orders that the value of review rule sends to review, by load (reference reviewer; mean over LightGBM plain and class-weighted, feature sets A and B; range over the whole reviewer grid).", "tab:h2h-share",
+            ["Dataset", "Load", "Capacity $C$", "Escalated per day", "Reviews per day", "Share reviewed (\\%)", "Range over grid (\\%)"], rows, "llrrrrr", group_breaks=(4,), note=note)
 
 
 def t_sens_rc():

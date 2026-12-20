@@ -1,3 +1,9 @@
+# Number check, sixth pass (new lines in 05_results and 08_declarations)
+
+No mismatch. Shipping-mode rule 0.727 [0.720, 0.735] against LightGBM 0.726 [0.717, 0.735] (temporal, set A) and 0.766 for set B (`tables/T1b.tex`, `tables/T1.tex`); note that the rule's PR-AUC (0.745) is lower than LightGBM's (0.792). Robust rule on Olist at review cost 5: loses to the nominal rule in 138 and to FIFO in 48 of 224 settings (`clean_pipeline_olist/results/robust/h2h_robust.csv`, `tables/T_robust.tex`). Figure 2 (F4) is now item level; its ECE recomputed from the plotted data is 0.0363 (raw) and 0.0069 (prior-shift), equal to Table 4. Table B4 note: DataCo load 0.5, 12.3 (class-weighted, set A, Table 7) against 13.9 (mean of four cells); set B gives 15.6 (generated from `partT3_results.csv.gz`). Citation keys `olist2018` and `vandongen2019` exist in `refs.bib` (36 entries).
+
+---
+
 # Number check, fifth pass (changed lines only: 00_front, 01, 04, 05, 06, 07)
 
 Your text was not edited. All eight points of the fourth pass are resolved; no mismatch remains. Checked: 88 tests = 85 (one pytest process over `clean_pipeline/tests`, `paper/tests`, `clean_pipeline_olist/tests`) + 3 (`bpic2019_feasibility/tests`); planning ranges 3.2k-14.1k and 0.3k-9.3k (`T4.tex`, reference reviewer, set A) and 1.7k-18.3k and 0.1k-13.3k over 224 settings (`GENERALISATION.md`); Olist plain model after prior-shift escalates 0.0%, other corrections 7.9%, 10.4% and 10.4%, all losing money (`T2o.tex`); 0.989 (`q2_models_secondary_proxy.csv`); 18 cost combinations x 2 loads = 36 cells, 27 / 9 / 18 / 12 (`T_sens.csv`); review counts: Olist max 1.64%, DataCo max 4.88%, 10 of 16 within 2% (`T5b.tex`, `T5o_val.tex`); "never lost significantly" (`T_h2h.tex`: 0 significant losses on both datasets).

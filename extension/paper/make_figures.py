@@ -80,6 +80,14 @@ def orders():
     return o, day, nd
 
 
+def items():
+    """Item-level temporal test predictions (the level of Table 4): raw and prior-shift probabilities with the item labels."""
+    df = D.load_raw(CFG); y_all = df[CFG["data"]["target"]].to_numpy(); num, cat = D.feature_lists(CFG, "A")
+    pr = CA.get_predictions(df, CFG, CFG["task3"]["split"], "A", "lgbm_balanced", num, cat)
+    cal = CAL.Calibrator("prior_shift", CFG["calibration"]["platt_clip"], prior=pr["pi"]).fit(pr["p_cal"], y_all[pr["ca"]], pr["ca"])
+    return pd.DataFrame({"p_none": pr["p_te"], "p_prior_shift": cal.transform(pr["p_te"]), "y": y_all[pr["te"]]})
+
+
 def f4(o):
     fig, axs = plt.subplots(1, 2, figsize=(5.2, 2.6), sharey=True)
     for ax, (me, nm) in zip(axs, (("none", "raw"), ("prior_shift", "prior-shift corrected"))):
@@ -108,7 +116,7 @@ def f5(o, day, nd, T):
 def main():
     T = pd.read_csv(CP / "results" / "task3" / "partT3_results.csv.gz")
     f1(); f2(T); f3(T)
-    o, day, nd = orders(); f4(o); f5(o, day, nd, T)
+    o, day, nd = orders(); f4(items()); f5(o, day, nd, T)
     (FIG / "_sources.json").write_text(json.dumps({"F1": ["results/task2/partA_calibration_methods.csv"], "F2": ["results/task3/partT3_results.csv.gz"], "F3": ["results/task3/partT3_results.csv.gz", "results/task3/partT3_capacity.csv"],
                                                     "F4": ["results/cache/temporal_A_lgbm_balanced.npz (cached predictions)"], "F5": ["results/cache/temporal_A_lgbm_balanced.npz", "results/task3/partT3_capacity.csv"]}, indent=2))
     print("wrote", sorted(p.name for p in FIG.glob("*.pdf")))
