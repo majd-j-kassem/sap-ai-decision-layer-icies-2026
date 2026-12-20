@@ -58,3 +58,22 @@ All identical to source HEAD. Timed SLA models for FR-03b (T = 2, 4, 8) and the 
 
 Source path `results/uppaal_results.txt`, last changed in `74e4707` (2026-11-22); identical to source HEAD `969c2a6`.
 Recorded output of the UPPAAL 5.0.0 runs on the author's machine (per the source README) for the models above.
+
+
+### `extension/data/olist/` (Kaggle "Brazilian E-Commerce Public Dataset by Olist", added for `extension/clean_pipeline_olist/`)
+
+Licence CC BY-NC-SA 4.0. Downloaded manually by the author (zip `olist_archive.zip`, file dates 1 Oct 2021) and unpacked here; the folder is git-ignored. Files as used (name, size in bytes, SHA-256):
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `olist_customers_dataset.csv` | 9,033,957 | `983a422239e1712ded753b3bf9ecf47dc73f144d306029dcfa99e70a226883d2` |
+| `olist_geolocation_dataset.csv` | 61,273,883 | `b514f6fc991b9566aeba02aa5d67e2c3630f034b60a0e05aa0d082a3b66d88d6` |
+| `olist_order_items_dataset.csv` | 15,438,671 | `0bc4d068c4fe38cbb01bd90e8746e3c613fe7b4baef75fab7b0e329701c3e279` |
+| `olist_order_payments_dataset.csv` | 5,777,138 | `4f713964f2815dbbaa40b9488268c55aac3627bfce5aa96cf58d1f3616de3cc0` |
+| `olist_order_reviews_dataset.csv` | 14,451,670 | `012b61c7593e34f51fa614efdf802b9c7056ce6aae5307ddb93236e7cfc797d7` |
+| `olist_orders_dataset.csv` | 17,654,914 | `8df58ef3d2d7e9944010f7beecd9b75367f5588ec6e3c91cec19ae3345ef9ecf` |
+| `olist_products_dataset.csv` | 2,379,446 | `3e6569628a17fbc75fd206ee357b59e20364b9afa90f5b6cd5b4d624c58aa9cc` |
+| `olist_sellers_dataset.csv` | 174,703 | `1f643d2b950373b85735e7794b20986f528d7a000432e7c6f9bcbb44d0846a0e` |
+| `product_category_name_translation.csv` | 2,613 | `a81f0d1f27b27e7293f761bc79e3ce8f348ee39c4b3ed3e49bde38f478586278` |
+
+Used by the loader: orders, order items, products, customers, sellers, payments, reviews (only to list `review_score` as an excluded outcome column) and the category translation. The geolocation file is not used.

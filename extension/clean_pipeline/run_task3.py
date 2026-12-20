@@ -72,7 +72,8 @@ def main(argv=None):
     # ---- capacity per source from the RAW fixed policy (as task 2), in ORDERS per day
     cap_rows, Cs = [], {}
     for (mk, fs), s in src.items():
-        qraw = np.bincount(s["day"][assign_band(s["o"]["p_none"].to_numpy(), fx["low"], fx["high"]) >= 1], minlength=s["D"])
+        basis = "p_" + (t3["main_calibration"][mk] if t3.get("capacity_basis", "raw") == "main_calibration" else "none")   # default "raw" = DataCo behaviour; Olist sets main_calibration
+        qraw = np.bincount(s["day"][assign_band(s["o"][basis].to_numpy(), fx["low"], fx["high"]) >= 1], minlength=s["D"])
         for t in loads:
             c_ = int(max(1, round(qraw.mean() / t))); Cs[(mk, fs, t)] = c_
             cap_rows.append({"model": mk, "feature_set": fs, "load_target": t, "capacity_C": c_, "days": s["D"], "orders_per_day": len(s["o"]) / s["D"],

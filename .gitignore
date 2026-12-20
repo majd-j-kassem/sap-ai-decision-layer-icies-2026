@@ -35,3 +35,7 @@ results/*.csv
 # Local Python virtual environment
 venv/
 .mypy_cache/
+extension/data/
+
+extension/clean_pipeline_olist/results/cache/
+extension/clean_pipeline_olist/verification/build/
