@@ -208,7 +208,7 @@ def t_costs():
 def s1():
     F = pd.read_csv(RES / "feature_availability.csv"); SRC["S1"] = ["clean_pipeline/results/feature_availability.csv"]
     yn = lambda v: "yes" if v in (True, "True", "yes") else "no"
-    L = ["\\begin{longtable}{p{3.4cm}cp{1.9cm}p{6.2cm}cc}",
+    L = ["\\footnotesize\\setlength{\\tabcolsep}{4pt}\\begin{longtable}{p{3.7cm}p{1.5cm}p{2.1cm}p{3.8cm}p{0.9cm}p{0.9cm}}",
          "\\caption{Feature availability audit: which columns are known at order time and which are used in feature sets A and B.}\\label{tab:S1}\\\\",
          "\\toprule Column & Known at order time & Role & Reason & Set A & Set B \\\\ \\midrule \\endfirsthead",
          "\\toprule Column & Known at order time & Role & Reason & Set A & Set B \\\\ \\midrule \\endhead", "\\bottomrule \\endfoot"]

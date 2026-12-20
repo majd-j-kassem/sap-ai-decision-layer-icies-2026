@@ -1,4 +1,11 @@
-# Number check of the section files (sections/00_front to 07_conclusion)
+# Number check, second pass (after your corrections to 03_case, 04_method, 05_results)
+
+Result: **no remaining mismatches.** Mismatches 1-8 of the first pass are resolved; 9 (Alashwal AUC 0.7414, publisher abstract) is accepted. New numbers in the corrected text were re-checked: 99.6% (clean pipeline, 0.9961), 13.2% and 12.7% (`cost_icies_reproduction.csv`), 65 tests = 56 + 9 (`pytest --collect-only`), Platt gaps 0.2/0.5 and isotonic/Venn-Abers 3.4 (`T2a`), 7.7--16.4 pp in 8 class-weighted cells and 0--4.4 for the plain model (`partA_calibration_methods.csv`), 1.6--3.7% (`partT3_results.csv.gz`), 0 of 600 FIFO and 75 of 1,200 top-C differences (`RESULTS_TASK2.md`). Sections 00, 01, 02, 06, 07 are unchanged since the first pass.
+
+---
+
+# First pass (kept for the record)
+
 
 Checked against `tables/*.tex` and the result files in `extension/clean_pipeline/results/` and `verification/`. Your text was not edited.
 Line numbers refer to the files in `sections/`. Everything not listed below matches its source.
