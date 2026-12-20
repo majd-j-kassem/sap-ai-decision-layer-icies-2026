@@ -1,0 +1,625 @@
+source,policy,load,C,reviewer,mode,property,detail,verdict,seconds,value,note,lo,hi,runs
+lgbm_balanced:A,fixed,0.5,43,ref,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,150.8,,,,,
+lgbm_balanced:A,fixed,0.5,43,ref,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,150.8,,,,,
+lgbm_balanced:A,fixed,0.5,43,ref,auto,deadlock,A[] not deadlock,holds,150.8,,,,,
+lgbm_balanced:A,fixed,0.5,43,ref,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,150.8,,,,,
+lgbm_balanced:A,fixed,0.5,43,ref,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),150.8,50.0,max orders per day in data = 50; capacity C = 43; overflow beyond C = 7,,,
+lgbm_balanced:A,fixed,0.5,43,ref,auto,SMC,value per day,,150.8,467.70526315789476,,466.0633894736842,469.3471368421053,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,auto,SMC,reviews per day,,150.8,21.804736842105264,,21.743606315789474,21.865867368421053,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,auto,SMC,norev per day,,150.8,459.83508771929826,,458.18536140350875,461.4848140350877,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,auto,SMC,caught per day,,150.8,17.363087719298242,,17.310353684210526,17.415821754385963,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,auto,SMC,unnec per day,,150.8,0.1763157894736842,,0.17268761403508773,0.1799439649122807,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,auto,P4,"P(day with review is worse than the same day without review), per day",,150.8,0.3099122807017544,,0.3059266666666667,0.31389789473684215,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,auto,P4,Pr[<=285 days](<> at least one harmful day),,150.8,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,auto,P5,"P(effective accuracy of a day < 0.8), per day",,150.8,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,170.0,,,,,
+lgbm_balanced:A,fixed,0.5,43,ref,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,170.0,,,,,
+lgbm_balanced:A,fixed,0.5,43,ref,unreviewed,deadlock,A[] not deadlock,holds,170.0,,,,,
+lgbm_balanced:A,fixed,0.5,43,ref,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,170.0,,,,,
+lgbm_balanced:A,fixed,0.5,43,ref,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),170.0,50.0,max orders per day in data = 50; capacity C = 43; overflow beyond C = 7,,,
+lgbm_balanced:A,fixed,0.5,43,ref,unreviewed,SMC,value per day,,170.0,467.3964912280702,,465.79564210526314,468.9973403508772,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,unreviewed,SMC,reviews per day,,170.0,21.798315789473687,,21.742007719298247,21.854623859649124,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,unreviewed,SMC,norev per day,,170.0,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,unreviewed,SMC,caught per day,,170.0,17.321263157894737,,17.270185263157895,17.37234105263158,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,unreviewed,SMC,unnec per day,,170.0,0.17698245614035088,,0.17351883859649123,0.1804460736842105,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,170.0,0.00015789473684210527,,4.5003157894736845e-05,0.0002707863157894737,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,170.0,0.04,,0.0174248,0.077292,200.0
+lgbm_balanced:A,fixed,0.5,43,ref,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,170.0,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,158.4,,,,,
+lgbm_balanced:A,fixed,0.5,43,worst,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,158.4,,,,,
+lgbm_balanced:A,fixed,0.5,43,worst,auto,deadlock,A[] not deadlock,holds,158.4,,,,,
+lgbm_balanced:A,fixed,0.5,43,worst,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,158.4,,,,,
+lgbm_balanced:A,fixed,0.5,43,worst,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),158.4,50.0,max orders per day in data = 50; capacity C = 43; overflow beyond C = 7,,,
+lgbm_balanced:A,fixed,0.5,43,worst,auto,SMC,value per day,,158.4,468.3157894736842,,466.59352982456136,470.0380491228071,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,auto,SMC,reviews per day,,158.4,21.791122807017544,,21.73159403508772,21.850651578947367,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,auto,SMC,norev per day,,158.4,459.50877192982455,,457.7468561403509,461.2706877192983,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,auto,SMC,caught per day,,158.4,17.384842105263157,,17.333140701754385,17.436543508771933,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,auto,SMC,unnec per day,,158.4,0.17675438596491228,,0.17325696842105265,0.18025180350877193,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,auto,P4,"P(day with review is worse than the same day without review), per day",,158.4,0.309,,0.30536375438596486,0.3126362456140351,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,auto,P4,Pr[<=285 days](<> at least one harmful day),,158.4,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,auto,P5,"P(effective accuracy of a day < 0.8), per day",,158.4,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,163.4,,,,,
+lgbm_balanced:A,fixed,0.5,43,worst,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,163.4,,,,,
+lgbm_balanced:A,fixed,0.5,43,worst,unreviewed,deadlock,A[] not deadlock,holds,163.4,,,,,
+lgbm_balanced:A,fixed,0.5,43,worst,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,163.4,,,,,
+lgbm_balanced:A,fixed,0.5,43,worst,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),163.4,50.0,max orders per day in data = 50; capacity C = 43; overflow beyond C = 7,,,
+lgbm_balanced:A,fixed,0.5,43,worst,unreviewed,SMC,value per day,,163.4,467.75087719298244,,466.1013649122807,469.40038947368424,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,unreviewed,SMC,reviews per day,,163.4,21.79101754385965,,21.737931578947368,21.84410350877193,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,unreviewed,SMC,norev per day,,163.4,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,unreviewed,SMC,caught per day,,163.4,17.36877192982456,,17.318725263157898,17.418818596491228,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,unreviewed,SMC,unnec per day,,163.4,0.17691228070175438,,0.17303701754385967,0.18078754385964912,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,163.4,0.00019298245614035088,,8.116140350877193e-05,0.00030480350877192983,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,163.4,0.075,,0.0425828,0.120684,200.0
+lgbm_balanced:A,fixed,0.5,43,worst,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,163.4,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,150.1,,,,,
+lgbm_balanced:A,fixed,1.0,22,ref,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,150.1,,,,,
+lgbm_balanced:A,fixed,1.0,22,ref,auto,deadlock,A[] not deadlock,holds,150.1,,,,,
+lgbm_balanced:A,fixed,1.0,22,ref,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,150.1,,,,,
+lgbm_balanced:A,fixed,1.0,22,ref,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),150.1,50.0,max orders per day in data = 50; capacity C = 22; overflow beyond C = 28,,,
+lgbm_balanced:A,fixed,1.0,22,ref,auto,SMC,value per day,,150.1,461.0736842105263,,459.5652035087719,462.58216491228063,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,auto,SMC,reviews per day,,150.1,19.207087719298247,,19.17566059649123,19.238514842105264,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,auto,SMC,norev per day,,150.1,460.5649122807018,,458.87663157894735,462.25319298245614,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,auto,SMC,caught per day,,150.1,15.059754385964911,,15.032816280701754,15.086692491228067,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,auto,SMC,unnec per day,,150.1,0.19614035087719298,,0.1922957543859649,0.19998494736842104,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,auto,P4,"P(day with review is worse than the same day without review), per day",,150.1,0.3788947368421053,,0.3747900350877193,0.3829994385964912,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,auto,P4,Pr[<=285 days](<> at least one harmful day),,150.1,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,auto,P5,"P(effective accuracy of a day < 0.8), per day",,150.1,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,158.8,,,,,
+lgbm_balanced:A,fixed,1.0,22,ref,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,158.8,,,,,
+lgbm_balanced:A,fixed,1.0,22,ref,unreviewed,deadlock,A[] not deadlock,holds,158.8,,,,,
+lgbm_balanced:A,fixed,1.0,22,ref,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,158.8,,,,,
+lgbm_balanced:A,fixed,1.0,22,ref,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),158.8,50.0,max orders per day in data = 50; capacity C = 22; overflow beyond C = 28,,,
+lgbm_balanced:A,fixed,1.0,22,ref,unreviewed,SMC,value per day,,158.8,404.7157894736842,,403.6811228070175,405.7504561403509,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,unreviewed,SMC,reviews per day,,158.8,19.180842105263157,,19.15058856140351,19.211095649122807,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,unreviewed,SMC,norev per day,,158.8,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,unreviewed,SMC,caught per day,,158.8,15.036701754385964,,15.008526245614034,15.064877263157895,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,unreviewed,SMC,unnec per day,,158.8,0.19689473684210526,,0.193166350877193,0.20062312280701755,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,158.8,0.0002456140350877193,,0.00012046807017543862,0.00037076,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,158.8,0.07,,0.0387956,0.11466,200.0
+lgbm_balanced:A,fixed,1.0,22,ref,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,158.8,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,76.2,,,,,
+lgbm_balanced:A,fixed,1.0,22,worst,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,76.2,,,,,
+lgbm_balanced:A,fixed,1.0,22,worst,auto,deadlock,A[] not deadlock,holds,76.2,,,,,
+lgbm_balanced:A,fixed,1.0,22,worst,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,76.2,,,,,
+lgbm_balanced:A,fixed,1.0,22,worst,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),76.2,50.0,max orders per day in data = 50; capacity C = 22; overflow beyond C = 28,,,
+lgbm_balanced:A,fixed,1.0,22,worst,auto,SMC,value per day,,76.2,454.7578947368421,,453.2117473684211,456.3040421052632,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,auto,SMC,reviews per day,,76.2,19.191578947368424,,19.161877649122808,19.221280245614036,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,auto,SMC,norev per day,,76.2,460.6736842105263,,458.9542140350877,462.3931543859649,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,auto,SMC,caught per day,,76.2,14.827228070175439,,14.80262347368421,14.851832666666668,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,auto,SMC,unnec per day,,76.2,0.23714035087719296,,0.23313989473684207,0.24114080701754384,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,auto,P4,"P(day with review is worse than the same day without review), per day",,76.2,0.4237719298245614,,0.41979129824561406,0.42775256140350876,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,auto,P4,Pr[<=285 days](<> at least one harmful day),,76.2,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,auto,P5,"P(effective accuracy of a day < 0.8), per day",,76.2,0.013842105263157893,exact from the arrival table: 0.0140,0.012933452631578947,0.01475075789473684,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,88.9,,,,,
+lgbm_balanced:A,fixed,1.0,22,worst,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,88.9,,,,,
+lgbm_balanced:A,fixed,1.0,22,worst,unreviewed,deadlock,A[] not deadlock,holds,88.9,,,,,
+lgbm_balanced:A,fixed,1.0,22,worst,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,88.9,,,,,
+lgbm_balanced:A,fixed,1.0,22,worst,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),88.9,50.0,max orders per day in data = 50; capacity C = 22; overflow beyond C = 28,,,
+lgbm_balanced:A,fixed,1.0,22,worst,unreviewed,SMC,value per day,,88.9,397.7157894736842,,396.6664526315789,398.7651263157895,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,unreviewed,SMC,reviews per day,,88.9,19.193192982456143,,19.164451228070178,19.221934736842105,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,unreviewed,SMC,norev per day,,88.9,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,unreviewed,SMC,caught per day,,88.9,14.840947368421054,,14.812389614035087,14.869505122807018,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,unreviewed,SMC,unnec per day,,88.9,0.23780701754385966,,0.23358729824561406,0.24202673684210527,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,88.9,0.00029824561403508774,,0.00014487578947368422,0.00045161543859649126,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,88.9,0.04,,0.0174248,0.077292,200.0
+lgbm_balanced:A,fixed,1.0,22,worst,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,88.9,0.014807017543859649,exact from the arrival table: 0.0140,0.013835708771929824,0.015778326315789473,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,63.4,,,,,
+lgbm_balanced:A,fixed,1.5,14,ref,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,63.4,,,,,
+lgbm_balanced:A,fixed,1.5,14,ref,auto,deadlock,A[] not deadlock,holds,63.4,,,,,
+lgbm_balanced:A,fixed,1.5,14,ref,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,63.4,,,,,
+lgbm_balanced:A,fixed,1.5,14,ref,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),63.4,50.0,max orders per day in data = 50; capacity C = 14; overflow beyond C = 36,,,
+lgbm_balanced:A,fixed,1.5,14,ref,auto,SMC,value per day,,63.4,446.3754385964912,,444.83440701754387,447.91647017543863,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,auto,SMC,reviews per day,,63.4,13.729263157894737,,13.721506561403508,13.737019754385965,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,auto,SMC,norev per day,,63.4,459.87368421052633,,458.07498947368424,461.67237894736843,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,auto,SMC,caught per day,,63.4,10.24242105263158,,10.227505298245614,10.257336807017545,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,auto,SMC,unnec per day,,63.4,0.24001754385964913,,0.2359202807017544,0.24411480701754387,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,auto,P4,"P(day with review is worse than the same day without review), per day",,63.4,0.5343333333333333,,0.5300889122807017,0.538577754385965,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,auto,P4,Pr[<=285 days](<> at least one harmful day),,63.4,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,auto,P5,"P(effective accuracy of a day < 0.8), per day",,63.4,0.031315789473684214,exact from the arrival table: 0.0316,0.029872449122807017,0.03275912982456141,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,73.6,,,,,
+lgbm_balanced:A,fixed,1.5,14,ref,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,73.6,,,,,
+lgbm_balanced:A,fixed,1.5,14,ref,unreviewed,deadlock,A[] not deadlock,holds,73.6,,,,,
+lgbm_balanced:A,fixed,1.5,14,ref,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,73.6,,,,,
+lgbm_balanced:A,fixed,1.5,14,ref,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),73.6,50.0,max orders per day in data = 50; capacity C = 14; overflow beyond C = 36,,,
+lgbm_balanced:A,fixed,1.5,14,ref,unreviewed,SMC,value per day,,73.6,272.059298245614,,271.386550877193,272.73204561403503,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,unreviewed,SMC,reviews per day,,73.6,13.733894736842105,,13.72545694736842,13.742332526315788,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,unreviewed,SMC,norev per day,,73.6,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,unreviewed,SMC,caught per day,,73.6,10.233228070175437,,10.218930105263157,10.247526035087718,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,unreviewed,SMC,unnec per day,,73.6,0.24110526315789474,,0.23701849122807017,0.24519203508771933,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,73.6,0.0012982456140350877,,0.0009986477192982456,0.0015978435087719298,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,73.6,0.305,,0.24201943702359116,0.3738678045337703,200.0
+lgbm_balanced:A,fixed,1.5,14,ref,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,73.6,0.030877192982456142,exact from the arrival table: 0.0316,0.029458171929824566,0.03229621403508772,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,62.9,,,,,
+lgbm_balanced:A,fixed,1.5,14,worst,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,62.9,,,,,
+lgbm_balanced:A,fixed,1.5,14,worst,auto,deadlock,A[] not deadlock,holds,62.9,,,,,
+lgbm_balanced:A,fixed,1.5,14,worst,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,62.9,,,,,
+lgbm_balanced:A,fixed,1.5,14,worst,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),62.9,50.0,max orders per day in data = 50; capacity C = 14; overflow beyond C = 36,,,
+lgbm_balanced:A,fixed,1.5,14,worst,auto,SMC,value per day,,62.9,426.4,,424.9924701754386,427.80752982456136,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,auto,SMC,reviews per day,,62.9,13.728456140350877,,13.720961859649123,13.735950421052632,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,auto,SMC,norev per day,,62.9,460.7543859649123,,459.14846666666665,462.3603052631579,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,auto,SMC,caught per day,,62.9,9.56136842105263,,9.544378596491228,9.578358245614034,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,auto,SMC,unnec per day,,62.9,0.3682456140350877,,0.3634904912280702,0.3730007368421053,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,auto,P4,"P(day with review is worse than the same day without review), per day",,62.9,0.6594035087719299,,0.6550557192982456,0.6637512982456141,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,auto,P4,Pr[<=285 days](<> at least one harmful day),,62.9,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,auto,P5,"P(effective accuracy of a day < 0.8), per day",,62.9,0.3212456140350877,exact from the arrival table: 0.3193,0.3172967719298246,0.3251944561403509,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,72.5,,,,,
+lgbm_balanced:A,fixed,1.5,14,worst,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,72.5,,,,,
+lgbm_balanced:A,fixed,1.5,14,worst,unreviewed,deadlock,A[] not deadlock,holds,72.5,,,,,
+lgbm_balanced:A,fixed,1.5,14,worst,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,72.5,,,,,
+lgbm_balanced:A,fixed,1.5,14,worst,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),72.5,50.0,max orders per day in data = 50; capacity C = 14; overflow beyond C = 36,,,
+lgbm_balanced:A,fixed,1.5,14,worst,unreviewed,SMC,value per day,,72.5,252.54105263157894,,251.88022105263158,253.20188421052632,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,unreviewed,SMC,reviews per day,,72.5,13.735719298245613,,13.727324175438596,13.74411442105263,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,unreviewed,SMC,norev per day,,72.5,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,unreviewed,SMC,caught per day,,72.5,9.565754385964912,,9.549032315789473,9.58247645614035,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,unreviewed,SMC,unnec per day,,72.5,0.36936842105263157,,0.3638414385964912,0.37489540350877193,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,72.5,0.0017894736842105263,,0.001464159649122807,0.002114787719298246,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,72.5,0.425,,0.35556117725870545,0.49669586816519024,200.0
+lgbm_balanced:A,fixed,1.5,14,worst,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,72.5,0.31801754385964914,exact from the arrival table: 0.3193,0.31404908771929824,0.32198600000000005,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,60.6,,,,,
+lgbm_balanced:A,fixed,2.0,11,ref,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,60.6,,,,,
+lgbm_balanced:A,fixed,2.0,11,ref,auto,deadlock,A[] not deadlock,holds,60.6,,,,,
+lgbm_balanced:A,fixed,2.0,11,ref,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,60.6,,,,,
+lgbm_balanced:A,fixed,2.0,11,ref,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),60.6,50.0,max orders per day in data = 50; capacity C = 11; overflow beyond C = 39,,,
+lgbm_balanced:A,fixed,2.0,11,ref,auto,SMC,value per day,,60.6,438.18947368421055,,436.56836140350873,439.8105859649123,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,auto,SMC,reviews per day,,60.6,10.934315789473684,,10.931166592982457,10.937464985964912,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,auto,SMC,norev per day,,60.6,461.0912280701754,,459.5188736842105,462.6635824561404,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,auto,SMC,caught per day,,60.6,7.796596491228071,,7.7845448771929835,7.808648105263159,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,auto,SMC,unnec per day,,60.6,0.2621578947368421,,0.25771003508771934,0.2666057543859649,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,auto,P4,"P(day with review is worse than the same day without review), per day",,60.6,0.6179824561403509,,0.6137364561403509,0.6222284561403508,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,auto,P4,Pr[<=285 days](<> at least one harmful day),,60.6,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,auto,P5,"P(effective accuracy of a day < 0.8), per day",,60.6,0.1901578947368421,exact from the arrival table: 0.1895,0.18677081052631578,0.1935449789473684,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,66.2,,,,,
+lgbm_balanced:A,fixed,2.0,11,ref,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,66.2,,,,,
+lgbm_balanced:A,fixed,2.0,11,ref,unreviewed,deadlock,A[] not deadlock,holds,66.2,,,,,
+lgbm_balanced:A,fixed,2.0,11,ref,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,66.2,,,,,
+lgbm_balanced:A,fixed,2.0,11,ref,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),66.2,50.0,max orders per day in data = 50; capacity C = 11; overflow beyond C = 39,,,
+lgbm_balanced:A,fixed,2.0,11,ref,unreviewed,SMC,value per day,,66.2,206.79684210526315,,206.26039298245612,207.33329122807018,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,unreviewed,SMC,reviews per day,,66.2,10.936736842105262,,10.933912859649123,10.939560824561402,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,unreviewed,SMC,norev per day,,66.2,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,unreviewed,SMC,caught per day,,66.2,7.7814035087719295,,7.768426245614035,7.7943807719298235,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,unreviewed,SMC,unnec per day,,66.2,0.25903508771929823,,0.2548085263157895,0.26326164912280703,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,66.2,0.0028596491228070173,,0.0024099052631578947,0.0033093929824561403,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,66.2,0.555,,0.48324631119257366,0.6250989052814899,200.0
+lgbm_balanced:A,fixed,2.0,11,ref,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,66.2,0.19231578947368422,exact from the arrival table: 0.1895,0.1890691649122807,0.19556241403508773,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,61.3,,,,,
+lgbm_balanced:A,fixed,2.0,11,worst,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,61.3,,,,,
+lgbm_balanced:A,fixed,2.0,11,worst,auto,deadlock,A[] not deadlock,holds,61.3,,,,,
+lgbm_balanced:A,fixed,2.0,11,worst,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,61.3,,,,,
+lgbm_balanced:A,fixed,2.0,11,worst,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),61.3,50.0,max orders per day in data = 50; capacity C = 11; overflow beyond C = 39,,,
+lgbm_balanced:A,fixed,2.0,11,worst,auto,SMC,value per day,,61.3,413.81052631578945,,412.5030315789474,415.11802105263155,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,auto,SMC,reviews per day,,61.3,10.936947368421054,,10.934064985964913,10.939829750877195,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,auto,SMC,norev per day,,61.3,459.2035087719298,,457.5904771929824,460.81654035087723,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,auto,SMC,caught per day,,61.3,6.955543859649122,,6.94094649122807,6.970141228070175,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,auto,SMC,unnec per day,,61.3,0.42280701754385963,,0.4172221754385965,0.4283918596491228,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,auto,P4,"P(day with review is worse than the same day without review), per day",,61.3,0.7594736842105263,,0.756116547368421,0.7628308210526316,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,auto,P4,Pr[<=285 days](<> at least one harmful day),,61.3,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,auto,P5,"P(effective accuracy of a day < 0.8), per day",,61.3,0.5796842105263158,exact from the arrival table: 0.5825,0.5753999298245615,0.5839684912280703,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,62.7,,,,,
+lgbm_balanced:A,fixed,2.0,11,worst,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,62.7,,,,,
+lgbm_balanced:A,fixed,2.0,11,worst,unreviewed,deadlock,A[] not deadlock,holds,62.7,,,,,
+lgbm_balanced:A,fixed,2.0,11,worst,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,62.7,,,,,
+lgbm_balanced:A,fixed,2.0,11,worst,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),62.7,50.0,max orders per day in data = 50; capacity C = 11; overflow beyond C = 39,,,
+lgbm_balanced:A,fixed,2.0,11,worst,unreviewed,SMC,value per day,,62.7,182.579649122807,,182.06743157894735,183.09186666666668,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,unreviewed,SMC,reviews per day,,62.7,10.937684210526315,,10.934759652631579,10.94060876842105,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,unreviewed,SMC,norev per day,,62.7,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,unreviewed,SMC,caught per day,,62.7,6.959719298245614,,6.946291719298246,6.973146877192982,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,unreviewed,SMC,unnec per day,,62.7,0.424140350877193,,0.4184756140350877,0.42980508771929826,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,62.7,0.005333333333333333,,0.0046827052631578945,0.005983961403508772,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,62.7,0.75,,0.6840371666701309,0.8083928303774125,200.0
+lgbm_balanced:A,fixed,2.0,11,worst,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,62.7,0.5807017543859649,exact from the arrival table: 0.5825,0.5765810877192983,0.5848224210526315,200.0
+lgbm_balanced:A,icies,0.5,43,ref,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,171.8,,,,,
+lgbm_balanced:A,icies,0.5,43,ref,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,171.8,,,,,
+lgbm_balanced:A,icies,0.5,43,ref,auto,deadlock,A[] not deadlock,holds,171.8,,,,,
+lgbm_balanced:A,icies,0.5,43,ref,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,171.8,,,,,
+lgbm_balanced:A,icies,0.5,43,ref,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),171.8,69.0,max orders per day in data = 69; capacity C = 43; overflow beyond C = 26,,,
+lgbm_balanced:A,icies,0.5,43,ref,auto,SMC,value per day,,171.8,246.48701754385965,,244.81906315789476,248.15497192982457,200.0
+lgbm_balanced:A,icies,0.5,43,ref,auto,SMC,reviews per day,,171.8,42.92666666666667,,42.91645810526316,42.93687522807017,200.0
+lgbm_balanced:A,icies,0.5,43,ref,auto,SMC,norev per day,,171.8,94.4,,92.62718947368421,96.17281052631579,200.0
+lgbm_balanced:A,icies,0.5,43,ref,auto,SMC,caught per day,,171.8,21.37361403508772,,21.342834701754384,21.40439336842105,200.0
+lgbm_balanced:A,icies,0.5,43,ref,auto,SMC,unnec per day,,171.8,1.7817719298245613,,1.7708021754385965,1.7927416842105264,200.0
+lgbm_balanced:A,icies,0.5,43,ref,auto,P4,"P(day with review is worse than the same day without review), per day",,171.8,0.00787719298245614,,0.007058659649122808,0.008695726315789474,200.0
+lgbm_balanced:A,icies,0.5,43,ref,auto,P4,Pr[<=285 days](<> at least one harmful day),,171.8,0.875,,0.8210262499212005,0.9174476581711831,200.0
+lgbm_balanced:A,icies,0.5,43,ref,auto,P5,"P(effective accuracy of a day < 0.8), per day",,171.8,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,icies,0.5,43,ref,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,165.2,,,,,
+lgbm_balanced:A,icies,0.5,43,ref,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,165.2,,,,,
+lgbm_balanced:A,icies,0.5,43,ref,unreviewed,deadlock,A[] not deadlock,holds,165.2,,,,,
+lgbm_balanced:A,icies,0.5,43,ref,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,165.2,,,,,
+lgbm_balanced:A,icies,0.5,43,ref,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),165.2,69.0,max orders per day in data = 69; capacity C = 43; overflow beyond C = 26,,,
+lgbm_balanced:A,icies,0.5,43,ref,unreviewed,SMC,value per day,,165.2,215.62701754385964,,214.42430877192982,216.82972631578946,200.0
+lgbm_balanced:A,icies,0.5,43,ref,unreviewed,SMC,reviews per day,,165.2,42.93543859649123,,42.92601105263158,42.944866140350875,200.0
+lgbm_balanced:A,icies,0.5,43,ref,unreviewed,SMC,norev per day,,165.2,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,icies,0.5,43,ref,unreviewed,SMC,caught per day,,165.2,21.375684210526316,,21.34784305263158,21.40352536842105,200.0
+lgbm_balanced:A,icies,0.5,43,ref,unreviewed,SMC,unnec per day,,165.2,1.799561403508772,,1.7889228421052632,1.8101999649122806,200.0
+lgbm_balanced:A,icies,0.5,43,ref,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,165.2,0.036526315789473685,,0.03495431929824561,0.038098312280701756,200.0
+lgbm_balanced:A,icies,0.5,43,ref,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,165.2,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,0.5,43,ref,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,165.2,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,icies,0.5,43,worst,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,176.8,,,,,
+lgbm_balanced:A,icies,0.5,43,worst,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,176.8,,,,,
+lgbm_balanced:A,icies,0.5,43,worst,auto,deadlock,A[] not deadlock,holds,176.8,,,,,
+lgbm_balanced:A,icies,0.5,43,worst,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,176.8,,,,,
+lgbm_balanced:A,icies,0.5,43,worst,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),176.8,69.0,max orders per day in data = 69; capacity C = 43; overflow beyond C = 26,,,
+lgbm_balanced:A,icies,0.5,43,worst,auto,SMC,value per day,,176.8,225.8775438596491,,224.30376842105264,227.4513192982456,200.0
+lgbm_balanced:A,icies,0.5,43,worst,auto,SMC,reviews per day,,176.8,42.923859649122804,,42.913963157894734,42.93375614035087,200.0
+lgbm_balanced:A,icies,0.5,43,worst,auto,SMC,norev per day,,176.8,93.92947368421054,,92.02838245614035,95.8305649122807,200.0
+lgbm_balanced:A,icies,0.5,43,worst,auto,SMC,caught per day,,176.8,20.386456140350877,,20.35761905263158,20.415293228070176,200.0
+lgbm_balanced:A,icies,0.5,43,worst,auto,SMC,unnec per day,,176.8,2.6030701754385963,,2.5883659999999997,2.617774350877193,200.0
+lgbm_balanced:A,icies,0.5,43,worst,auto,P4,"P(day with review is worse than the same day without review), per day",,176.8,0.027,,0.02572361052631579,0.028276389473684212,200.0
+lgbm_balanced:A,icies,0.5,43,worst,auto,P4,Pr[<=285 days](<> at least one harmful day),,176.8,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,0.5,43,worst,auto,P5,"P(effective accuracy of a day < 0.8), per day",,176.8,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,icies,0.5,43,worst,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,178.2,,,,,
+lgbm_balanced:A,icies,0.5,43,worst,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,178.2,,,,,
+lgbm_balanced:A,icies,0.5,43,worst,unreviewed,deadlock,A[] not deadlock,holds,178.2,,,,,
+lgbm_balanced:A,icies,0.5,43,worst,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,178.2,,,,,
+lgbm_balanced:A,icies,0.5,43,worst,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),178.2,69.0,max orders per day in data = 69; capacity C = 43; overflow beyond C = 26,,,
+lgbm_balanced:A,icies,0.5,43,worst,unreviewed,SMC,value per day,,178.2,196.08701754385967,,194.94079649122807,197.23323859649125,200.0
+lgbm_balanced:A,icies,0.5,43,worst,unreviewed,SMC,reviews per day,,178.2,42.920701754385966,,42.91063498245614,42.93076852631579,200.0
+lgbm_balanced:A,icies,0.5,43,worst,unreviewed,SMC,norev per day,,178.2,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,icies,0.5,43,worst,unreviewed,SMC,caught per day,,178.2,20.36119298245614,,20.327281684210526,20.39510428070175,200.0
+lgbm_balanced:A,icies,0.5,43,worst,unreviewed,SMC,unnec per day,,178.2,2.6082982456140353,,2.594026807017544,2.6225696842105264,200.0
+lgbm_balanced:A,icies,0.5,43,worst,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,178.2,0.05035087719298245,,0.04861415087719298,0.05208760350877193,200.0
+lgbm_balanced:A,icies,0.5,43,worst,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,178.2,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,0.5,43,worst,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,178.2,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,icies,1.0,22,ref,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,97.3,,,,,
+lgbm_balanced:A,icies,1.0,22,ref,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,97.3,,,,,
+lgbm_balanced:A,icies,1.0,22,ref,auto,deadlock,A[] not deadlock,holds,97.3,,,,,
+lgbm_balanced:A,icies,1.0,22,ref,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,97.3,,,,,
+lgbm_balanced:A,icies,1.0,22,ref,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),97.3,69.0,max orders per day in data = 69; capacity C = 22; overflow beyond C = 47,,,
+lgbm_balanced:A,icies,1.0,22,ref,auto,SMC,value per day,,97.3,140.179649122807,,138.62712280701754,141.73217543859647,200.0
+lgbm_balanced:A,icies,1.0,22,ref,auto,SMC,reviews per day,,97.3,22.0,,22.0,22.0,200.0
+lgbm_balanced:A,icies,1.0,22,ref,auto,SMC,norev per day,,97.3,93.73122807017545,,91.58855087719299,95.87390526315791,200.0
+lgbm_balanced:A,icies,1.0,22,ref,auto,SMC,caught per day,,97.3,9.296350877192982,,9.276671929824563,9.316029824561403,200.0
+lgbm_balanced:A,icies,1.0,22,ref,auto,SMC,unnec per day,,97.3,2.263771929824561,,2.2513854035087717,2.276158456140351,200.0
+lgbm_balanced:A,icies,1.0,22,ref,auto,P4,"P(day with review is worse than the same day without review), per day",,97.3,0.15612280701754386,,0.15309051578947366,0.15915509824561405,200.0
+lgbm_balanced:A,icies,1.0,22,ref,auto,P4,Pr[<=285 days](<> at least one harmful day),,97.3,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,1.0,22,ref,auto,P5,"P(effective accuracy of a day < 0.8), per day",,97.3,0.801280701754386,exact from the arrival table: 0.8000,0.798517750877193,0.804043652631579,200.0
+lgbm_balanced:A,icies,1.0,22,ref,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,99.4,,,,,
+lgbm_balanced:A,icies,1.0,22,ref,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,99.4,,,,,
+lgbm_balanced:A,icies,1.0,22,ref,unreviewed,deadlock,A[] not deadlock,holds,99.4,,,,,
+lgbm_balanced:A,icies,1.0,22,ref,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,99.4,,,,,
+lgbm_balanced:A,icies,1.0,22,ref,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),99.4,69.0,max orders per day in data = 69; capacity C = 22; overflow beyond C = 47,,,
+lgbm_balanced:A,icies,1.0,22,ref,unreviewed,SMC,value per day,,99.4,78.69719298245614,,78.01780350877193,79.37658245614035,200.0
+lgbm_balanced:A,icies,1.0,22,ref,unreviewed,SMC,reviews per day,,99.4,22.0,,22.0,22.0,200.0
+lgbm_balanced:A,icies,1.0,22,ref,unreviewed,SMC,norev per day,,99.4,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,icies,1.0,22,ref,unreviewed,SMC,caught per day,,99.4,9.321859649122807,,9.301212842105263,9.34250645614035,200.0
+lgbm_balanced:A,icies,1.0,22,ref,unreviewed,SMC,unnec per day,,99.4,2.2647368421052634,,2.2531311228070177,2.276342561403509,200.0
+lgbm_balanced:A,icies,1.0,22,ref,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,99.4,0.14691228070175438,,0.14381976842105262,0.15000479298245614,200.0
+lgbm_balanced:A,icies,1.0,22,ref,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,99.4,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,1.0,22,ref,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,99.4,0.7987017543859649,exact from the arrival table: 0.8000,0.7955381017543859,0.8018654070175439,200.0
+lgbm_balanced:A,icies,1.0,22,worst,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,134.3,,,,,
+lgbm_balanced:A,icies,1.0,22,worst,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,134.3,,,,,
+lgbm_balanced:A,icies,1.0,22,worst,auto,deadlock,A[] not deadlock,holds,134.3,,,,,
+lgbm_balanced:A,icies,1.0,22,worst,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,134.3,,,,,
+lgbm_balanced:A,icies,1.0,22,worst,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),134.3,69.0,max orders per day in data = 69; capacity C = 22; overflow beyond C = 47,,,
+lgbm_balanced:A,icies,1.0,22,worst,auto,SMC,value per day,,134.3,106.07438596491228,,104.4632701754386,107.68550175438597,200.0
+lgbm_balanced:A,icies,1.0,22,worst,auto,SMC,reviews per day,,134.3,22.0,,22.0,22.0,200.0
+lgbm_balanced:A,icies,1.0,22,worst,auto,SMC,norev per day,,134.3,95.56736842105263,,93.78009122807018,97.35464561403509,200.0
+lgbm_balanced:A,icies,1.0,22,worst,auto,SMC,caught per day,,134.3,7.532842105263159,,7.513221052631579,7.552463157894738,200.0
+lgbm_balanced:A,icies,1.0,22,worst,auto,SMC,unnec per day,,134.3,3.7330175438596496,,3.7194655087719304,3.7465695789473683,200.0
+lgbm_balanced:A,icies,1.0,22,worst,auto,P4,"P(day with review is worse than the same day without review), per day",,134.3,0.36036842105263156,,0.3563858596491228,0.36435098245614034,200.0
+lgbm_balanced:A,icies,1.0,22,worst,auto,P4,Pr[<=285 days](<> at least one harmful day),,134.3,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,1.0,22,worst,auto,P5,"P(effective accuracy of a day < 0.8), per day",,134.3,0.9963859649122808,exact from the arrival table: 0.9965,0.9959157368421054,0.9968561929824562,200.0
+lgbm_balanced:A,icies,1.0,22,worst,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,133.9,,,,,
+lgbm_balanced:A,icies,1.0,22,worst,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,133.9,,,,,
+lgbm_balanced:A,icies,1.0,22,worst,unreviewed,deadlock,A[] not deadlock,holds,133.9,,,,,
+lgbm_balanced:A,icies,1.0,22,worst,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,133.9,,,,,
+lgbm_balanced:A,icies,1.0,22,worst,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),133.9,69.0,max orders per day in data = 69; capacity C = 22; overflow beyond C = 47,,,
+lgbm_balanced:A,icies,1.0,22,worst,unreviewed,SMC,value per day,,133.9,45.327368421052626,,44.681407017543854,45.973329824561404,200.0
+lgbm_balanced:A,icies,1.0,22,worst,unreviewed,SMC,reviews per day,,133.9,22.0,,22.0,22.0,200.0
+lgbm_balanced:A,icies,1.0,22,worst,unreviewed,SMC,norev per day,,133.9,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,icies,1.0,22,worst,unreviewed,SMC,caught per day,,133.9,7.512771929824561,,7.496259298245614,7.529284561403508,200.0
+lgbm_balanced:A,icies,1.0,22,worst,unreviewed,SMC,unnec per day,,133.9,3.722315789473684,,3.7080171929824557,3.736614385964912,200.0
+lgbm_balanced:A,icies,1.0,22,worst,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,133.9,0.26821052631578945,,0.2645500350877193,0.2718710175438596,200.0
+lgbm_balanced:A,icies,1.0,22,worst,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,133.9,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,1.0,22,worst,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,133.9,0.9965087719298246,exact from the arrival table: 0.9965,0.9959978736842106,0.9970196701754386,200.0
+lgbm_balanced:A,icies,1.5,14,ref,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,93.8,,,,,
+lgbm_balanced:A,icies,1.5,14,ref,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,93.8,,,,,
+lgbm_balanced:A,icies,1.5,14,ref,auto,deadlock,A[] not deadlock,holds,93.8,,,,,
+lgbm_balanced:A,icies,1.5,14,ref,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,93.8,,,,,
+lgbm_balanced:A,icies,1.5,14,ref,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),93.8,69.0,max orders per day in data = 69; capacity C = 14; overflow beyond C = 55,,,
+lgbm_balanced:A,icies,1.5,14,ref,auto,SMC,value per day,,93.8,113.0280701754386,,110.99395087719299,115.06218947368421,200.0
+lgbm_balanced:A,icies,1.5,14,ref,auto,SMC,reviews per day,,93.8,14.0,,14.0,14.0,200.0
+lgbm_balanced:A,icies,1.5,14,ref,auto,SMC,norev per day,,93.8,94.74912280701754,,92.71078245614035,96.78746315789473,200.0
+lgbm_balanced:A,icies,1.5,14,ref,auto,SMC,caught per day,,93.8,5.393543859649123,,5.378091263157895,5.408996456140351,200.0
+lgbm_balanced:A,icies,1.5,14,ref,auto,SMC,unnec per day,,93.8,1.8866315789473687,,1.8758285964912282,1.8974345614035089,200.0
+lgbm_balanced:A,icies,1.5,14,ref,auto,P4,"P(day with review is worse than the same day without review), per day",,93.8,0.2667894736842105,,0.2629964210526316,0.27058252631578944,200.0
+lgbm_balanced:A,icies,1.5,14,ref,auto,P4,Pr[<=285 days](<> at least one harmful day),,93.8,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,1.5,14,ref,auto,P5,"P(effective accuracy of a day < 0.8), per day",,93.8,0.9962105263157895,exact from the arrival table: 0.9965,0.9957191578947369,0.9967018947368421,200.0
+lgbm_balanced:A,icies,1.5,14,ref,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,93.2,,,,,
+lgbm_balanced:A,icies,1.5,14,ref,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,93.2,,,,,
+lgbm_balanced:A,icies,1.5,14,ref,unreviewed,deadlock,A[] not deadlock,holds,93.2,,,,,
+lgbm_balanced:A,icies,1.5,14,ref,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,93.2,,,,,
+lgbm_balanced:A,icies,1.5,14,ref,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),93.2,69.0,max orders per day in data = 69; capacity C = 14; overflow beyond C = 55,,,
+lgbm_balanced:A,icies,1.5,14,ref,unreviewed,SMC,value per day,,93.2,39.94877192982456,,39.46630526315789,40.43123859649123,200.0
+lgbm_balanced:A,icies,1.5,14,ref,unreviewed,SMC,reviews per day,,93.2,14.0,,14.0,14.0,200.0
+lgbm_balanced:A,icies,1.5,14,ref,unreviewed,SMC,norev per day,,93.2,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,icies,1.5,14,ref,unreviewed,SMC,caught per day,,93.2,5.390912280701754,,5.374246736842106,5.407577824561403,200.0
+lgbm_balanced:A,icies,1.5,14,ref,unreviewed,SMC,unnec per day,,93.2,1.8816491228070176,,1.870930280701754,1.8923679649122809,200.0
+lgbm_balanced:A,icies,1.5,14,ref,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,93.2,0.23600000000000002,,0.2324338596491228,0.23956614035087723,200.0
+lgbm_balanced:A,icies,1.5,14,ref,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,93.2,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,1.5,14,ref,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,93.2,0.996578947368421,exact from the arrival table: 0.9965,0.9961282421052632,0.9970296526315788,200.0
+lgbm_balanced:A,icies,1.5,14,worst,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,96.1,,,,,
+lgbm_balanced:A,icies,1.5,14,worst,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,96.1,,,,,
+lgbm_balanced:A,icies,1.5,14,worst,auto,deadlock,A[] not deadlock,holds,96.1,,,,,
+lgbm_balanced:A,icies,1.5,14,worst,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,96.1,,,,,
+lgbm_balanced:A,icies,1.5,14,worst,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),96.1,69.0,max orders per day in data = 69; capacity C = 14; overflow beyond C = 55,,,
+lgbm_balanced:A,icies,1.5,14,worst,auto,SMC,value per day,,96.1,99.83122807017544,,98.17731228070176,101.48514385964913,200.0
+lgbm_balanced:A,icies,1.5,14,worst,auto,SMC,reviews per day,,96.1,14.0,,14.0,14.0,200.0
+lgbm_balanced:A,icies,1.5,14,worst,auto,SMC,norev per day,,96.1,96.13438596491228,,94.08666666666667,98.1821052631579,200.0
+lgbm_balanced:A,icies,1.5,14,worst,auto,SMC,caught per day,,96.1,4.620105263157895,,4.604993789473685,4.635216736842105,200.0
+lgbm_balanced:A,icies,1.5,14,worst,auto,SMC,unnec per day,,96.1,2.5227719298245614,,2.5108294385964913,2.5347144210526316,200.0
+lgbm_balanced:A,icies,1.5,14,worst,auto,P4,"P(day with review is worse than the same day without review), per day",,96.1,0.3830175438596491,,0.3790414385964912,0.386993649122807,200.0
+lgbm_balanced:A,icies,1.5,14,worst,auto,P4,Pr[<=285 days](<> at least one harmful day),,96.1,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,1.5,14,worst,auto,P5,"P(effective accuracy of a day < 0.8), per day",,96.1,0.9969298245614036,exact from the arrival table: 0.9965,0.9964620912280702,0.9973975578947368,200.0
+lgbm_balanced:A,icies,1.5,14,worst,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,94.4,,,,,
+lgbm_balanced:A,icies,1.5,14,worst,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,94.4,,,,,
+lgbm_balanced:A,icies,1.5,14,worst,unreviewed,deadlock,A[] not deadlock,holds,94.4,,,,,
+lgbm_balanced:A,icies,1.5,14,worst,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,94.4,,,,,
+lgbm_balanced:A,icies,1.5,14,worst,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),94.4,69.0,max orders per day in data = 69; capacity C = 14; overflow beyond C = 55,,,
+lgbm_balanced:A,icies,1.5,14,worst,unreviewed,SMC,value per day,,94.4,25.302280701754384,,24.83701052631579,25.76755087719298,200.0
+lgbm_balanced:A,icies,1.5,14,worst,unreviewed,SMC,reviews per day,,94.4,14.0,,14.0,14.0,200.0
+lgbm_balanced:A,icies,1.5,14,worst,unreviewed,SMC,norev per day,,94.4,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,icies,1.5,14,worst,unreviewed,SMC,caught per day,,94.4,4.619614035087719,,4.603086210526315,4.636141859649123,200.0
+lgbm_balanced:A,icies,1.5,14,worst,unreviewed,SMC,unnec per day,,94.4,2.519894736842105,,2.5083009122807014,2.531488561403509,200.0
+lgbm_balanced:A,icies,1.5,14,worst,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,94.4,0.32080701754385965,,0.3169575789473685,0.3246564561403509,200.0
+lgbm_balanced:A,icies,1.5,14,worst,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,94.4,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,1.5,14,worst,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,94.4,0.9968245614035088,exact from the arrival table: 0.9965,0.9963681263157895,0.9972809964912283,200.0
+lgbm_balanced:A,icies,2.0,11,ref,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,77.4,,,,,
+lgbm_balanced:A,icies,2.0,11,ref,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,77.4,,,,,
+lgbm_balanced:A,icies,2.0,11,ref,auto,deadlock,A[] not deadlock,holds,77.4,,,,,
+lgbm_balanced:A,icies,2.0,11,ref,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,77.4,,,,,
+lgbm_balanced:A,icies,2.0,11,ref,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),77.4,69.0,max orders per day in data = 69; capacity C = 11; overflow beyond C = 58,,,
+lgbm_balanced:A,icies,2.0,11,ref,auto,SMC,value per day,,77.4,109.50631578947367,,107.6291894736842,111.38344210526316,200.0
+lgbm_balanced:A,icies,2.0,11,ref,auto,SMC,reviews per day,,77.4,11.0,,11.0,11.0,200.0
+lgbm_balanced:A,icies,2.0,11,ref,auto,SMC,norev per day,,77.4,94.83087719298246,,92.90429824561403,96.75745614035088,200.0
+lgbm_balanced:A,icies,2.0,11,ref,auto,SMC,caught per day,,77.4,4.245649122807017,,4.231836421052631,4.259461824561403,200.0
+lgbm_balanced:A,icies,2.0,11,ref,auto,SMC,unnec per day,,77.4,1.4822456140350877,,1.4729260701754385,1.4915651578947369,200.0
+lgbm_balanced:A,icies,2.0,11,ref,auto,P4,"P(day with review is worse than the same day without review), per day",,77.4,0.26945614035087717,,0.26526705263157896,0.27364522807017544,200.0
+lgbm_balanced:A,icies,2.0,11,ref,auto,P4,Pr[<=285 days](<> at least one harmful day),,77.4,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,2.0,11,ref,auto,P5,"P(effective accuracy of a day < 0.8), per day",,77.4,0.9964385964912281,exact from the arrival table: 0.9965,0.9959047157894738,0.9969724771929824,200.0
+lgbm_balanced:A,icies,2.0,11,ref,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,76.8,,,,,
+lgbm_balanced:A,icies,2.0,11,ref,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,76.8,,,,,
+lgbm_balanced:A,icies,2.0,11,ref,unreviewed,deadlock,A[] not deadlock,holds,76.8,,,,,
+lgbm_balanced:A,icies,2.0,11,ref,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,76.8,,,,,
+lgbm_balanced:A,icies,2.0,11,ref,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),76.8,69.0,max orders per day in data = 69; capacity C = 11; overflow beyond C = 58,,,
+lgbm_balanced:A,icies,2.0,11,ref,unreviewed,SMC,value per day,,76.8,31.532456140350877,,31.097835087719297,31.967077192982458,200.0
+lgbm_balanced:A,icies,2.0,11,ref,unreviewed,SMC,reviews per day,,76.8,11.0,,11.0,11.0,200.0
+lgbm_balanced:A,icies,2.0,11,ref,unreviewed,SMC,norev per day,,76.8,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,icies,2.0,11,ref,unreviewed,SMC,caught per day,,76.8,4.226175438596491,,4.2127176491228076,4.239633228070176,200.0
+lgbm_balanced:A,icies,2.0,11,ref,unreviewed,SMC,unnec per day,,76.8,1.4834736842105263,,1.4737736491228073,1.4931737192982455,200.0
+lgbm_balanced:A,icies,2.0,11,ref,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,76.8,0.2585087719298246,,0.255098950877193,0.2619185929824561,200.0
+lgbm_balanced:A,icies,2.0,11,ref,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,76.8,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,2.0,11,ref,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,76.8,0.9964385964912281,exact from the arrival table: 0.9965,0.9959493929824561,0.9969278000000001,200.0
+lgbm_balanced:A,icies,2.0,11,worst,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,72.8,,,,,
+lgbm_balanced:A,icies,2.0,11,worst,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,72.8,,,,,
+lgbm_balanced:A,icies,2.0,11,worst,auto,deadlock,A[] not deadlock,holds,72.8,,,,,
+lgbm_balanced:A,icies,2.0,11,worst,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,72.8,,,,,
+lgbm_balanced:A,icies,2.0,11,worst,auto,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),72.8,69.0,max orders per day in data = 69; capacity C = 11; overflow beyond C = 58,,,
+lgbm_balanced:A,icies,2.0,11,worst,auto,SMC,value per day,,72.8,99.77122807017544,,97.84485964912281,101.69759649122807,200.0
+lgbm_balanced:A,icies,2.0,11,worst,auto,SMC,reviews per day,,72.8,11.0,,11.0,11.0,200.0
+lgbm_balanced:A,icies,2.0,11,worst,auto,SMC,norev per day,,72.8,96.27859649122807,,94.46995438596493,98.08723859649123,200.0
+lgbm_balanced:A,icies,2.0,11,worst,auto,SMC,caught per day,,72.8,3.621438596491228,,3.6077647368421046,3.6351124561403507,200.0
+lgbm_balanced:A,icies,2.0,11,worst,auto,SMC,unnec per day,,72.8,1.9807894736842104,,1.9700254736842107,1.9915534736842102,200.0
+lgbm_balanced:A,icies,2.0,11,worst,auto,P4,"P(day with review is worse than the same day without review), per day",,72.8,0.3826140350877193,,0.3786337543859649,0.3865943157894737,200.0
+lgbm_balanced:A,icies,2.0,11,worst,auto,P4,Pr[<=285 days](<> at least one harmful day),,72.8,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,2.0,11,worst,auto,P5,"P(effective accuracy of a day < 0.8), per day",,72.8,1.0,exact from the arrival table: 1.0000,1.0,1.0,200.0
+lgbm_balanced:A,icies,2.0,11,worst,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,74.0,,,,,
+lgbm_balanced:A,icies,2.0,11,worst,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,VIOLATED,74.0,,,,,
+lgbm_balanced:A,icies,2.0,11,worst,unreviewed,deadlock,A[] not deadlock,holds,74.0,,,,,
+lgbm_balanced:A,icies,2.0,11,worst,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,VIOLATED,74.0,,,,,
+lgbm_balanced:A,icies,2.0,11,worst,unreviewed,P2,smallest B with A[] qlen <= B,VIOLATED (queue exceeds C),74.0,69.0,max orders per day in data = 69; capacity C = 11; overflow beyond C = 58,,,
+lgbm_balanced:A,icies,2.0,11,worst,unreviewed,SMC,value per day,,74.0,19.970701754385964,,19.570922807017542,20.370480701754385,200.0
+lgbm_balanced:A,icies,2.0,11,worst,unreviewed,SMC,reviews per day,,74.0,11.0,,11.0,11.0,200.0
+lgbm_balanced:A,icies,2.0,11,worst,unreviewed,SMC,norev per day,,74.0,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,icies,2.0,11,worst,unreviewed,SMC,caught per day,,74.0,3.617052631578947,,3.60445298245614,3.629652280701754,200.0
+lgbm_balanced:A,icies,2.0,11,worst,unreviewed,SMC,unnec per day,,74.0,1.9786491228070173,,1.9683070175438595,1.9889912280701754,200.0
+lgbm_balanced:A,icies,2.0,11,worst,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,74.0,0.32947368421052636,,0.3257205964912281,0.3332267719298246,200.0
+lgbm_balanced:A,icies,2.0,11,worst,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,74.0,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,icies,2.0,11,worst,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,74.0,1.0,exact from the arrival table: 1.0000,1.0,1.0,200.0
+lgbm_balanced:A,vor,0.5,43,ref,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,134.3,,,,,
+lgbm_balanced:A,vor,0.5,43,ref,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,134.3,,,,,
+lgbm_balanced:A,vor,0.5,43,ref,auto,deadlock,A[] not deadlock,holds,134.3,,,,,
+lgbm_balanced:A,vor,0.5,43,ref,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,134.3,,,,,
+lgbm_balanced:A,vor,0.5,43,ref,auto,P2,smallest B with A[] qlen <= B,holds,134.3,28.0,max orders per day in data = 50; capacity C = 43; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,0.5,43,ref,auto,SMC,value per day,,134.3,476.53333333333336,,474.9125087719298,478.15415789473684,200.0
+lgbm_balanced:A,vor,0.5,43,ref,auto,SMC,reviews per day,,134.3,11.764526315789473,,11.72309894736842,11.805953684210525,200.0
+lgbm_balanced:A,vor,0.5,43,ref,auto,SMC,norev per day,,134.3,458.9087719298246,,457.26476140350877,460.5527824561404,200.0
+lgbm_balanced:A,vor,0.5,43,ref,auto,SMC,caught per day,,134.3,8.48080701754386,,8.447781614035089,8.513832421052633,200.0
+lgbm_balanced:A,vor,0.5,43,ref,auto,SMC,unnec per day,,134.3,0.1436140350877193,,0.14024553684210525,0.14698253333333333,200.0
+lgbm_balanced:A,vor,0.5,43,ref,auto,P4,"P(day with review is worse than the same day without review), per day",,134.3,0.16626315789473683,,0.1632009894736842,0.16932532631578948,200.0
+lgbm_balanced:A,vor,0.5,43,ref,auto,P4,Pr[<=285 days](<> at least one harmful day),,134.3,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,vor,0.5,43,ref,auto,P5,"P(effective accuracy of a day < 0.8), per day",,134.3,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,vor,0.5,43,ref,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,145.3,,,,,
+lgbm_balanced:A,vor,0.5,43,ref,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,145.3,,,,,
+lgbm_balanced:A,vor,0.5,43,ref,unreviewed,deadlock,A[] not deadlock,holds,145.3,,,,,
+lgbm_balanced:A,vor,0.5,43,ref,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,145.3,,,,,
+lgbm_balanced:A,vor,0.5,43,ref,unreviewed,P2,smallest B with A[] qlen <= B,holds,145.3,43.0,max orders per day in data = 50; capacity C = 43; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,0.5,43,ref,unreviewed,SMC,value per day,,145.3,481.5543859649123,,480.1132807017544,482.99549122807014,200.0
+lgbm_balanced:A,vor,0.5,43,ref,unreviewed,SMC,reviews per day,,145.3,19.880245614035086,,19.82218561403509,19.938305614035087,200.0
+lgbm_balanced:A,vor,0.5,43,ref,unreviewed,SMC,norev per day,,145.3,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,0.5,43,ref,unreviewed,SMC,caught per day,,145.3,16.095087719298245,,16.047075789473684,16.143099649122806,200.0
+lgbm_balanced:A,vor,0.5,43,ref,unreviewed,SMC,unnec per day,,145.3,0.14456140350877195,,0.141485,0.14763780701754387,200.0
+lgbm_balanced:A,vor,0.5,43,ref,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,145.3,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,0.5,43,ref,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,145.3,0.0,,0.0,0.0182753,200.0
+lgbm_balanced:A,vor,0.5,43,ref,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,145.3,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,vor,0.5,43,worst,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,140.2,,,,,
+lgbm_balanced:A,vor,0.5,43,worst,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,140.2,,,,,
+lgbm_balanced:A,vor,0.5,43,worst,auto,deadlock,A[] not deadlock,holds,140.2,,,,,
+lgbm_balanced:A,vor,0.5,43,worst,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,140.2,,,,,
+lgbm_balanced:A,vor,0.5,43,worst,auto,P2,smallest B with A[] qlen <= B,holds,140.2,28.0,max orders per day in data = 50; capacity C = 43; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,0.5,43,worst,auto,SMC,value per day,,140.2,477.16491228070174,,475.56485964912275,478.76496491228073,200.0
+lgbm_balanced:A,vor,0.5,43,worst,auto,SMC,reviews per day,,140.2,11.803157894736842,,11.760834736842105,11.84548105263158,200.0
+lgbm_balanced:A,vor,0.5,43,worst,auto,SMC,norev per day,,140.2,460.0140350877193,,458.4027333333333,461.62533684210524,200.0
+lgbm_balanced:A,vor,0.5,43,worst,auto,SMC,caught per day,,140.2,8.454350877192981,,8.421220736842104,8.487481017543859,200.0
+lgbm_balanced:A,vor,0.5,43,worst,auto,SMC,unnec per day,,140.2,0.1422280701754386,,0.13933051929824558,0.14512562105263158,200.0
+lgbm_balanced:A,vor,0.5,43,worst,auto,P4,"P(day with review is worse than the same day without review), per day",,140.2,0.16757894736842105,,0.16474250175438596,0.17041539298245614,200.0
+lgbm_balanced:A,vor,0.5,43,worst,auto,P4,Pr[<=285 days](<> at least one harmful day),,140.2,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,vor,0.5,43,worst,auto,P5,"P(effective accuracy of a day < 0.8), per day",,140.2,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,vor,0.5,43,worst,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,151.4,,,,,
+lgbm_balanced:A,vor,0.5,43,worst,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,151.4,,,,,
+lgbm_balanced:A,vor,0.5,43,worst,unreviewed,deadlock,A[] not deadlock,holds,151.4,,,,,
+lgbm_balanced:A,vor,0.5,43,worst,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,151.4,,,,,
+lgbm_balanced:A,vor,0.5,43,worst,unreviewed,P2,smallest B with A[] qlen <= B,holds,151.4,43.0,max orders per day in data = 50; capacity C = 43; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,0.5,43,worst,unreviewed,SMC,value per day,,151.4,482.0561403508772,,480.5380280701754,483.574252631579,200.0
+lgbm_balanced:A,vor,0.5,43,worst,unreviewed,SMC,reviews per day,,151.4,19.808456140350877,,19.750848771929824,19.86606350877193,200.0
+lgbm_balanced:A,vor,0.5,43,worst,unreviewed,SMC,norev per day,,151.4,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,0.5,43,worst,unreviewed,SMC,caught per day,,151.4,16.1299298245614,,16.078100701754384,16.181758947368422,200.0
+lgbm_balanced:A,vor,0.5,43,worst,unreviewed,SMC,unnec per day,,151.4,0.14810526315789474,,0.1447125403508772,0.1514979859649123,200.0
+lgbm_balanced:A,vor,0.5,43,worst,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,151.4,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,0.5,43,worst,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,151.4,0.0,,0.0,0.0182753,200.0
+lgbm_balanced:A,vor,0.5,43,worst,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,151.4,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,vor,1.0,22,ref,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,149.1,,,,,
+lgbm_balanced:A,vor,1.0,22,ref,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,149.1,,,,,
+lgbm_balanced:A,vor,1.0,22,ref,auto,deadlock,A[] not deadlock,holds,149.1,,,,,
+lgbm_balanced:A,vor,1.0,22,ref,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,149.1,,,,,
+lgbm_balanced:A,vor,1.0,22,ref,auto,P2,smallest B with A[] qlen <= B,holds,149.1,22.0,max orders per day in data = 50; capacity C = 22; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,1.0,22,ref,auto,SMC,value per day,,149.1,472.50877192982455,,470.83196842105264,474.18557543859646,200.0
+lgbm_balanced:A,vor,1.0,22,ref,auto,SMC,reviews per day,,149.1,10.037719298245614,,9.999229824561404,10.076208771929824,200.0
+lgbm_balanced:A,vor,1.0,22,ref,auto,SMC,norev per day,,149.1,461.1578947368421,,459.3923649122807,462.9234245614035,200.0
+lgbm_balanced:A,vor,1.0,22,ref,auto,SMC,caught per day,,149.1,7.129263157894736,,7.098432701754386,7.1600936140350875,200.0
+lgbm_balanced:A,vor,1.0,22,ref,auto,SMC,unnec per day,,149.1,0.14705263157894735,,0.1435559894736842,0.15054927368421053,200.0
+lgbm_balanced:A,vor,1.0,22,ref,auto,P4,"P(day with review is worse than the same day without review), per day",,149.1,0.17496491228070177,,0.17171336842105264,0.1782164561403509,200.0
+lgbm_balanced:A,vor,1.0,22,ref,auto,P4,Pr[<=285 days](<> at least one harmful day),,149.1,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,vor,1.0,22,ref,auto,P5,"P(effective accuracy of a day < 0.8), per day",,149.1,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,vor,1.0,22,ref,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,196.0,,,,,
+lgbm_balanced:A,vor,1.0,22,ref,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,196.0,,,,,
+lgbm_balanced:A,vor,1.0,22,ref,unreviewed,deadlock,A[] not deadlock,holds,196.0,,,,,
+lgbm_balanced:A,vor,1.0,22,ref,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,196.0,,,,,
+lgbm_balanced:A,vor,1.0,22,ref,unreviewed,P2,smallest B with A[] qlen <= B,holds,196.0,22.0,max orders per day in data = 50; capacity C = 22; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,1.0,22,ref,unreviewed,SMC,value per day,,196.0,429.27719298245614,,428.2381543859649,430.3162315789474,200.0
+lgbm_balanced:A,vor,1.0,22,ref,unreviewed,SMC,reviews per day,,196.0,17.839263157894734,,17.80425410526316,17.874272210526314,200.0
+lgbm_balanced:A,vor,1.0,22,ref,unreviewed,SMC,norev per day,,196.0,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,1.0,22,ref,unreviewed,SMC,caught per day,,196.0,14.379508771929824,,14.343909122807018,14.415108421052633,200.0
+lgbm_balanced:A,vor,1.0,22,ref,unreviewed,SMC,unnec per day,,196.0,0.1531578947368421,,0.1496741543859649,0.15664163508771928,200.0
+lgbm_balanced:A,vor,1.0,22,ref,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,196.0,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,1.0,22,ref,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,196.0,0.0,,0.0,0.0182753,200.0
+lgbm_balanced:A,vor,1.0,22,ref,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,196.0,0.0,exact from the arrival table: 0.0000,0.0,0.0,200.0
+lgbm_balanced:A,vor,1.0,22,worst,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,156.5,,,,,
+lgbm_balanced:A,vor,1.0,22,worst,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,156.5,,,,,
+lgbm_balanced:A,vor,1.0,22,worst,auto,deadlock,A[] not deadlock,holds,156.5,,,,,
+lgbm_balanced:A,vor,1.0,22,worst,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,156.5,,,,,
+lgbm_balanced:A,vor,1.0,22,worst,auto,P2,smallest B with A[] qlen <= B,holds,156.5,22.0,max orders per day in data = 50; capacity C = 22; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,1.0,22,worst,auto,SMC,value per day,,156.5,472.22105263157897,,470.62121754385964,473.8208877192983,200.0
+lgbm_balanced:A,vor,1.0,22,worst,auto,SMC,reviews per day,,156.5,8.439298245614035,,8.396144561403508,8.482451929824562,200.0
+lgbm_balanced:A,vor,1.0,22,worst,auto,SMC,norev per day,,156.5,460.3719298245614,,458.5937719298246,462.1500877192982,200.0
+lgbm_balanced:A,vor,1.0,22,worst,auto,SMC,caught per day,,156.5,5.972105263157895,,5.937186175438597,6.0070243508771926,200.0
+lgbm_balanced:A,vor,1.0,22,worst,auto,SMC,unnec per day,,156.5,0.13443859649122805,,0.1308760350877193,0.13800115789473683,200.0
+lgbm_balanced:A,vor,1.0,22,worst,auto,P4,"P(day with review is worse than the same day without review), per day",,156.5,0.14077192982456138,,0.13804518596491228,0.14349867368421051,200.0
+lgbm_balanced:A,vor,1.0,22,worst,auto,P4,Pr[<=285 days](<> at least one harmful day),,156.5,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,vor,1.0,22,worst,auto,P5,"P(effective accuracy of a day < 0.8), per day",,156.5,0.014175438596491228,exact from the arrival table: 0.0140,0.013229628070175439,0.015121249122807016,200.0
+lgbm_balanced:A,vor,1.0,22,worst,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,224.5,,,,,
+lgbm_balanced:A,vor,1.0,22,worst,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,224.5,,,,,
+lgbm_balanced:A,vor,1.0,22,worst,unreviewed,deadlock,A[] not deadlock,holds,224.5,,,,,
+lgbm_balanced:A,vor,1.0,22,worst,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,224.5,,,,,
+lgbm_balanced:A,vor,1.0,22,worst,unreviewed,P2,smallest B with A[] qlen <= B,holds,224.5,22.0,max orders per day in data = 50; capacity C = 22; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,1.0,22,worst,unreviewed,SMC,value per day,,224.5,422.5754385964912,,421.6715929824561,423.4792842105263,200.0
+lgbm_balanced:A,vor,1.0,22,worst,unreviewed,SMC,reviews per day,,224.5,17.86582456140351,,17.828957894736845,17.902691228070175,200.0
+lgbm_balanced:A,vor,1.0,22,worst,unreviewed,SMC,norev per day,,224.5,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,1.0,22,worst,unreviewed,SMC,caught per day,,224.5,14.161228070175438,,14.129255859649122,14.193200280701753,200.0
+lgbm_balanced:A,vor,1.0,22,worst,unreviewed,SMC,unnec per day,,224.5,0.1823157894736842,,0.17880312280701754,0.18582845614035087,200.0
+lgbm_balanced:A,vor,1.0,22,worst,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,224.5,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,1.0,22,worst,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,224.5,0.0,,0.0,0.0182753,200.0
+lgbm_balanced:A,vor,1.0,22,worst,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,224.5,0.013859649122807018,exact from the arrival table: 0.0140,0.012886371929824562,0.014832926315789472,200.0
+lgbm_balanced:A,vor,1.5,14,ref,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,169.9,,,,,
+lgbm_balanced:A,vor,1.5,14,ref,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,169.9,,,,,
+lgbm_balanced:A,vor,1.5,14,ref,auto,deadlock,A[] not deadlock,holds,169.9,,,,,
+lgbm_balanced:A,vor,1.5,14,ref,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,169.9,,,,,
+lgbm_balanced:A,vor,1.5,14,ref,auto,P2,smallest B with A[] qlen <= B,holds,169.9,14.0,max orders per day in data = 50; capacity C = 14; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,1.5,14,ref,auto,SMC,value per day,,169.9,469.69122807017544,,468.06928421052635,471.31317192982453,200.0
+lgbm_balanced:A,vor,1.5,14,ref,auto,SMC,reviews per day,,169.9,4.379052631578947,,4.340984561403508,4.417120701754386,200.0
+lgbm_balanced:A,vor,1.5,14,ref,auto,SMC,norev per day,,169.9,460.87719298245617,,459.19858245614034,462.555803508772,200.0
+lgbm_balanced:A,vor,1.5,14,ref,auto,SMC,caught per day,,169.9,2.950140350877193,,2.9270910175438596,2.973189684210526,200.0
+lgbm_balanced:A,vor,1.5,14,ref,auto,SMC,unnec per day,,169.9,0.10408771929824562,,0.1014467052631579,0.10672873333333333,200.0
+lgbm_balanced:A,vor,1.5,14,ref,auto,P4,"P(day with review is worse than the same day without review), per day",,169.9,0.07852631578947368,,0.07628690877192981,0.08076572280701755,200.0
+lgbm_balanced:A,vor,1.5,14,ref,auto,P4,Pr[<=285 days](<> at least one harmful day),,169.9,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,vor,1.5,14,ref,auto,P5,"P(effective accuracy of a day < 0.8), per day",,169.9,0.031842105263157894,exact from the arrival table: 0.0316,0.030321649122807017,0.03336256140350877,200.0
+lgbm_balanced:A,vor,1.5,14,ref,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,231.6,,,,,
+lgbm_balanced:A,vor,1.5,14,ref,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,231.6,,,,,
+lgbm_balanced:A,vor,1.5,14,ref,unreviewed,deadlock,A[] not deadlock,holds,231.6,,,,,
+lgbm_balanced:A,vor,1.5,14,ref,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,231.6,,,,,
+lgbm_balanced:A,vor,1.5,14,ref,unreviewed,P2,smallest B with A[] qlen <= B,holds,231.6,14.0,max orders per day in data = 50; capacity C = 14; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,1.5,14,ref,unreviewed,SMC,value per day,,231.6,310.0252631578947,,309.52357894736843,310.526947368421,200.0
+lgbm_balanced:A,vor,1.5,14,ref,unreviewed,SMC,reviews per day,,231.6,13.250912280701755,,13.236253894736842,13.265570666666667,200.0
+lgbm_balanced:A,vor,1.5,14,ref,unreviewed,SMC,norev per day,,231.6,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,1.5,14,ref,unreviewed,SMC,caught per day,,231.6,10.395052631578947,,10.377786421052633,10.412318842105263,200.0
+lgbm_balanced:A,vor,1.5,14,ref,unreviewed,SMC,unnec per day,,231.6,0.15728070175438597,,0.1538454,0.16071600350877194,200.0
+lgbm_balanced:A,vor,1.5,14,ref,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,231.6,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,1.5,14,ref,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,231.6,0.0,,0.0,0.0182753,200.0
+lgbm_balanced:A,vor,1.5,14,ref,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,231.6,0.031456140350877196,exact from the arrival table: 0.0316,0.030197610526315786,0.032714670175438595,200.0
+lgbm_balanced:A,vor,1.5,14,worst,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,178.6,,,,,
+lgbm_balanced:A,vor,1.5,14,worst,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,178.6,,,,,
+lgbm_balanced:A,vor,1.5,14,worst,auto,deadlock,A[] not deadlock,holds,178.6,,,,,
+lgbm_balanced:A,vor,1.5,14,worst,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,178.6,,,,,
+lgbm_balanced:A,vor,1.5,14,worst,auto,P2,smallest B with A[] qlen <= B,holds,178.6,14.0,max orders per day in data = 50; capacity C = 14; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,1.5,14,worst,auto,SMC,value per day,,178.6,469.00701754385966,,467.2200210526316,470.7940140350877,200.0
+lgbm_balanced:A,vor,1.5,14,worst,auto,SMC,reviews per day,,178.6,3.107122807017544,,3.0748021403508767,3.1394434736842105,200.0
+lgbm_balanced:A,vor,1.5,14,worst,auto,SMC,norev per day,,178.6,463.2842105263158,,461.442147368421,465.12627368421056,200.0
+lgbm_balanced:A,vor,1.5,14,worst,auto,SMC,caught per day,,178.6,1.943140350877193,,1.9183356491228067,1.967945052631579,200.0
+lgbm_balanced:A,vor,1.5,14,worst,auto,SMC,unnec per day,,178.6,0.11796491228070174,,0.11465075438596489,0.1212790701754386,200.0
+lgbm_balanced:A,vor,1.5,14,worst,auto,P4,"P(day with review is worse than the same day without review), per day",,178.6,0.03647368421052631,,0.03501050877192982,0.03793685964912281,200.0
+lgbm_balanced:A,vor,1.5,14,worst,auto,P4,Pr[<=285 days](<> at least one harmful day),,178.6,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,vor,1.5,14,worst,auto,P5,"P(effective accuracy of a day < 0.8), per day",,178.6,0.31842105263157894,exact from the arrival table: 0.3193,0.31474771929824563,0.32209438596491224,200.0
+lgbm_balanced:A,vor,1.5,14,worst,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,219.5,,,,,
+lgbm_balanced:A,vor,1.5,14,worst,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,219.5,,,,,
+lgbm_balanced:A,vor,1.5,14,worst,unreviewed,deadlock,A[] not deadlock,holds,219.5,,,,,
+lgbm_balanced:A,vor,1.5,14,worst,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,219.5,,,,,
+lgbm_balanced:A,vor,1.5,14,worst,unreviewed,P2,smallest B with A[] qlen <= B,holds,219.5,14.0,max orders per day in data = 50; capacity C = 14; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,1.5,14,worst,unreviewed,SMC,value per day,,219.5,288.45087719298243,,287.93730877192985,288.96444561403507,200.0
+lgbm_balanced:A,vor,1.5,14,worst,unreviewed,SMC,reviews per day,,219.5,13.248561403508772,,13.23475898245614,13.262363824561403,200.0
+lgbm_balanced:A,vor,1.5,14,worst,unreviewed,SMC,norev per day,,219.5,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,1.5,14,worst,unreviewed,SMC,caught per day,,219.5,9.698070175438597,,9.681825052631579,9.714315298245614,200.0
+lgbm_balanced:A,vor,1.5,14,worst,unreviewed,SMC,unnec per day,,219.5,0.23749122807017545,,0.23346487719298248,0.24151757894736842,200.0
+lgbm_balanced:A,vor,1.5,14,worst,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,219.5,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,1.5,14,worst,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,219.5,0.0,,0.0,0.0182753,200.0
+lgbm_balanced:A,vor,1.5,14,worst,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,219.5,0.323859649122807,exact from the arrival table: 0.3193,0.319366701754386,0.32835259649122805,200.0
+lgbm_balanced:A,vor,2.0,11,ref,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,157.0,,,,,
+lgbm_balanced:A,vor,2.0,11,ref,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,157.0,,,,,
+lgbm_balanced:A,vor,2.0,11,ref,auto,deadlock,A[] not deadlock,holds,157.0,,,,,
+lgbm_balanced:A,vor,2.0,11,ref,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,157.0,,,,,
+lgbm_balanced:A,vor,2.0,11,ref,auto,P2,smallest B with A[] qlen <= B,holds,157.0,11.0,max orders per day in data = 50; capacity C = 11; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,2.0,11,ref,auto,SMC,value per day,,157.0,468.340350877193,,466.74832280701753,469.9323789473684,200.0
+lgbm_balanced:A,vor,2.0,11,ref,auto,SMC,reviews per day,,157.0,2.5921403508771927,,2.567740245614035,2.616540456140351,200.0
+lgbm_balanced:A,vor,2.0,11,ref,auto,SMC,norev per day,,157.0,460.9298245614035,,459.1682350877193,462.69141403508775,200.0
+lgbm_balanced:A,vor,2.0,11,ref,auto,SMC,caught per day,,157.0,1.5892105263157894,,1.5705498245614036,1.6078712280701755,200.0
+lgbm_balanced:A,vor,2.0,11,ref,auto,SMC,unnec per day,,157.0,0.10028070175438596,,0.09738211929824561,0.10317928421052631,200.0
+lgbm_balanced:A,vor,2.0,11,ref,auto,P4,"P(day with review is worse than the same day without review), per day",,157.0,0.02485964912280702,,0.023458733333333332,0.026260564912280702,200.0
+lgbm_balanced:A,vor,2.0,11,ref,auto,P4,Pr[<=285 days](<> at least one harmful day),,157.0,1.0,,0.981725,1.0,200.0
+lgbm_balanced:A,vor,2.0,11,ref,auto,P5,"P(effective accuracy of a day < 0.8), per day",,157.0,0.18933333333333333,exact from the arrival table: 0.1895,0.18629199298245613,0.19237467368421052,200.0
+lgbm_balanced:A,vor,2.0,11,ref,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,240.1,,,,,
+lgbm_balanced:A,vor,2.0,11,ref,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,240.1,,,,,
+lgbm_balanced:A,vor,2.0,11,ref,unreviewed,deadlock,A[] not deadlock,holds,240.1,,,,,
+lgbm_balanced:A,vor,2.0,11,ref,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,240.1,,,,,
+lgbm_balanced:A,vor,2.0,11,ref,unreviewed,P2,smallest B with A[] qlen <= B,holds,240.1,11.0,max orders per day in data = 50; capacity C = 11; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,2.0,11,ref,unreviewed,SMC,value per day,,240.1,244.71859649122808,,244.329101754386,245.10809122807015,200.0
+lgbm_balanced:A,vor,2.0,11,ref,unreviewed,SMC,reviews per day,,240.1,10.781403508771929,,10.775279894736842,10.787527122807017,200.0
+lgbm_balanced:A,vor,2.0,11,ref,unreviewed,SMC,norev per day,,240.1,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,2.0,11,ref,unreviewed,SMC,caught per day,,240.1,8.205894736842104,,8.193226947368421,8.218562526315788,200.0
+lgbm_balanced:A,vor,2.0,11,ref,unreviewed,SMC,unnec per day,,240.1,0.15333333333333335,,0.15014668771929826,0.15651997894736844,200.0
+lgbm_balanced:A,vor,2.0,11,ref,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,240.1,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,2.0,11,ref,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,240.1,0.0,,0.0,0.0182753,200.0
+lgbm_balanced:A,vor,2.0,11,ref,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,240.1,0.18889473684210525,exact from the arrival table: 0.1895,0.18530252631578947,0.19248694736842106,200.0
+lgbm_balanced:A,vor,2.0,11,worst,auto,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,189.1,,,,,
+lgbm_balanced:A,vor,2.0,11,worst,auto,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,189.1,,,,,
+lgbm_balanced:A,vor,2.0,11,worst,auto,deadlock,A[] not deadlock,holds,189.1,,,,,
+lgbm_balanced:A,vor,2.0,11,worst,auto,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,189.1,,,,,
+lgbm_balanced:A,vor,2.0,11,worst,auto,P2,smallest B with A[] qlen <= B,holds,189.1,11.0,max orders per day in data = 50; capacity C = 11; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,2.0,11,worst,auto,SMC,value per day,,189.1,470.36140350877196,,468.5436631578947,472.1791438596492,200.0
+lgbm_balanced:A,vor,2.0,11,worst,auto,SMC,reviews per day,,189.1,2.2161754385964914,,2.189541649122807,2.2428092280701755,200.0
+lgbm_balanced:A,vor,2.0,11,worst,auto,SMC,norev per day,,189.1,461.5649122807018,,459.9429087719298,463.1869157894737,200.0
+lgbm_balanced:A,vor,2.0,11,worst,auto,SMC,caught per day,,189.1,1.2247368421052631,,1.210816596491228,1.2386570877192982,200.0
+lgbm_balanced:A,vor,2.0,11,worst,auto,SMC,unnec per day,,189.1,0.15242105263157893,,0.14869701754385964,0.15614508771929822,200.0
+lgbm_balanced:A,vor,2.0,11,worst,auto,P4,"P(day with review is worse than the same day without review), per day",,189.1,0.012666666666666666,,0.011668929824561403,0.01366440350877193,200.0
+lgbm_balanced:A,vor,2.0,11,worst,auto,P4,Pr[<=285 days](<> at least one harmful day),,189.1,0.99,,0.964345,0.998787,200.0
+lgbm_balanced:A,vor,2.0,11,worst,auto,P5,"P(effective accuracy of a day < 0.8), per day",,189.1,0.5829473684210525,exact from the arrival table: 0.5825,0.5786257894736841,0.5872689473684211,200.0
+lgbm_balanced:A,vor,2.0,11,worst,unreviewed,P1,never more than C reviews in a day: A[] reviews_today <= C,holds,222.3,,,,,
+lgbm_balanced:A,vor,2.0,11,worst,unreviewed,P3,every escalated order decided by end of day: A[] EOD imply undecided == 0,holds,222.3,,,,,
+lgbm_balanced:A,vor,2.0,11,worst,unreviewed,deadlock,A[] not deadlock,holds,222.3,,,,,
+lgbm_balanced:A,vor,2.0,11,worst,unreviewed,P2-overflow,no order waits beyond capacity: A[] overflow <= 0,holds,222.3,,,,,
+lgbm_balanced:A,vor,2.0,11,worst,unreviewed,P2,smallest B with A[] qlen <= B,holds,222.3,11.0,max orders per day in data = 50; capacity C = 11; overflow beyond C = 0,,,
+lgbm_balanced:A,vor,2.0,11,worst,unreviewed,SMC,value per day,,222.3,216.3775438596491,,215.89303157894736,216.8620561403509,200.0
+lgbm_balanced:A,vor,2.0,11,worst,unreviewed,SMC,reviews per day,,222.3,10.774526315789473,,10.767982596491228,10.781070035087717,200.0
+lgbm_balanced:A,vor,2.0,11,worst,unreviewed,SMC,norev per day,,222.3,0.0,,0.0,0.0,200.0
+lgbm_balanced:A,vor,2.0,11,worst,unreviewed,SMC,caught per day,,222.3,7.310280701754386,,7.2961817894736845,7.324379614035086,200.0
+lgbm_balanced:A,vor,2.0,11,worst,unreviewed,SMC,unnec per day,,222.3,0.24666666666666665,,0.24219463157894736,0.25113870175438596,200.0
+lgbm_balanced:A,vor,2.0,11,worst,unreviewed,P4,"P(day with review is worse than the same day without review), per day",,222.3,3.508771929824561e-05,,0.0,8.389052631578948e-05,200.0
+lgbm_balanced:A,vor,2.0,11,worst,unreviewed,P4,Pr[<=285 days](<> at least one harmful day),,222.3,0.0,,0.0,0.0182753,200.0
+lgbm_balanced:A,vor,2.0,11,worst,unreviewed,P5,"P(effective accuracy of a day < 0.8), per day",,222.3,0.5814736842105264,exact from the arrival table: 0.5825,0.5776988070175438,0.5852485614035088,200.0

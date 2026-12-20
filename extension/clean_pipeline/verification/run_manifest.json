@@ -1,0 +1,9 @@
+{
+  "wall_seconds": 1153,
+  "jobs": 6,
+  "runs_per_query": 200,
+  "configs": 48,
+  "rows": 624,
+  "seed": 42,
+  "note": "written from the run log of the completed run"
+}

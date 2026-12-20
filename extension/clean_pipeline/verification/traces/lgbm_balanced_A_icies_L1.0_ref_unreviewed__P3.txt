@@ -1,0 +1,163 @@
+query: A[] R.EOD imply undecided == 0
+config: Config(model='lgbm_balanced', fs='A', policy='icies', load=1.0, reviewer='ref', mode='unreviewed', medium_action='band')
+
+Verifying formula 1 at /home/majd/ENGINEERING_HUB/ACADEMIC_RESEARCH/PhD_Research_Workspace/04_Publications/2026/Conferences/ICIES_2026/sap-ai-decision-layer-icies-2026/extension/clean_pipeline/verification/build/lgbm_balanced_A_icies_L1.0_ref_unreviewed/cex_1.q:1
+ -- Formula is NOT satisfied.
+ -- Showing witness trace:
+
+State:
+( R.NewDay Rev.Idle )
+q=0 qlen=0 rq=0 overflow=0 reviews_today=0 acc=1000 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=0 CNT_today[1]=0 CNT_today[2]=0 CNT_today[3]=0 CNT_today[4]=0 CNT_today[5]=0 CNT_today[6]=0 CNT_today[7]=0 t=0 w=0
+
+Transition:
+  R.NewDay->R.InDay { 1, go!, startDay(0), routeFIFO(), t := 0 }
+  Rev.Idle->Rev.Next { 1, go?, 1 }
+
+State:
+( R.InDay Rev.Next )
+q=23 qlen=23 rq=23 overflow=1 reviews_today=0 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=0 w=0
+
+Transition:
+  Rev.Next->Rev.Busy { rq > 0 && t <= DL - RT, tau, w := 0 }
+
+State:
+( R.InDay Rev.Busy )
+q=23 qlen=23 rq=23 overflow=1 reviews_today=0 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=0 w=0
+
+Delay: 2
+
+State:
+( R.InDay Rev.Busy )
+q=23 qlen=23 rq=23 overflow=1 reviews_today=0 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=2 w=2
+
+Transition:
+  Rev.Busy->Rev.Next { w == RT, tau, reviewStep() }
+
+State:
+( R.InDay Rev.Next )
+q=23 qlen=23 rq=22 overflow=1 reviews_today=1 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=2 w=2
+
+Transition:
+  Rev.Next->Rev.Busy { rq > 0 && t <= DL - RT, tau, w := 0 }
+
+State:
+( R.InDay Rev.Busy )
+q=23 qlen=23 rq=22 overflow=1 reviews_today=1 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=2 w=0
+
+Delay: 2
+
+State:
+( R.InDay Rev.Busy )
+q=23 qlen=23 rq=22 overflow=1 reviews_today=1 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=4 w=2
+
+Transition:
+  Rev.Busy->Rev.Next { w == RT, tau, reviewStep() }
+
+State:
+( R.InDay Rev.Next )
+q=23 qlen=23 rq=21 overflow=1 reviews_today=2 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=4 w=2
+
+Transition:
+  Rev.Next->Rev.Busy { rq > 0 && t <= DL - RT, tau, w := 0 }
+
+State:
+( R.InDay Rev.Busy )
+q=23 qlen=23 rq=21 overflow=1 reviews_today=2 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=4 w=0
+
+Delay: 2
+
+State:
+( R.InDay Rev.Busy )
+q=23 qlen=23 rq=21 overflow=1 reviews_today=2 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=6 w=2
+
+Transition:
+  Rev.Busy->Rev.Next { w == RT, tau, reviewStep() }
+
+State:
+( R.InDay Rev.Next )
+q=23 qlen=23 rq=20 overflow=1 reviews_today=3 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=6 w=2
+
+Transition:
+  Rev.Next->Rev.Busy { rq > 0 && t <= DL - RT, tau, w := 0 }
+
+State:
+( R.InDay Rev.Busy )
+q=23 qlen=23 rq=20 overflow=1 reviews_today=3 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=6 w=0
+
+Delay: 2
+
+State:
+( R.InDay Rev.Busy )
+q=23 qlen=23 rq=20 overflow=1 reviews_today=3 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=8 w=2
+
+Transition:
+  Rev.Busy->Rev.Next { w == RT, tau, reviewStep() }
+
+State:
+( R.InDay Rev.Next )
+q=23 qlen=23 rq=19 overflow=1 reviews_today=4 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=8 w=2
+
+Transition:
+  Rev.Next->Rev.Busy { rq > 0 && t <= DL - RT, tau, w := 0 }
+
+State:
+( R.InDay Rev.Busy )
+q=23 qlen=23 rq=19 overflow=1 reviews_today=4 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=8 w=0
+
+Delay: 2
+
+State:
+( R.InDay Rev.Busy )
+q=23 qlen=23 rq=19 overflow=1 reviews_today=4 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=10 w=2
+
+Transition:
+  Rev.Busy->Rev.Next { w == RT, tau, reviewStep() }
+
+State:
+( R.InDay Rev.Next )
+q=23 qlen=23 rq=18 overflow=1 reviews_today=5 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=10 w=2
+
+Transition:
+  Rev.Next->Rev.Busy { rq > 0 && t <= DL - RT, tau, w := 0 }
+
+State:
+( R.InDay Rev.Busy )
+q=23 qlen=23 rq=18 overflow=1 reviews_today=5 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=10 w=0
+
+Delay: 2
+
+State:
+( R.InDay Rev.Busy )
+q=23 qlen=23 rq=18 overflow=1 reviews_today=5 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=12 w=2
+
+Transition:
+  Rev.Busy->Rev.Next { w == RT, tau, reviewStep() }
+
+State:
+( R.InDay Rev.Next )
+q=23 qlen=23 rq=17 overflow=1 reviews_today=6 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=12 w=2
+
+Transition:
+  Rev.Next->Rev.Busy { rq > 0 && t <= DL - RT, tau, w := 0 }
+
+State:
+( R.InDay Rev.Busy )
+q=23 qlen=23 rq=17 overflow=1 reviews_today=6 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=12 w=0
+
+Delay: 2
+
+State:
+( R.InDay Rev.Busy )
+q=23 qlen=23 rq=17 overflow=1 reviews_today=6 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=14 w=2
+
+Transition:
+  Rev.Busy->Rev.Next { w == RT, tau, reviewStep() }
+
+State:
+( R.InDay Rev.Next )
+q=23 qlen=23 rq=16 overflow=1 reviews_today=7 acc=945 undecided=0 plan[0]=0 plan[1]=0 plan[2]=0 plan[3]=0 plan[4]=0 plan[5]=0 plan[6]=0 plan[7]=0 CNT_today[0]=6 CNT_today[1]=6 CNT_today[2]=3 CNT_today[3]=0 CNT_today[4]=4 CNT_today[5]=1 CNT_today[6]=3 CNT_today[7]=0 t=14 w=2
+
+Transition:
+  Rev.Next->Rev.Busy { rq > 0 && t <= DL - RT, tau, w := 0 }
+
+... (trace truncated)
