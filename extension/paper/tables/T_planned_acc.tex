@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\caption{Sensitivity analysis: reviewer accuracy depends on the number of reviews done that day, $\mathrm{acc}(|R|/C)$, instead of on the backlog $\mathrm{acc}(n_{\mathrm{esc}}/C)$. Value in k cost units per test period with 95\% CI over days; class-weighted model with prior-shift correction, feature set A, reference reviewer. FIFO reviews $\min(n_{\mathrm{esc}}, C)$ orders. The rule searches, for each day, the number of reviews $r=0,\dots,C$ that maximises its expected value when accuracy is $\mathrm{acc}(r/C)$. The last row repeats the rule of the main analysis for comparison.}
+\label{tab:planned-accuracy}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llcccccccc}
+\toprule
+Dataset & Strategy & value @0.5 & value @1 & value @1.5 & value @2 & rev./d @0.5 & rev./d @1 & rev./d @1.5 & rev./d @2 \\
+\midrule
+DataCo & No review & 131.1 [124.8, 138.0] & 131.1 [124.8, 138.0] & 131.1 [124.8, 138.0] & 131.1 [124.8, 138.0] & 0.0 & 0.0 & 0.0 & 0.0 \\
+ & FIFO & 133.6 [127.6, 140.1] & 133.4 [127.4, 139.9] & 132.7 [126.6, 139.2] & 132.5 [126.3, 139.0] & 21.8 & 19.2 & 13.7 & 10.9 \\
+ & Rule, accuracy by reviews done & 136.1 [129.9, 142.7] & 136.1 [129.8, 142.7] & 135.7 [129.6, 142.3] & 135.3 [129.2, 141.9] & 12.3 & 12.2 & 11.0 & 9.6 \\
+ & Rule, accuracy by backlog (main analysis) & 136.1 [129.8, 142.7] & 135.0 [129.1, 141.6] & 133.6 [127.5, 140.1] & 133.3 [127.2, 139.9] & 12.3 & 10.2 & 4.6 & 2.6 \\
+\midrule
+Olist & No review & -35.3 [-40.3, -29.9] & -35.3 [-40.3, -29.9] & -35.3 [-40.3, -29.9] & -35.3 [-40.3, -29.9] & 0.0 & 0.0 & 0.0 & 0.0 \\
+ & FIFO & -3.3 [-4.5, -2.1] & -12.6 [-15.9, -9.0] & -18.0 [-21.8, -13.7] & -21.7 [-26.0, -17.0] & 36.9 & 26.1 & 19.9 & 15.6 \\
+ & Rule, accuracy by reviews done & -3.3 [-4.5, -2.1] & -12.6 [-15.9, -9.0] & -17.9 [-21.8, -13.6] & -21.7 [-26.0, -17.0] & 36.9 & 26.1 & 19.9 & 15.6 \\
+ & Rule, accuracy by backlog (main analysis) & -3.4 [-4.7, -2.2] & -13.6 [-17.2, -9.8] & -19.4 [-23.6, -14.8] & -23.4 [-27.9, -18.3] & 36.9 & 26.1 & 19.9 & 15.6 \\
+\bottomrule
+\end{tabular}}
+\end{table}
